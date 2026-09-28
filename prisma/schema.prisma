@@ -1,0 +1,253 @@
+// Por Amor Al Arte — schema de base de datos
+// Monolito modular: catálogo, pedidos, pagos y envíos en una sola base.
+// Convenciones: modelos en español (PascalCase), campos en camelCase,
+// dinero en Decimal (nunca Float), estados como enums.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Neon: `url` es la conexión con pooler (la usa la app);
+  // `directUrl` es la conexión directa (la usan las migraciones).
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ─────────────────────────── ENUMS ───────────────────────────
+
+enum TipoProducto {
+  STOCK   // pieza ya hecha
+  ENCARGO // se confecciona a pedido
+}
+
+enum EstadoPedido {
+  SOLICITADO        // encargo pedido por el comprador, sin presupuesto todavía
+  PRESUPUESTADO     // encargo con presupuesto enviado, esperando respuesta
+  PENDIENTE_DE_PAGO // listo para pagar (stock, o encargo con presupuesto aceptado)
+  PAGADO
+  EN_PREPARACION    // pieza de stock: se está armando el paquete
+  EN_CONFECCION     // encargo: se está tejiendo
+  ENVIADO
+  ENTREGADO
+  CANCELADO
+  RECHAZADO         // el comprador rechazó el presupuesto
+  REEMBOLSADO
+}
+
+enum TipoPago {
+  COMPLETO
+  SENIA // seña (Prisma no admite la ñ en identificadores)
+  SALDO
+}
+
+enum EstadoPago {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+  CANCELADO
+  REEMBOLSADO
+}
+
+enum EstadoPresupuesto {
+  ENVIADO
+  ACEPTADO
+  RECHAZADO
+}
+
+enum MetodoEnvio {
+  RETIRO
+  CORREO
+  ENVIO_LOCAL
+  OTRO
+}
+
+enum EstadoEnvio {
+  PENDIENTE
+  DESPACHADO
+  ENTREGADO
+}
+
+// ───────────────────────── CATÁLOGO ─────────────────────────
+
+model Categoria {
+  id        String     @id @default(uuid())
+  nombre    String
+  slug      String     @unique
+  productos Producto[]
+}
+
+model Producto {
+  id             String       @id @default(uuid())
+  nombre         String
+  slug           String       @unique
+  descripcion    String
+  // STOCK: precio final. ENCARGO: precio base orientativo ("desde $X");
+  // el precio final del encargo lo define el Presupuesto.
+  precio         Decimal      @db.Decimal(12, 2)
+  tipo           TipoProducto @default(STOCK)
+  // Solo aplica a STOCK. NUNCA se expone al público (usar el DTO público).
+  // Agregar en una migración: CHECK (stock >= 0).
+  stock          Int          @default(0)
+  // Solo aplica a ENCARGO: demora estimada de confección.
+  diasConfeccion Int?
+  // Los productos no se borran: se desactivan, así no se rompen pedidos viejos.
+  activo         Boolean      @default(true)
+  categoriaId    String?
+  creadoEn       DateTime     @default(now())
+  actualizadoEn  DateTime     @updatedAt
+
+  categoria Categoria?       @relation(fields: [categoriaId], references: [id])
+  imagenes  ImagenProducto[]
+  items     ItemPedido[]
+  reservas  ReservaStock[]
+
+  @@index([categoriaId])
+  @@index([activo, tipo])
+}
+
+model ImagenProducto {
+  id         String   @id @default(uuid())
+  productoId String
+  url        String
+  orden      Int      @default(0)
+
+  producto Producto @relation(fields: [productoId], references: [id], onDelete: Cascade)
+
+  @@index([productoId])
+}
+
+// ───────────────────────── PEDIDOS ──────────────────────────
+
+model Pedido {
+  id     String @id @default(uuid())
+  // Número legible para hablar con la clienta ("pedido #42").
+  numero Int    @unique @default(autoincrement())
+
+  // userId de Clerk. No hay tabla de clientes: Clerk es la fuente de usuarios.
+  clienteId String
+
+  estado     EstadoPedido @default(PENDIENTE_DE_PAGO)
+  // true si el pedido es un encargo (sigue el camino con presupuesto).
+  esEncargo  Boolean      @default(false)
+
+  // Importes (siempre calculados en el servidor, nunca tomados del navegador).
+  subtotal   Decimal @db.Decimal(12, 2)
+  costoEnvio Decimal @default(0) @db.Decimal(12, 2)
+  total      Decimal @db.Decimal(12, 2)
+
+  // Datos de contacto y envío copiados al momento de la compra.
+  contactoNombre   String
+  contactoEmail    String
+  contactoTelefono String?
+  direccionEnvio   String?
+  ciudad           String?
+  provincia        String?
+  codigoPostal     String?
+  notas            String?
+
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  items       ItemPedido[]
+  presupuesto Presupuesto?
+  pagos       Pago[]
+  envio       Envio?
+  reservas    ReservaStock[]
+
+  @@index([clienteId])
+  @@index([estado])
+  @@index([creadoEn])
+}
+
+model ItemPedido {
+  id         String  @id @default(uuid())
+  pedidoId   String
+  productoId String
+  // Copia congelada: si mañana cambia el nombre o el precio, el pedido no cambia.
+  nombre         String
+  precioUnitario Decimal @db.Decimal(12, 2)
+  cantidad       Int     @default(1)
+  // Encargos: colores, medidas, notas de la clienta.
+  detalle        String?
+
+  pedido   Pedido   @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  producto Producto @relation(fields: [productoId], references: [id])
+
+  @@index([pedidoId])
+  @@index([productoId])
+}
+
+// Solo para encargos: precio final y plazo que define la admin.
+model Presupuesto {
+  id            String            @id @default(uuid())
+  pedidoId      String            @unique
+  precioFinal   Decimal           @db.Decimal(12, 2)
+  plazoDias     Int
+  mensaje       String?
+  estado        EstadoPresupuesto @default(ENVIADO)
+  creadoEn      DateTime          @default(now())
+  respondidoEn  DateTime?
+
+  pedido Pedido @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+}
+
+// Reserva temporal de una pieza de stock mientras se paga.
+// Stock disponible = Producto.stock − reservas vigentes (venceEn > ahora).
+// Se crea junto con el checkout, dentro de una transacción.
+model ReservaStock {
+  id         String   @id @default(uuid())
+  productoId String
+  pedidoId   String
+  cantidad   Int
+  venceEn    DateTime
+  creadoEn   DateTime @default(now())
+
+  producto Producto @relation(fields: [productoId], references: [id])
+  pedido   Pedido   @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+
+  @@index([productoId, venceEn])
+  @@index([pedidoId])
+}
+
+// ─────────────────────── PAGOS Y ENVÍOS ─────────────────────
+
+// Un pedido puede tener varios pagos (seña + saldo, o reintentos).
+// La plata va directo a la cuenta de la vendedora: no hay comisión propia,
+// retención ni acreditación diferida.
+model Pago {
+  id            String     @id @default(uuid())
+  pedidoId      String
+  monto         Decimal    @db.Decimal(12, 2)
+  // Lo que efectivamente ingresa a la cuenta de Mercado Pago (informativo).
+  montoNeto     Decimal?   @db.Decimal(12, 2)
+  tipo          TipoPago   @default(COMPLETO)
+  estado        EstadoPago @default(PENDIENTE)
+  mpPreferenceId String?
+  // Único: evita procesar dos veces el mismo aviso del webhook (idempotencia).
+  // En Postgres, varios NULL no chocan entre sí.
+  mpPaymentId   String?    @unique
+  // Estado crudo que informó Mercado Pago, para trazabilidad.
+  mpStatus      String?
+  creadoEn      DateTime   @default(now())
+  actualizadoEn DateTime   @updatedAt
+
+  pedido Pedido @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+
+  @@index([pedidoId])
+  @@index([estado])
+}
+
+model Envio {
+  id                 String      @id @default(uuid())
+  pedidoId           String      @unique
+  metodo             MetodoEnvio @default(CORREO)
+  estado             EstadoEnvio @default(PENDIENTE)
+  codigoSeguimiento  String?
+  despachadoEn       DateTime?
+  entregadoEn        DateTime?
+  notas              String?
+
+  pedido Pedido @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+}
