@@ -160,6 +160,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 ### Etapa 2: base de datos y esqueleto del panel
 - Esquema de Drizzle y migraciones en D1, y rol admin en Clerk.
 - Panel `/admin`, pensado para iPhone y iPad: navegación, listas y formularios grandes.
+- Hecho (2026-12-19), falta que Juanma lo revise logueado en celular, tablet y PC. Las 10 tablas del modelo de datos están en D1 (`db/esquema.ts`, migraciones en `migraciones/`). Panel en español con Inicio (pagos pendientes y resumen), Ajustes (número de WhatsApp, funcionando) y secciones vacías para Pagos, Horarios, Patrones y Cursos. El sitio público quedó en el grupo de rutas `(sitio)`.
 
 ### Etapa 3: clases presenciales
 - La mamá carga, edita y desactiva horarios y marca si hay cupo.

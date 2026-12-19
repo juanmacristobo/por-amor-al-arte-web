@@ -86,10 +86,5 @@
   "whatsapp": {
     "etiqueta": "Escribir por WhatsApp",
     "mensaje": "Hola María Silvina, te escribo desde la web."
-  },
-  "admin": {
-    "titulo": "Panel de administración",
-    "bienvenida": "Tenés acceso de administradora.",
-    "sinPermiso": "Esta sección es solo para la administradora."
   }
 }

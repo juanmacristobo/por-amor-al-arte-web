@@ -86,10 +86,5 @@
   "whatsapp": {
     "etiqueta": "Message on WhatsApp",
     "mensaje": "Hi María Silvina, I'm writing from your website."
-  },
-  "admin": {
-    "titulo": "Admin panel",
-    "bienvenida": "You have admin access.",
-    "sinPermiso": "This section is for the administrator only."
   }
 }

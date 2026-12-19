@@ -1,14 +1,18 @@
-// Datos fijos del emprendimiento. Más adelante, los que cambian (WhatsApp, alias, etc.)
-// pasan a la tabla de ajustes y se editan desde el panel.
+// Datos fijos del emprendimiento. Los que cambian se editan desde el panel
+// (tabla `ajustes`, ver lib/ajustes.ts); acá quedan sus valores por defecto.
 
 export const INSTAGRAM_USUARIO = "poramoralartebb";
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_USUARIO}/`;
 export const FACEBOOK_URL = "https://www.facebook.com/poramoralartebb";
 
-// Pendiente: número de WhatsApp de María Silvina en formato internacional sin "+" ni espacios
-// (por ejemplo "5492910000000"). Mientras esté vacío, el link abre WhatsApp para elegir el contacto.
-export const WHATSAPP_NUMERO = "";
+// WhatsApp de María Silvina (+54 9 291 575-2738) en el formato de wa.me: sin "+" ni espacios.
+export const WHATSAPP_NUMERO = "5492915752738";
 
-export function enlaceWhatsApp(mensaje: string): string {
-  return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+export function enlaceWhatsApp(numero: string, mensaje: string): string {
+  return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+}
+
+/** Deja solo los dígitos: "+54 9 291 575-2738" -> "5492915752738". */
+export function normalizarWhatsApp(texto: string): string {
+  return texto.replace(/\D/g, "");
 }

@@ -1,12 +1,12 @@
 import { enlaceWhatsApp } from "@/lib/config";
 
-type Props = { etiqueta: string; mensaje: string };
+type Props = { numero: string; etiqueta: string; mensaje: string };
 
 // Botón flotante para escribirle a María Silvina. Respeta la zona segura del iPhone.
-export function BotonWhatsApp({ etiqueta, mensaje }: Props) {
+export function BotonWhatsApp({ numero, etiqueta, mensaje }: Props) {
   return (
     <a
-      href={enlaceWhatsApp(mensaje)}
+      href={enlaceWhatsApp(numero, mensaje)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={etiqueta}

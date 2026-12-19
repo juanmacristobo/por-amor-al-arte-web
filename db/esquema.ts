@@ -1,0 +1,182 @@
+// Esquema de la base de datos (Cloudflare D1, que es SQLite) con Drizzle.
+// Para cambiarlo: editar este archivo, correr `npm run db:generar` y después
+// `npm run db:migrar:local` (y `db:migrar:remoto` para la base real).
+//
+// Reglas: los importes van en centavos como enteros (SQLite no tiene decimales)
+// y las fechas como texto ISO en UTC.
+import { sql } from "drizzle-orm";
+import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+
+const ahora = sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`;
+const creadoEn = () => text("creado_en").notNull().default(ahora);
+const actualizadoEn = () => text("actualizado_en").notNull().default(ahora);
+
+// ---------- Productos: patrones y cursos ----------
+
+export const productos = sqliteTable(
+  "productos",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    tipo: text("tipo", { enum: ["patron", "curso"] }).notNull(),
+    slug: text("slug").notNull(),
+    estado: text("estado", { enum: ["borrador", "publicado"] }).notNull().default("borrador"),
+    gratis: integer("gratis", { mode: "boolean" }).notNull().default(false),
+    precioArsCentavos: integer("precio_ars_centavos"),
+    precioUsdCentavos: integer("precio_usd_centavos"),
+    portada: text("portada"), // clave de la imagen en R2
+    dificultad: text("dificultad", { enum: ["inicial", "intermedio", "avanzado"] }),
+    categoria: text("categoria"),
+    // Datos libres y editables (materiales, aguja, medidas...). Queda abierto a propósito.
+    datos: text("datos", { mode: "json" }).$type<Record<string, unknown>>().notNull().default(sql`'{}'`),
+    orden: integer("orden").notNull().default(0),
+    creadoEn: creadoEn(),
+    actualizadoEn: actualizadoEn(),
+  },
+  (t) => [uniqueIndex("productos_slug_unico").on(t.slug), index("productos_tipo_estado").on(t.tipo, t.estado)],
+);
+
+export const textosProducto = sqliteTable(
+  "textos_producto",
+  {
+    productoId: integer("producto_id")
+      .notNull()
+      .references(() => productos.id, { onDelete: "cascade" }),
+    idioma: text("idioma").notNull(),
+    titulo: text("titulo").notNull(),
+    descripcion: text("descripcion").notNull().default(""),
+    revisado: integer("revisado", { mode: "boolean" }).notNull().default(false),
+  },
+  (t) => [primaryKey({ columns: [t.productoId, t.idioma] })],
+);
+
+// Un PDF por idioma; la clave apunta a R2 (nunca una URL pública).
+export const pdfsPatron = sqliteTable(
+  "pdfs_patron",
+  {
+    productoId: integer("producto_id")
+      .notNull()
+      .references(() => productos.id, { onDelete: "cascade" }),
+    idioma: text("idioma").notNull(),
+    claveR2: text("clave_r2").notNull(),
+    nombreArchivo: text("nombre_archivo").notNull(),
+    bytes: integer("bytes").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.productoId, t.idioma] })],
+);
+
+// Material extra en la página del patrón: video de YouTube, link o texto.
+export const bloquesExtra = sqliteTable(
+  "bloques_extra",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    productoId: integer("producto_id")
+      .notNull()
+      .references(() => productos.id, { onDelete: "cascade" }),
+    orden: integer("orden").notNull().default(0),
+    tipo: text("tipo", { enum: ["video", "link", "texto"] }).notNull(),
+    // { es: "...", en: "...", it: "..." } para títulos y textos; el video o link va en `valor`.
+    titulo: text("titulo", { mode: "json" }).$type<Record<string, string>>().notNull().default(sql`'{}'`),
+    contenido: text("contenido", { mode: "json" }).$type<Record<string, string>>().notNull().default(sql`'{}'`),
+    valor: text("valor"),
+  },
+  (t) => [index("bloques_producto").on(t.productoId, t.orden)],
+);
+
+// ---------- Cursos: módulos y clases ----------
+
+export const modulos = sqliteTable(
+  "modulos",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    productoId: integer("producto_id")
+      .notNull()
+      .references(() => productos.id, { onDelete: "cascade" }),
+    orden: integer("orden").notNull().default(0),
+    titulo: text("titulo", { mode: "json" }).$type<Record<string, string>>().notNull().default(sql`'{}'`),
+  },
+  (t) => [index("modulos_producto").on(t.productoId, t.orden)],
+);
+
+export const clases = sqliteTable(
+  "clases",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    moduloId: integer("modulo_id")
+      .notNull()
+      .references(() => modulos.id, { onDelete: "cascade" }),
+    orden: integer("orden").notNull().default(0),
+    titulo: text("titulo", { mode: "json" }).$type<Record<string, string>>().notNull().default(sql`'{}'`),
+    descripcion: text("descripcion", { mode: "json" }).$type<Record<string, string>>().notNull().default(sql`'{}'`),
+    youtubeId: text("youtube_id"),
+    minutos: integer("minutos"),
+    materialClaveR2: text("material_clave_r2"),
+  },
+  (t) => [index("clases_modulo").on(t.moduloId, t.orden)],
+);
+
+// ---------- Compras ----------
+
+export const compras = sqliteTable(
+  "compras",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    usuarioId: text("usuario_id").notNull(), // id de Clerk
+    email: text("email").notNull(), // para la marca de agua y para avisarle
+    productoId: integer("producto_id")
+      .notNull()
+      .references(() => productos.id),
+    metodo: text("metodo", { enum: ["paypal", "transferencia", "efectivo", "gratis"] }).notNull(),
+    estado: text("estado", { enum: ["pendiente", "aprobada", "rechazada", "reembolsada"] })
+      .notNull()
+      .default("pendiente"),
+    montoCentavos: integer("monto_centavos").notNull(),
+    moneda: text("moneda", { enum: ["ARS", "USD"] }).notNull(),
+    // Id de la orden de PayPal: único, para no procesar dos veces el mismo aviso.
+    idExterno: text("id_externo"),
+    notaClienta: text("nota_clienta"),
+    aprobadaPor: text("aprobada_por"),
+    aprobadaEn: text("aprobada_en"),
+    creadoEn: creadoEn(),
+  },
+  (t) => [
+    uniqueIndex("compras_id_externo_unico").on(t.idExterno),
+    index("compras_usuario").on(t.usuarioId),
+    index("compras_estado").on(t.estado),
+  ],
+);
+
+// ---------- Clases presenciales ----------
+
+export const horarios = sqliteTable("horarios", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  lugar: text("lugar", { enum: ["oveja_reina", "zona_terrada"] }).notNull(),
+  dia: text("dia", { enum: ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado"] }).notNull(),
+  hora: text("hora").notNull(), // "14:00"
+  hayCupo: integer("hay_cupo", { mode: "boolean" }).notNull().default(true),
+  nota: text("nota"),
+  activo: integer("activo", { mode: "boolean" }).notNull().default(true),
+});
+
+// ---------- Newsletter ----------
+
+export const suscriptores = sqliteTable(
+  "suscriptores",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    email: text("email").notNull(),
+    idioma: text("idioma").notNull(),
+    confirmado: integer("confirmado", { mode: "boolean" }).notNull().default(false),
+    tokenBaja: text("token_baja").notNull(),
+    creadoEn: creadoEn(),
+  },
+  (t) => [uniqueIndex("suscriptores_email_unico").on(t.email)],
+);
+
+// ---------- Ajustes (clave y valor) ----------
+// WhatsApp, datos para transferencias, token de Instagram, etc.
+
+export const ajustes = sqliteTable("ajustes", {
+  clave: text("clave").primaryKey(),
+  valor: text("valor").notNull(),
+  actualizadoEn: actualizadoEn(),
+});

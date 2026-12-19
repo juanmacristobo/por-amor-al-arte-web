@@ -86,10 +86,5 @@
   "whatsapp": {
     "etiqueta": "Scrivi su WhatsApp",
     "mensaje": "Ciao María Silvina, ti scrivo dal sito."
-  },
-  "admin": {
-    "titulo": "Pannello di amministrazione",
-    "bienvenida": "Hai accesso da amministratrice.",
-    "sinPermiso": "Questa sezione è solo per l'amministratrice."
   }
 }

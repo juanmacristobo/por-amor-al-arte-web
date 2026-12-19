@@ -42,6 +42,7 @@ Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigrav
 - `npm run preview`: arma el Worker y lo corre en local con el motor de Cloudflare (workerd). Es la prueba más fiel antes de publicar.
 - `npm run deploy`: publica en Cloudflare.
 - `npm run db:migrar:local` / `npm run db:migrar:remoto`: aplica las migraciones de `migraciones/` en la base local o en la real.
+- `npm run db:generar`: después de cambiar `db/esquema.ts`, genera la migración nueva en `migraciones/` (drizzle-kit).
 - `npm run cf-typegen`: regenera `cloudflare-env.d.ts` después de tocar `wrangler.jsonc`.
 
 ## Reglas del producto

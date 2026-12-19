@@ -1,15 +1,17 @@
 import Image from "next/image";
 import { INSTAGRAM_URL, enlaceWhatsApp } from "@/lib/config";
+import { leerAjustes } from "@/lib/ajustes";
 import { CURSOS_DEMO, HORARIOS_DEMO, PATRONES_DEMO, POSTEOS_DEMO } from "@/lib/contenido-demo";
 import { completar, formatearPrecio } from "@/lib/formato";
-import { getDiccionario, idiomaActual } from "./diccionarios";
-import { MarcoVintage } from "./componentes/MarcoVintage";
+import { getDiccionario, idiomaActual } from "../diccionarios";
+import { MarcoVintage } from "../componentes/MarcoVintage";
 
 // Home de la Etapa 1. El contenido es de ejemplo (lib/contenido-demo.ts);
 // desde la Etapa 2 sale de la base y lo carga María Silvina.
 export default async function Inicio() {
   const idioma = await idiomaActual();
   const dic = await getDiccionario();
+  const { whatsapp } = await leerAjustes();
 
   return (
     <main>
@@ -141,7 +143,7 @@ export default async function Inicio() {
               ))}
             </ul>
             <a
-              href={enlaceWhatsApp(dic.clases.mensaje)}
+              href={enlaceWhatsApp(whatsapp, dic.clases.mensaje)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-6 inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
