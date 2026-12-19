@@ -15,6 +15,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Idiomas | Español (principal), inglés e italiano. Agregar otro idioma tiene que ser fácil. |
 | Traducción del contenido | Botón "Traducir" en el panel (DeepL) que completa inglés e italiano; alguien revisa antes de publicar. Si falta una traducción, se muestra en español. |
 | Quién carga | La mamá, desde Safari en iPhone y iPad. El panel tiene que ser simple y cómodo con el dedo. |
+| Dispositivos | Celular primero, pero todo (sitio público y panel) tiene que verse y funcionar bien en celular, tablet y PC. |
 | Login | Clerk, sin contraseña: código o link por email, y Google. |
 | Pagos | **Sin Mercado Pago** (descartado el 2026-12-18). Dos caminos: PayPal (dólares) y pago manual por transferencia o efectivo (pesos). En el pago manual se muestran los datos de la cuenta y la compra queda pendiente hasta que la mamá confirme en su panel que le llegó la plata; recién ahí se habilita el contenido. |
 | Compra | Directa: un producto por compra, sin carrito (se puede sumar después). |
@@ -142,9 +143,10 @@ Los importes se guardan en **centavos, como enteros** (SQLite no tiene tipo deci
 
 ## 5. Etapas
 
-Una por vez. Cada una termina con lint, tsc y build en verde, una prueba en iPhone (y en iPad si toca el panel) y un commit.
+Una por vez. Cada una termina con lint, tsc y build en verde, una prueba en celular y en PC (y en tablet si toca el panel) y un commit.
 
-### Etapa 0: base técnica y prueba de humo
+### Etapa 0: base técnica y prueba de humo ✅ (2026-12-18)
+Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura en D1 y panel con rol admin. Publicada en `https://por-amor-al-arte.por-amor-al-arte.workers.dev`. Se apagó `cacheComponents` porque OpenNext todavía no lo soporta en Cloudflare.
 - `create-next-app` con Next 16 en esta carpeta, y deploy a Cloudflare con OpenNext en una URL `*.workers.dev`.
 - Probar en el deploy real: rutas `/es`, `/en` y `/it`; login con Clerk (código por email y Google); una lectura y una escritura en D1; una página protegida para la admin.
 - **Criterio:** todo funciona en el iPhone. Si el proxy no anda en Cloudflare (ver el riesgo en la sección 2), frenar y decidir antes de seguir.

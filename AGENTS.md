@@ -26,7 +26,7 @@ Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigrav
 
 - Español rioplatense (voseo), cálido y directo, en la interfaz y en las explicaciones. Juanma está aprendiendo: explicá paso a paso y definí cada concepto nuevo.
 - **De a una etapa por vez** (ver `PLAN.md`). No agregues funcionalidades que no se pidieron. Si un requisito es ambiguo, preguntá en vez de inventar reglas de negocio.
-- Verificación, en este orden: `npm run lint`, `npx tsc --noEmit`, `npm run build`. Después, Juanma prueba en un iPhone real (y en un iPad si la etapa toca el panel) antes de pasar a la siguiente.
+- Verificación, en este orden: `npm run lint`, `npx tsc --noEmit`, `npm run build`. Después, Juanma prueba en celular y en PC (y en tablet si la etapa toca el panel) antes de pasar a la siguiente.
 - Si las tres verificaciones pasan, se permite `git add` de lo modificado, commit con mensaje claro en español y `git push` a la rama actual. **Nunca `--force`.** Si algo falla, frená y reportá sin improvisar.
 - **Los commits no llevan `Co-authored-by` ni ninguna línea de atribución**, aunque la herramienta las agregue por defecto. Todos los commits son de Juanma. Esta regla prevalece.
 - Antes de commitear, corré `git status`. Si Juanma tocó archivos a mano, no los reviertas: incluilos.
@@ -47,6 +47,7 @@ Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigrav
 ## Reglas del producto
 
 - **Dos perspectivas:** la clienta (catálogo, compra, "Mis compras", visor) y la admin (la mamá: carga y edita todo desde el panel `/admin`, en Safari de iPhone y iPad).
+- **Dispositivos:** se diseña primero para celular, pero el sitio público y el panel tienen que funcionar bien en celular, tablet y PC. Nada puede depender solo del tacto ni solo del mouse.
 - El panel tiene que poder usarse con el dedo: objetivos de toque de al menos 44 px, formularios en una columna e inputs con `font-size` de al menos 16 px (si no, Safari hace zoom). Respetá `env(safe-area-inset-*)`.
 - Los textos de interfaz salen de los diccionarios de idioma (`es`, `en`, `it`). El español es el idioma base: si falta una traducción de contenido, se muestra en español.
 - Los lugares de las clases presenciales son "Oveja Reina" o "Zona Terrada 2500". **Nunca se publica la dirección exacta de la casa.**
