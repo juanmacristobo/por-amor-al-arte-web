@@ -165,6 +165,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 ### Etapa 3: clases presenciales
 - La mamá carga, edita y desactiva horarios y marca si hay cupo.
 - Sección pública con botón de WhatsApp que arma el mensaje ("Hola, quiero consultar por la clase del martes 14:00 en Oveja Reina").
+- Hecho (2026-12-19), falta que Juanma lo pruebe logueado. Panel: lista con «Hay lugar / Completo» de un toque, editar, ocultar/mostrar y borrar (con confirmación), y formulario para agregar. Sitio: solo horarios activos, ordenados por día y hora, con «Consultar» por horario; si no hay ninguno, invita a escribir por WhatsApp. La nota del horario es interna.
 
 ### Etapa 4: patrones (sin pagos)
 - Alta y edición en el panel: textos, portada, datos, PDF por idioma (a R2) y bloques extra.

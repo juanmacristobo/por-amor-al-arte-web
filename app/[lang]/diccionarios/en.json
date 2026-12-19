@@ -56,6 +56,13 @@
       "jueves": "Thursday",
       "viernes": "Friday",
       "sabado": "Saturday"
+    },
+    "mensajeClase": "Hi María Silvina, I'd like to ask about the {dia} class at {hora} at {lugar}.",
+    "consultarClase": "Ask",
+    "sinHorarios": "There are no classes scheduled right now. Message me on WhatsApp and I'll let you know when the next group starts.",
+    "lugaresMensaje": {
+      "oveja_reina": "Oveja Reina",
+      "zona_terrada": "the Terrada 2500 area"
     }
   },
   "sobreMi": {

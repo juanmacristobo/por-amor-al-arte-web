@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { INSTAGRAM_URL, enlaceWhatsApp } from "@/lib/config";
 import { leerAjustes } from "@/lib/ajustes";
-import { CURSOS_DEMO, HORARIOS_DEMO, PATRONES_DEMO, POSTEOS_DEMO } from "@/lib/contenido-demo";
+import { CURSOS_DEMO, PATRONES_DEMO, POSTEOS_DEMO } from "@/lib/contenido-demo";
 import { completar, formatearPrecio } from "@/lib/formato";
+import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
 import { getDiccionario, idiomaActual } from "../diccionarios";
 import { MarcoVintage } from "../componentes/MarcoVintage";
 
@@ -12,6 +13,17 @@ export default async function Inicio() {
   const idioma = await idiomaActual();
   const dic = await getDiccionario();
   const { whatsapp } = await leerAjustes();
+  const horarios = await leerHorariosPublicos();
+
+  // "Hola María Silvina, quiero consultar por la clase del martes a las 14:00 en Oveja Reina."
+  const mensajeClase = (h: Horario) => {
+    const dia = dic.clases.dias[h.dia];
+    return completar(dic.clases.mensajeClase, {
+      dia: idioma === "en" ? dia : dia.toLocaleLowerCase(idioma),
+      hora: h.hora,
+      lugar: dic.clases.lugaresMensaje[h.lugar],
+    });
+  };
 
   return (
     <main>
@@ -116,32 +128,43 @@ export default async function Inicio() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="rounded-lg border-2 border-chocolate bg-hilo px-5 py-8 sm:px-10">
             <Encabezado id="t-clases" titulo={dic.clases.titulo} bajada={dic.clases.bajada} />
-            <ul className="mt-8">
-              {HORARIOS_DEMO.map((h, i) => (
-                <li
-                  key={`${h.dia}-${h.hora}`}
-                  className={
-                    "grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-4 sm:grid-cols-[9rem_1fr_auto]" +
-                    (i > 0 ? " border-t border-dashed border-chocolate/40" : "")
-                  }
-                >
-                  <p className="text-xl font-medium">
-                    {dic.clases.dias[h.dia]} {h.hora}
-                  </p>
-                  <p className="order-3 col-span-2 text-chocolate-suave sm:order-none sm:col-span-1">
-                    {dic.clases.lugares[h.lugar]}
-                  </p>
-                  <p
+            {horarios.length === 0 ? (
+              <p className="mt-8 text-pretty">{dic.clases.sinHorarios}</p>
+            ) : (
+              <ul className="mt-8">
+                {horarios.map((h, i) => (
+                  <li
+                    key={h.id}
                     className={
-                      "rounded-full px-3 py-0.5 text-base " +
-                      (h.hayCupo ? "bg-menta/45" : "bg-crema text-chocolate-suave")
+                      "grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-4 sm:grid-cols-[9rem_1fr_auto_auto]" +
+                      (i > 0 ? " border-t border-dashed border-chocolate/40" : "")
                     }
                   >
-                    {h.hayCupo ? dic.clases.hayCupo : dic.clases.completo}
-                  </p>
-                </li>
-              ))}
-            </ul>
+                    <p className="text-xl font-medium">
+                      {dic.clases.dias[h.dia]} {h.hora}
+                    </p>
+                    <p className="order-3 text-chocolate-suave sm:order-none">{dic.clases.lugares[h.lugar]}</p>
+                    <p
+                      className={
+                        "justify-self-end rounded-full px-3 py-0.5 text-base " +
+                        (h.hayCupo ? "bg-menta/45" : "bg-crema text-chocolate-suave")
+                      }
+                    >
+                      {h.hayCupo ? dic.clases.hayCupo : dic.clases.completo}
+                    </p>
+                    <a
+                      href={enlaceWhatsApp(whatsapp, mensajeClase(h))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${dic.clases.consultarClase}: ${dic.clases.dias[h.dia]} ${h.hora}, ${dic.clases.lugares[h.lugar]}`}
+                      className="order-4 inline-flex min-h-11 items-center justify-self-end rounded-full px-3 font-medium underline decoration-rosa decoration-2 underline-offset-4 hover:bg-rubor sm:order-none"
+                    >
+                      {dic.clases.consultarClase}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
             <a
               href={enlaceWhatsApp(whatsapp, dic.clases.mensaje)}
               target="_blank"

@@ -148,19 +148,6 @@ export const CURSOS_DEMO: CursoDemo[] = [
   },
 ];
 
-export type Lugar = "oveja_reina" | "zona_terrada";
-export type Dia = "lunes" | "martes" | "miercoles" | "jueves" | "viernes" | "sabado";
-
-export type HorarioDemo = { dia: Dia; hora: string; lugar: Lugar; hayCupo: boolean };
-
-// Horarios tomados de una historia de Instagram (mayo). Son de ejemplo hasta la Etapa 3.
-export const HORARIOS_DEMO: HorarioDemo[] = [
-  { dia: "lunes", hora: "9:30", lugar: "zona_terrada", hayCupo: true },
-  { dia: "martes", hora: "14:00", lugar: "oveja_reina", hayCupo: false },
-  { dia: "jueves", hora: "11:30", lugar: "oveja_reina", hayCupo: true },
-  { dia: "jueves", hora: "18:30", lugar: "zona_terrada", hayCupo: true },
-];
-
 export type PosteoDemo = { url: string; foto: string; alt: Texto };
 
 // Hasta la Etapa 10 (API de Instagram) son fijos: los últimos posteos con tejidos.
