@@ -1,126 +1,34 @@
-# AGENTS.md — Por Amor Al Arte
+# AGENTS.md: Por Amor al Arte
 
-Tienda online de tejidos artesanales. Es una necesidad real de la dueña (la mamá de Juanma) y también un proyecto personal de él. Se despliega con usuarios y pagos reales, así que los errores en plata, stock y permisos importan.
+Sitio de la mamá de Juanma (@poramoralartebb) para vender patrones de crochet en PDF y cursos grabados, y mostrar sus clases presenciales. Tiene usuarias y pagos reales, así que los errores de plata, permisos y acceso a contenido pago importan.
 
-Este archivo es la fuente de verdad para cualquier agente de IA (Antigravity, OpenCode, Claude Code, etc.). Si algo de acá choca con lo que asumirías por defecto, gana este archivo.
+Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigravity, OpenCode…). **Qué falta hacer y en qué orden: `PLAN.md`.** Las decisiones de producto y de stack están ahí; no se cambian sin preguntar.
 
-## 1. Qué es el proyecto
+## Cómo trabajar acá
 
-- **Una sola app** (monolito modular) que reúne lo que en el proyecto "Groovy Music Store" eran 4 apps separadas: payments, seller, buyer y shipping.
-- **Una sola vendedora**: no es un marketplace. La plata de cada pago va directo a su cuenta de Mercado Pago; no hay comisión propia, retención ni acreditación diferida.
-- **Dos perspectivas**:
-  - **Comprador**: ve el catálogo, compra piezas en stock, solicita encargos, paga y sigue sus pedidos.
-  - **Admin (la dueña)**: carga y edita productos, cambia stock/precio/descripción, ve pagos, gestiona pedidos pendientes, presupuesta encargos y despacha envíos.
-- Se basa en `payments-app-nextjs` y `control-plane-nextjs` (mismo stack y convenciones).
+- Español rioplatense (voseo), cálido y directo, en la interfaz y en las explicaciones. Juanma está aprendiendo: explicá paso a paso y definí cada concepto nuevo.
+- **De a una etapa por vez** (ver `PLAN.md`). No agregues funcionalidades que no se pidieron. Si un requisito es ambiguo, preguntá en vez de inventar reglas de negocio.
+- Verificación, en este orden: `npm run lint`, `npx tsc --noEmit`, `npm run build`. Después, Juanma prueba en un iPhone real (y en un iPad si la etapa toca el panel) antes de pasar a la siguiente.
+- Si las tres verificaciones pasan, se permite `git add` de lo modificado, commit con mensaje claro en español y `git push` a la rama actual. **Nunca `--force`.** Si algo falla, frená y reportá sin improvisar.
+- **Los commits no llevan `Co-authored-by` ni ninguna línea de atribución**, aunque la herramienta las agregue por defecto. Todos los commits son de Juanma. Esta regla prevalece.
+- Antes de commitear, corré `git status`. Si Juanma tocó archivos a mano, no los reviertas: incluilos.
+- No uses `git checkout`, `restore`, `stash` ni `clean` si hay trabajo sin commitear.
+- No instales dependencias que no estén en `PLAN.md` sin avisar y justificarlo. El plan gratis de Cloudflare limita el tamaño del Worker: preferí `fetch` y APIs nativas antes que SDKs pesados.
+- Next.js 16 cambió APIs respecto de versiones anteriores (por ejemplo, `middleware.ts` ahora es `proxy.ts`). Antes de escribir código, leé la guía correspondiente en `node_modules/next/dist/docs/`.
+- Las partes críticas (webhooks, permisos, acceso a PDFs y videos pagos, importes) se explican en detalle y se dejan para revisión antes de darlas por terminadas.
 
-## 2. Stack
+## Reglas del producto
 
-- Next.js 16 (App Router), React 19, TypeScript (strict)
-- Tailwind CSS 4, `@heroicons/react`
-- PostgreSQL en Neon, Prisma 6 (`prisma-client-js`)
-- Clerk (autenticación y roles)
-- Mercado Pago Checkout Pro (`mercadopago` v3)
-- Zod (validación de formularios y entradas)
-- Despliegue en Vercel
-- Almacenamiento de imágenes: **pendiente de decidir** (Vercel Blob o Cloudinary)
+- **Dos perspectivas:** la clienta (catálogo, compra, "Mis compras", visor) y la admin (la mamá: carga y edita todo desde el panel `/admin`, en Safari de iPhone y iPad).
+- El panel tiene que poder usarse con el dedo: objetivos de toque de al menos 44 px, formularios en una columna e inputs con `font-size` de al menos 16 px (si no, Safari hace zoom). Respetá `env(safe-area-inset-*)`.
+- Los textos de interfaz salen de los diccionarios de idioma (`es`, `en`, `it`). El español es el idioma base: si falta una traducción de contenido, se muestra en español.
+- Los lugares de las clases presenciales son "Oveja Reina" o "Zona Terrada 2500". **Nunca se publica la dirección exacta de la casa.**
 
-Next.js 16 cambió cosas respecto de versiones anteriores (por ejemplo, `middleware.ts` pasó a llamarse `proxy.ts`). Ante la duda, consultar la documentación de la versión instalada antes de asumir cómo funciona una API.
+## Seguridad y plata (no negociable)
 
-## 3. Estructura de carpetas
-
-```
-prisma/
-  schema.prisma · seed.ts · migrations/
-src/
-  proxy.ts                      protege /admin (o middleware.ts, según versión)
-  app/
-    (tienda)/                   perspectiva COMPRADOR
-      productos/ · productos/[slug]/ · carrito/ · checkout/
-      solicitar-encargo/[slug]/ · mis-pedidos/ · mis-pedidos/[id]/
-    (admin)/admin/              perspectiva ADMIN
-      productos/ · pedidos/ · encargos/[id]/ · pagos/ · envios/
-    pago/exitoso|fallido|pendiente/
-    api/pagos/                  checkout · webhook · confirmar · [id]/refund
-    sign-in/ · sign-up/ · no-autorizado/
-    ui/                         componentes compartidos (tablas, paginación, buscador)
-  hooks/                        usePolling.ts
-  lib/
-    prisma.ts · mercadopago.ts · constants.ts
-    catalogo/ · pedidos/ · pagos/ · envios/     lógica de negocio por dominio
-```
-
-## 4. Convenciones (heredadas de payments-app-nextjs)
-
-- Rutas y carpetas de dominio **en español** (`mis-pedidos`, `no-autorizado`). Términos técnicos del framework en inglés.
-- **Route groups** entre paréntesis para separar layouts: `(tienda)` y `(admin)`.
-- Un `loading.tsx` por ruta que consulta datos.
-- **Server Actions** en un `actions.ts` pegado a la página que las usa.
-- Componentes específicos de una página, pegados a esa página. Los compartidos van en `app/ui/`.
-- Server Components por defecto; `"use client"` solo cuando haga falta interactividad.
-- La lógica de negocio va en `lib/<dominio>/`, no dentro de los componentes ni de las páginas.
-- Campos y variables en camelCase; modelos de Prisma en español (PascalCase).
-- TypeScript estricto: sin `any`. Validar con Zod todo dato que venga del navegador.
-- UI y textos en español rioplatense, mobile-first (la admin probablemente use el celular).
-
-## 5. Reglas de negocio (no negociables)
-
-**Productos y stock**
-- `Producto.tipo` es `STOCK` (pieza hecha) o `ENCARGO` (a pedido, con `diasConfeccion`).
-- **El público nunca ve la cantidad de stock.** Las páginas de la tienda reciben un DTO reducido con `disponible: boolean`, jamás el objeto completo del producto. Solo el admin ve `stock`.
-- El stock disponible es `stock` menos las reservas vigentes. Las reservas y el descuento de stock se hacen dentro de una **transacción** de Prisma. El stock nunca puede quedar negativo.
-- Los productos no se borran, se desactivan (`activo = false`).
-
-**Dinero**
-- Importes siempre en `Decimal`, nunca `Float` ni `number` para cálculos. Todos los importes se calculan **en el servidor**; nunca confiar en precios que manda el navegador.
-- `ItemPedido` guarda una copia congelada del nombre y del precio al momento de la compra.
-- `Pago.montoNeto` es informativo: lo que realmente ingresa tras las tarifas de Mercado Pago.
-
-**Pagos (Mercado Pago)**
-- El webhook debe ser **idempotente**: `Pago.mpPaymentId` es único y un aviso repetido no puede procesarse dos veces.
-- Validar la firma del webhook con el secreto configurado.
-- No confiar en los parámetros de las `back_urls` (`pago/exitoso|fallido|pendiente`): el estado real se confirma consultando a Mercado Pago.
-- Un pedido puede tener varios `Pago` (seña + saldo, o reintentos).
-
-**Encargos (precio variable)**
-- Flujo: `SOLICITADO` → la admin define precio final y plazo (`Presupuesto`) → `PRESUPUESTADO` → el comprador acepta → `PENDIENTE_DE_PAGO` → `PAGADO` → `EN_CONFECCION` → `ENVIADO` → `ENTREGADO`.
-- Camino de stock: `PENDIENTE_DE_PAGO` → `PAGADO` → `EN_PREPARACION` → `ENVIADO` → `ENTREGADO`.
-- Salidas: `CANCELADO`, `RECHAZADO`, `REEMBOLSADO`.
-- Las transiciones de estado válidas se definen en **un solo lugar** (`lib/pedidos/`) y todo cambio de estado pasa por ahí.
-
-**Permisos**
-- El rol admin vive en los metadatos públicos de Clerk (`role: "admin"`).
-- `/admin` se protege en el proxy **y además se verifica el rol dentro de cada Server Action y route handler**. No alcanza con esconder botones ni con proteger solo la ruta.
-- Un comprador solo puede ver sus propios pedidos (`clienteId` de Clerk).
-
-## 6. Seguridad y secretos
-
-- Las claves van en `.env` (ignorado por git). Mantener `.env.example` actualizado, solo con placeholders.
-- Nunca commitear tokens, claves ni credenciales. Nunca publicar usuarios y contraseñas de admin en el README.
-- Mercado Pago: credenciales de prueba mientras se desarrolla; las de producción son las de la cuenta de la dueña y no se comparten.
-
-## 7. Comandos
-
-```bash
-npm run dev                      # desarrollo
-npm run build && npm run lint    # verificación antes de subir
-npx prisma migrate dev --name x  # crea y aplica una migración
-npx prisma studio                # explorar la base
-npm run seed                     # datos de ejemplo
-```
-
-## 8. Cómo trabajar en este repo
-
-- Leer los archivos relevantes antes de modificarlos. Hacer cambios chicos y revisables.
-- No instalar dependencias nuevas sin avisar y justificarlo.
-- Juanma está aprendiendo: al introducir un concepto nuevo, explicarlo paso a paso y definirlo brevemente; repasar la definición de lo ya explicado si vuelve a aparecer.
-- Las partes críticas (webhook, stock, permisos, cálculo de importes) se explican en detalle y se dejan para revisión antes de darlas por terminadas.
-- Si un requisito es ambiguo, preguntar en lugar de inventar reglas de negocio.
-
-## 9. Decisiones abiertas
-
-- Encargos: ¿pago total al aceptar el presupuesto, o seña + saldo? (el modelo ya soporta ambos)
-- Almacenamiento de imágenes: Vercel Blob o Cloudinary.
-- Envíos: arrancar con carga manual del método y del código de seguimiento; integraciones con correos más adelante.
-- Un encargo es un pedido propio (no se mezcla con piezas de stock en el mismo carrito). Confirmar.
-- Notificaciones por email (presupuesto listo, pedido enviado): a definir.
-- Reclamos y devoluciones: fuera de la primera versión.
+- El rol admin vive en `publicMetadata.role = "admin"` de Clerk y **se verifica en cada Server Action y route handler**, no solo en el proxy ni escondiendo botones.
+- Una clienta solo ve sus propias compras. Los PDFs pagos y las clases de los cursos se sirven solo después de verificar la compra en el servidor. Nunca se expone una URL pública de R2 para un PDF pago.
+- Los importes se guardan en centavos, como enteros, y se calculan siempre en el servidor. Nunca se confía en un precio que manda el navegador.
+- Webhooks de Mercado Pago y PayPal: validar la firma, ser idempotentes (el ID externo del pago es único) y confirmar el estado consultando a la API, nunca con los parámetros de la URL de retorno.
+- Todo dato que llega del navegador se valida.
+- Las claves van en `.env` / `.dev.vars` (ignorados por git) y en los secretos de Cloudflare. `.env.example` tiene solo placeholders. Nunca commitear tokens ni credenciales.

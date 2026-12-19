@@ -1,0 +1,204 @@
+# Por Amor al Arte: plan del sitio
+
+Sitio de la mamá de Juanma (@poramoralartebb) para vender **patrones de crochet en PDF** y **cursos grabados**, y mostrar sus **clases presenciales**. Lo carga y administra ella sola, desde el iPhone o el iPad.
+
+Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están en `AGENTS.md`.
+
+---
+
+## 1. Decisiones tomadas (entrevista del 2026-12-18)
+
+| Tema | Decisión |
+|---|---|
+| Enfoque | Hecho a mano con Next.js: es también un proyecto personal de Juanma. |
+| Repo | `juanmacristobo/por-amor-al-arte-web`. El código viejo (tienda física con stock y envíos) quedó obsoleto y se borró; queda solo en el historial de git. |
+| Idiomas | Español (principal), inglés e italiano. Agregar otro idioma tiene que ser fácil. |
+| Traducción del contenido | Botón "Traducir" en el panel (DeepL) que completa inglés e italiano; alguien revisa antes de publicar. Si falta una traducción, se muestra en español. |
+| Quién carga | La mamá, desde Safari en iPhone y iPad. El panel tiene que ser simple y cómodo con el dedo. |
+| Login | Clerk, sin contraseña: código o link por email, y Google. |
+| Pagos | Mercado Pago integrado (pesos), PayPal (dólares) y transferencia que la mamá aprueba a mano. |
+| Compra | Directa: un producto por compra, sin carrito (se puede sumar después). |
+| Patrones | Se ven en la página (visor de PDF) con botón para descargar. El PDF lleva marca de agua con el email de la compradora. Puede haber patrones gratis. |
+| Material extra del patrón | Bloques opcionales en la página del patrón: video de YouTube, link o texto. La mamá elige si lo pone ahí o dentro del PDF. |
+| Datos del patrón | Dificultad, materiales, aguja, medidas, categoría. Editables más adelante (no cerrar el modelo). |
+| Videos | YouTube "no listado". Se acepta que alguien con el link lo pueda compartir. |
+| Cursos | Solo grabados, organizados en módulos y clases. No hay clases en vivo. |
+| Clases presenciales | La mamá carga horarios y marca si hay cupo. Lugar: "Oveja Reina" o "Zona Terrada 2500" (nunca la dirección exacta). Para anotarse: botón a WhatsApp, sin reserva en la web. |
+| Membresía | No, por ahora. |
+| Hosting | Cloudflare Workers con el adaptador OpenNext. No Vercel: el plan gratis no permite uso comercial. |
+| Dominio | `.com.ar` (nombre a definir). |
+| Email | Casilla con el dominio para los emails automáticos. |
+| Instagram | La cuenta es profesional. Últimos 4 posteos con la API oficial; el token se renueva solo y, si falla, llega un aviso a Juanma. |
+| Extras primera versión | Newsletter y botón flotante de WhatsApp. Nada más. |
+| Commits | Solo de Juanma, sin `Co-authored-by`. |
+
+## 2. Stack
+
+| Pieza | Elección | Por qué |
+|---|---|---|
+| Framework | Next.js 16 (App Router) + TypeScript estricto | Lo que Juanma maneja. |
+| Hosting | Cloudflare Workers + `@opennextjs/cloudflare` | Gratis para arrancar; USD 5 por mes si se pasa de los límites. |
+| Base de datos | Cloudflare D1 (SQLite) + Drizzle ORM | Vive al lado del sitio, gratis, y Drizzle es liviano (el plan gratis limita el tamaño del Worker a 3 MiB comprimido). |
+| Archivos (PDFs, fotos) | Cloudflare R2 | 10 GB gratis y sin costo por descarga. |
+| Login y roles | Clerk | Ya lo usaste. El rol admin va en `publicMetadata.role`. |
+| Idiomas | Rutas `/es`, `/en`, `/it` con diccionarios JSON (el patrón oficial de Next, sin librería) | Una dependencia menos. |
+| PDF | `pdfjs-dist` (visor) y `pdf-lib` (marca de agua) | En iPhone, Safari muestra mal los PDF dentro de la página; pdf.js los dibuja bien. |
+| Pagos | Mercado Pago Checkout Pro y PayPal Orders, ambos por su API REST con `fetch` | Sin SDK, para no engordar el Worker. |
+| Emails | Resend (envío) + Cloudflare Email Routing (recibir en `hola@dominio` y reenviar al Gmail) | Gratis en este volumen. |
+| Traducción | DeepL API Free | 500.000 caracteres por mes gratis. |
+| Tareas programadas | Cloudflare Cron Triggers | Renovar el token de Instagram y refrescar los posteos. |
+| Estilos | Tailwind v4 con tokens propios | |
+
+**Riesgo a validar primero (Etapa 0):** en Next 16, `middleware.ts` pasó a llamarse `proxy.ts` y corre en Node.js. La documentación de OpenNext para Cloudflare dice que todavía no soporta middleware de Node, y tanto Clerk como la redirección de idioma usan el proxy. Si no funciona, hay que buscar una salida (proteger cada ruta del lado del servidor sin proxy, o cambiar de hosting) antes de construir nada encima.
+
+### Costos estimados
+
+| Concepto | Costo |
+|---|---|
+| Cloudflare (Workers, D1, R2, Email Routing, Cron) | USD 0; USD 5 por mes si se superan los límites gratis |
+| Clerk, Resend, DeepL, YouTube | USD 0 en este volumen |
+| Dominio `.com.ar` (NIC Argentina) | Pago anual en pesos, barato |
+| Mercado Pago / PayPal | Comisión por cada venta, no tienen costo fijo |
+
+## 3. Dirección de diseño
+
+Se trabaja con la skill `frontend-design`. Este es el plan inicial y se ajusta en la Etapa 1, con capturas en iPhone.
+
+**Tema:** una tejedora que enseña. **Público:** mujeres adultas que tejen o quieren aprender, que llegan sobre todo desde Instagram y con el celular. **Trabajo principal:** que encuentren un patrón o curso, confíen y lo compren sin trabarse.
+
+### Colores (medidos del logo y la portada; afinar en la Etapa 1)
+
+| Nombre | Hex | Uso |
+|---|---|---|
+| Blanco hilo | `#FFFDF9` | Fondo general |
+| Crema raya | `#F4E7D6` | Rayas del logo; solo en bandas puntuales |
+| Rosa marco | `#F19AA0` | Color de marca: acciones y el marco del hero |
+| Chocolate | `#561919` | Texto y botones principales (como el lettering del logo) |
+| Menta banderín | `#9ECCA8` | Detalle chico, por ejemplo "Gratis" o "Hay cupo" |
+| Rubor | `#FCEEEE` | Fondos suaves de formularios y avisos |
+
+Contraste: chocolate sobre rosa marco da alrededor de 7:1. El rosa nunca va como fondo de texto blanco.
+
+### Tipografía
+
+- **Alegreya** (serif de origen caligráfico, con itálica) para todo el sitio público. Tiene el tono hecho a mano sin ser una fuente "script".
+- La letra manuscrita es solo la del logo, que es imagen. No se usa una fuente script en los títulos: competiría con el logo.
+- Panel de administración: la fuente del sistema (`-apple-system`), porque ahí manda la claridad.
+- Escala tipográfica clara, líneas de menos de 75 caracteres y buen interlineado para la serif.
+
+### Layout de la home (celular primero)
+
+```
+[logo chico]                    [ES ▾] [☰]
+┌╭─ silueta del marco del logo ─╮┐
+││   foto real de los tejidos   ││   ← el elemento memorable
+┌╰──────────────────────────────╯┐
+Título con la voz de ella (texto provisorio)
+[Ver patrones]  [Ver cursos]
+· · · · · · · · · · · ·   ← puntada (la línea punteada del logo)
+Patrones   (foto + nombre + dificultad; "Gratis" en menta)
+· · · · · · · · · · · ·
+Cursos grabados
+· · · · · · · · · · · ·
+Clases presenciales (día, hora, lugar, hay cupo / completo) [Consultar por WhatsApp]
+▒▒ banda con rayas crema ▒▒
+Acerca de mí (foto + texto provisorio)
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+Instagram: últimos 4 posteos
+Newsletter (email + suscribirme)
+Pie (redes, legales, idioma)                 (WhatsApp flotante)
+```
+
+Texto alineado a la izquierda. Centrado solo el hero.
+
+### Principios
+
+1. **Lo audaz va en un solo lugar:** el hero, con la silueta del marco del logo como ventana a una foto real de sus tejidos. Todo lo demás es tranquilo.
+2. **Un solo recurso estructural:** la "puntada" (la línea punteada del borde del logo) separa secciones y enmarca fotos. Nada de sombras grises ni tarjetas idénticas redondeadas.
+3. **Fotos reales de sus tejidos siempre**, nunca de stock.
+4. **Textos con su voz**, simples y en voseo. Los botones dicen qué pasa ("Comprar patrón", "Consultar por WhatsApp").
+5. Movimiento: solo el que responde a un toque. Respetar `prefers-reduced-motion`.
+
+### Revisión contra lo genérico
+
+- *Riesgo:* fondo crema con serif y un acento terracota es el look típico generado por IA. *Cambio:* el fondo es blanco hilo, el crema aparece solo en las rayas del logo, y el acento es el rosa del logo con texto chocolate.
+- *Riesgo:* grilla de tarjetas redondeadas con sombra. *Cambio:* fotos enmarcadas con la puntada, sin sombras.
+- *Se evita:* etiquetas en mayúsculas sobre los títulos, flechas `→` en los botones, separadores con punto medio y numeraciones que no son una secuencia.
+
+## 4. Modelo de datos (borrador; se cierra en la Etapa 2)
+
+- **Producto**: tipo (`patron` | `curso`), slug, estado (`borrador` | `publicado`), gratis, precio en pesos, precio en dólares, portada, dificultad, categoría, `datos` (JSON editable: materiales, aguja, medidas…), fechas.
+- **TextoProducto**: producto, idioma, título, descripción, revisado (sí/no).
+- **PdfPatron**: producto, idioma, clave en R2.
+- **BloqueExtra**: producto, orden, tipo (`video` | `link` | `texto`), contenido por idioma.
+- **Modulo** y **Clase** (cursos): orden, título por idioma, ID del video de YouTube, material adjunto.
+- **Compra**: usuario de Clerk, producto, método (`mercadopago` | `paypal` | `transferencia` | `gratis`), estado (`pendiente` | `aprobada` | `rechazada` | `reembolsada`), monto en centavos, moneda, ID externo único (para no procesar dos veces el mismo aviso), aprobada por.
+- **Horario**: lugar (`oveja_reina` | `zona_terrada`), día, hora, hay cupo, nota, activo.
+- **Suscriptor**: email, idioma, confirmado, token para darse de baja.
+- **Ajuste**: clave y valor (token de Instagram y su vencimiento, caché de posteos, alias y CBU para transferencias, número de WhatsApp).
+
+Los importes se guardan en **centavos, como enteros** (SQLite no tiene tipo decimal) y siempre se calculan en el servidor.
+
+## 5. Etapas
+
+Una por vez. Cada una termina con lint, tsc y build en verde, una prueba en iPhone (y en iPad si toca el panel) y un commit.
+
+### Etapa 0: base técnica y prueba de humo
+- `create-next-app` con Next 16 en esta carpeta, y deploy a Cloudflare con OpenNext en una URL `*.workers.dev`.
+- Probar en el deploy real: rutas `/es`, `/en` y `/it`; login con Clerk (código por email y Google); una lectura y una escritura en D1; una página protegida para la admin.
+- **Criterio:** todo funciona en el iPhone. Si el proxy no anda en Cloudflare (ver el riesgo en la sección 2), frenar y decidir antes de seguir.
+
+### Etapa 1: diseño y home con contenido provisorio
+- Tokens (colores, tipografía, puntada) y layout público: encabezado, selector de idioma, pie y WhatsApp flotante.
+- Home completa con placeholders: hero, patrones, cursos, clases, "Acerca de mí", Instagram y newsletter (el formulario todavía no envía nada).
+- Capturas en iPhone para revisar el diseño.
+
+### Etapa 2: base de datos y esqueleto del panel
+- Esquema de Drizzle y migraciones en D1, y rol admin en Clerk.
+- Panel `/admin`, pensado para iPhone y iPad: navegación, listas y formularios grandes.
+
+### Etapa 3: clases presenciales
+- La mamá carga, edita y desactiva horarios y marca si hay cupo.
+- Sección pública con botón de WhatsApp que arma el mensaje ("Hola, quiero consultar por la clase del martes 14:00 en Oveja Reina").
+
+### Etapa 4: patrones (sin pagos)
+- Alta y edición en el panel: textos, portada, datos, PDF por idioma (a R2) y bloques extra.
+- Catálogo y página del patrón con visor pdf.js. Los patrones gratis piden iniciar sesión.
+
+### Etapa 5: traducción automática
+- Botón "Traducir" en el panel (DeepL) y marca de "revisado" por idioma.
+
+### Etapa 6: compras con Mercado Pago y transferencia
+- Botón "Comprar" → Checkout Pro → webhook con firma validada e idempotente → compra aprobada.
+- Transferencia: se muestran alias y CBU, la compra queda pendiente, la clienta manda el comprobante por WhatsApp y la mamá la aprueba en el panel.
+- Sección "Mis compras" para la clienta y lista de compras en el panel.
+
+### Etapa 7: marca de agua y descarga
+- El PDF se genera con el email de la compradora (pdf-lib), detrás de una ruta que verifica la compra. Lo usan tanto el visor como el botón de descarga.
+
+### Etapa 8: cursos grabados
+- Módulos y clases con videos de YouTube no listados y material adjunto, visibles solo para quien compró.
+
+### Etapa 9: dominio, emails y newsletter
+- Conectar el dominio `.com.ar` a Cloudflare y configurar Email Routing (`hola@…` → Gmail).
+- Resend: emails de "Compra confirmada" y "Transferencia aprobada".
+- Newsletter: alta con confirmación, baja y envío desde el panel.
+
+### Etapa 10: Instagram
+- Conectar la cuenta con la app de Meta, guardar el token, renovarlo y refrescar los posteos con Cron, y avisar por email si falla.
+
+### Etapa 11: PayPal
+- Precios en dólares con PayPal Orders y webhook.
+
+### Etapa 12: legales y lanzamiento
+- Términos y condiciones, política de privacidad, botón de arrepentimiento (Resolución 424/2020) y aviso de cookies si hace falta.
+- Pasar Mercado Pago y PayPal a producción, revisar los textos y hacer una compra real de prueba.
+
+## 6. Tareas fuera del código (en paralelo)
+
+- [ ] **Dominio:** elegir el nombre y que la mamá lo registre en NIC Argentina con su clave fiscal (ella queda como titular).
+- [ ] **Fiscal:** consultar con un contador cómo cobrar siendo jubilada (por ejemplo, si le conviene el monotributo). Mercado Pago informa los cobros a ARCA.
+- [ ] **Mercado Pago:** la cuenta tiene que estar a nombre de la mamá; crear una aplicación en Mercado Pago Developers.
+- [ ] **PayPal:** verificar cómo retirar la plata desde Argentina antes de la Etapa 11 (históricamente no se puede retirar directo a un banco argentino).
+- [ ] **Cuentas:** Cloudflare y Clerk (una app nueva) para la Etapa 0; DeepL y Resend más adelante.
+- [ ] **Contenido:** nombre de la mamá, texto "Acerca de mí", fotos de los tejidos, primeros patrones en PDF y número de WhatsApp.
