@@ -19,9 +19,9 @@
     {
       "binding": "DB",
       "database_name": "por-amor-al-arte",
-      // Se reemplaza por el ID real después de `wrangler d1 create por-amor-al-arte`.
-      // En local no hace falta: Wrangler simula la base en .wrangler/.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Base real en Cloudflare (región: este de Norteamérica, la más cercana a Argentina).
+      // En local, Wrangler simula esta base en .wrangler/.
+      "database_id": "3637a408-be19-4b34-abb9-c9aae6bc18ca",
       "migrations_dir": "migraciones"
     }
   ],
