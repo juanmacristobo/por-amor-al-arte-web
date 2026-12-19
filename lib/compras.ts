@@ -3,9 +3,10 @@ import { and, desc, eq, inArray } from "drizzle-orm";
 import { compras, productos, textosProducto } from "@/db/esquema";
 import { getDB } from "./db";
 import type { Idioma } from "./idiomas";
+import { urlPortada } from "./patrones";
 
 export type Compra = typeof compras.$inferSelect;
-export type CompraConProducto = Compra & { titulo: string; slug: string; tipo: "patron" | "curso" };
+export type CompraConProducto = Compra & { titulo: string; slug: string; tipo: "patron" | "curso"; portada: string | null };
 
 /** Dirección pública de un producto, según sea patrón o curso. */
 export function urlProducto(tipo: "patron" | "curso", slug: string, idioma: Idioma) {
@@ -30,7 +31,9 @@ async function conProducto(lista: Compra[], idioma: Idioma): Promise<CompraConPr
   const db = await getDB();
   const ids = [...new Set(lista.map((c) => c.productoId))];
   const [prods, textos] = await Promise.all([
-    db.select({ id: productos.id, slug: productos.slug, tipo: productos.tipo }).from(productos).where(inArray(productos.id, ids)),
+    db
+      .select({ id: productos.id, slug: productos.slug, tipo: productos.tipo, portada: productos.portada })
+      .from(productos).where(inArray(productos.id, ids)),
     db.select().from(textosProducto).where(inArray(textosProducto.productoId, ids)),
   ]);
   return lista.map((c) => {
@@ -39,7 +42,7 @@ async function conProducto(lista: Compra[], idioma: Idioma): Promise<CompraConPr
       textos.find((t) => t.productoId === c.productoId && t.idioma === idioma)?.titulo ??
       textos.find((t) => t.productoId === c.productoId && t.idioma === "es")?.titulo ??
       "";
-    return { ...c, titulo, slug: p?.slug ?? "", tipo: p?.tipo ?? "patron" };
+    return { ...c, titulo, slug: p?.slug ?? "", tipo: p?.tipo ?? "patron", portada: urlPortada(p?.portada ?? null) };
   });
 }
 

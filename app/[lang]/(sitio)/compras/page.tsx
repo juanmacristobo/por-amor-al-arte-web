@@ -43,8 +43,15 @@ export default async function MisCompras() {
             <li key={c.id}>
               <Link
                 href={`/${idioma}/compras/${c.id}`}
-                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border-2 border-crema bg-white px-4 py-4 hover:border-rosa"
+                className="flex items-center gap-4 rounded-lg border-2 border-crema bg-white p-3 hover:border-rosa"
               >
+                {c.portada ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={c.portada} alt="" className="aspect-[4/5] w-20 shrink-0 rounded-md object-cover sm:w-24" />
+                ) : (
+                  <span className="aspect-[4/5] w-20 shrink-0 rounded-md bg-crema sm:w-24" aria-hidden="true" />
+                )}
+                <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
                 <span className="min-w-0">
                   <span className="block text-xl font-medium">{c.titulo}</span>
                   <span className="block text-chocolate-suave">
@@ -56,6 +63,7 @@ export default async function MisCompras() {
                   <span className={c.estado === "aprobada" ? "block font-medium" : "block text-chocolate-suave"}>
                     {t.estados[c.estado]}
                   </span>
+                </span>
                 </span>
               </Link>
             </li>

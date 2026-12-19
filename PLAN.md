@@ -214,4 +214,10 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - [ ] **Fiscal:** consultar con un contador cómo cobrar siendo jubilada (por ejemplo, si le conviene el monotributo). Las transferencias que recibe una cuenta también son visibles para ARCA.
 - [ ] **PayPal:** cuenta a nombre de la mamá, y verificar cómo retirar la plata desde Argentina antes de la Etapa 11 (históricamente no se puede retirar directo a un banco argentino).
 - [ ] **Cuentas:** Cloudflare y Clerk (una app nueva) para la Etapa 0; DeepL y Resend más adelante.
-- [ ] **Contenido:** nombre de la mamá, texto "Acerca de mí", fotos de los tejidos, primeros patrones en PDF y número de WhatsApp.
+- [ ] **Contenido:** texto "Acerca de mí" y primeros patrones en PDF (nombre y WhatsApp ya están).
+
+### Para pedirle a María Silvina
+Lista que va armando Juanma; se tacha cuando llega.
+- [ ] **Foto de ella** en buena calidad, para "Sobre mí" (hoy está la de la remera tejida sacada de Instagram).
+- [ ] **Fotos de sus tejidos** en buena calidad, los originales del teléfono (las de Instagram llegan a 640 px).
+- [ ] **Datos bancarios para recibir transferencias:** alias, titular y, si quiere, CBU. Los carga ella en Panel → Ajustes.
