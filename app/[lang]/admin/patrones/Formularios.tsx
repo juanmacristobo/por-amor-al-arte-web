@@ -2,15 +2,18 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { agregarBloque, cambiarEstado, crearPatron, guardarPatron, type Estado } from "./acciones";
+import { cambiarEstadoCurso, crearCurso, guardarCurso } from "../cursos/acciones";
+
+// Los mismos formularios sirven para patrones y para cursos (prop `curso`).
 
 export const campo =
   "mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate";
-const areaTexto =
+export const areaTexto =
   "mt-2 min-h-32 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 py-3 text-base focus:border-chocolate";
-const botonPrincipal =
+export const botonPrincipal =
   "min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave disabled:opacity-60";
 
-function Mensaje({ estado }: { estado: Estado }) {
+export function Mensaje({ estado }: { estado: Estado }) {
   return (
     <p role="status" className={estado?.ok === false ? "font-medium text-red-800" : "font-medium"}>
       {estado?.mensaje}
@@ -23,19 +26,19 @@ type Idioma = keyof typeof NOMBRES_IDIOMA;
 
 // ---------- Nuevo patrón ----------
 
-export function FormNuevoPatron({ idioma }: { idioma: string }) {
-  const [estado, accion, guardando] = useActionState<Estado, FormData>(crearPatron, null);
+export function FormNuevoPatron({ idioma, curso = false }: { idioma: string; curso?: boolean }) {
+  const [estado, accion, guardando] = useActionState<Estado, FormData>(curso ? crearCurso : crearPatron, null);
   return (
     <form action={accion} className="flex flex-col gap-3 sm:flex-row sm:items-end">
       <input type="hidden" name="idioma" value={idioma} />
       <div className="flex-1">
         <label htmlFor="titulo" className="block font-medium">
-          Nombre del patrón
+          Nombre del {curso ? "curso" : "patrón"}
         </label>
-        <input id="titulo" name="titulo" required maxLength={120} placeholder="Por ejemplo: Bolso de totora" className={campo} />
+        <input id="titulo" name="titulo" required maxLength={120} placeholder={curso ? "Por ejemplo: Crochet desde cero" : "Por ejemplo: Bolso de totora"} className={campo} />
       </div>
       <button type="submit" disabled={guardando} className={botonPrincipal}>
-        {guardando ? "Creando…" : "Crear patrón"}
+        {guardando ? "Creando…" : curso ? "Crear curso" : "Crear patrón"}
       </button>
       <Mensaje estado={estado} />
     </form>
@@ -58,8 +61,8 @@ type ValoresPatron = {
   textos: Partial<Record<Idioma, { titulo: string; descripcion: string }>>;
 };
 
-export function FormPatron({ valores }: { valores: ValoresPatron }) {
-  const [estado, accion, guardando] = useActionState<Estado, FormData>(guardarPatron, null);
+export function FormPatron({ valores, curso = false }: { valores: ValoresPatron; curso?: boolean }) {
+  const [estado, accion, guardando] = useActionState<Estado, FormData>(curso ? guardarCurso : guardarPatron, null);
   const [gratis, setGratis] = useState(valores.gratis);
 
   const textosIdioma = (idioma: Idioma, obligatorio: boolean) => (
@@ -148,7 +151,7 @@ export function FormPatron({ valores }: { valores: ValoresPatron }) {
       </fieldset>
 
       <fieldset className="grid gap-5 sm:grid-cols-2">
-        <legend className="mb-3 text-xl font-semibold">Datos del patrón</legend>
+        <legend className="mb-3 text-xl font-semibold">Datos del {curso ? "curso" : "patrón"}</legend>
         <div>
           <label htmlFor="dificultad" className="block font-medium">
             Dificultad
@@ -164,8 +167,10 @@ export function FormPatron({ valores }: { valores: ValoresPatron }) {
           <label htmlFor="categoria" className="block font-medium">
             Categoría
           </label>
-          <input id="categoria" name="categoria" maxLength={60} placeholder="Bolsos, amigurumis…" defaultValue={valores.categoria} className={campo} />
+          <input id="categoria" name="categoria" maxLength={60} placeholder={curso ? "Básicos, técnicas…" : "Bolsos, amigurumis…"} defaultValue={valores.categoria} className={campo} />
         </div>
+        {!curso && (
+          <>
         <div>
           <label htmlFor="aguja" className="block font-medium">
             Aguja
@@ -184,12 +189,14 @@ export function FormPatron({ valores }: { valores: ValoresPatron }) {
           </label>
           <textarea id="materiales" name="materiales" maxLength={1000} defaultValue={valores.materiales} className={areaTexto} />
         </div>
+          </>
+        )}
       </fieldset>
 
       <details className="rounded-lg border-2 border-crema bg-white px-4 py-3">
         <summary className="flex min-h-11 cursor-pointer items-center font-medium">Dirección de la página (avanzado)</summary>
         <p className="mt-2 text-chocolate-suave">
-          Es la parte final del link del patrón. Se arma sola con el nombre; cambiala solo si hace falta.
+          Es la parte final del link del {curso ? "curso" : "patrón"}. Se arma sola con el nombre; cambiala solo si hace falta.
         </p>
         <input id="slug" name="slug" aria-label="Dirección de la página" maxLength={80} defaultValue={valores.slug} className={campo} />
       </details>
@@ -206,8 +213,8 @@ export function FormPatron({ valores }: { valores: ValoresPatron }) {
 
 // ---------- Publicar / ocultar ----------
 
-export function BotonPublicar({ id, publicado }: { id: number; publicado: boolean }) {
-  const [estado, accion, guardando] = useActionState<Estado, FormData>(cambiarEstado, null);
+export function BotonPublicar({ id, publicado, curso = false }: { id: number; publicado: boolean; curso?: boolean }) {
+  const [estado, accion, guardando] = useActionState<Estado, FormData>(curso ? cambiarEstadoCurso : cambiarEstado, null);
   return (
     <form action={accion} className="space-y-2">
       <input type="hidden" name="id" value={id} />

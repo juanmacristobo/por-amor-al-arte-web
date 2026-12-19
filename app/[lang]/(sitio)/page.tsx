@@ -2,13 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { INSTAGRAM_URL, enlaceWhatsApp } from "@/lib/config";
 import { leerAjustes } from "@/lib/ajustes";
-import { CURSOS_DEMO, POSTEOS_DEMO } from "@/lib/contenido-demo";
-import { completar, formatearPrecio } from "@/lib/formato";
+import { POSTEOS_DEMO } from "@/lib/contenido-demo";
+import { listarCursosPublicos } from "@/lib/cursos";
+import { completar } from "@/lib/formato";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
 import { listarPatronesPublicos } from "@/lib/patrones";
 import { getDiccionario, idiomaActual } from "../diccionarios";
 import { MarcoVintage } from "../componentes/MarcoVintage";
 import { TarjetaPatron } from "../componentes/TarjetaPatron";
+import { TarjetaCurso } from "../componentes/TarjetaCurso";
 
 // Home de la Etapa 1. El contenido es de ejemplo (lib/contenido-demo.ts);
 // desde la Etapa 2 sale de la base y lo carga María Silvina.
@@ -18,6 +20,7 @@ export default async function Inicio() {
   const { whatsapp } = await leerAjustes();
   const horarios = await leerHorariosPublicos();
   const patrones = await listarPatronesPublicos(idioma, 4);
+  const cursos = await listarCursosPublicos(idioma, 4);
 
   // "Hola María Silvina, quiero consultar por la clase del martes a las 14:00 en Oveja Reina."
   const mensajeClase = (h: Horario) => {
@@ -93,32 +96,25 @@ export default async function Inicio() {
       {/* Cursos grabados */}
       <section id="cursos" aria-labelledby="t-cursos" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <Encabezado id="t-cursos" titulo={dic.cursos.titulo} bajada={dic.cursos.bajada} />
-        <ul className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">
-          {CURSOS_DEMO.map((c) => (
-            <li key={c.slug} className="grid grid-cols-[7.5rem_1fr] items-start gap-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-              <Image
-                src={c.foto}
-                alt={c.alt[idioma]}
-                width={c.ancho}
-                height={c.alto}
-                sizes="(min-width: 640px) 11rem, 7.5rem"
-                className="aspect-[3/4] w-full rounded-md object-cover"
-              />
-              <div>
-                <h3 className="text-2xl leading-tight font-medium">{c.nombre[idioma]}</h3>
-                <p className="mt-2 text-chocolate-suave">{c.resumen[idioma]}</p>
-                <p className="mt-3 text-base">
-                  {completar(dic.cursos.clases, { n: c.clases })},{" "}
-                  {completar(dic.cursos.duracion, { h: Math.floor(c.minutos / 60), m: c.minutos % 60 })}
-                </p>
-                <p className="mt-1 text-base">
-                  {formatearPrecio(c.precioArs, "ARS", idioma)}
-                  <span className="text-chocolate-suave"> / {formatearPrecio(c.precioUsd, "USD", idioma)}</span>
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        {cursos.length === 0 ? (
+          <p className="mt-10 max-w-[40rem] rounded-lg bg-rubor px-5 py-4">{dic.cursos.vacio}</p>
+        ) : (
+          <>
+            <ul className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">
+              {cursos.map((c) => (
+                <li key={c.id}>
+                  <TarjetaCurso curso={c} idioma={idioma} dic={dic} />
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={`/${idioma}/cursos`}
+              className="mt-10 inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-6 text-lg font-medium hover:bg-rubor"
+            >
+              {dic.cursos.verTodos}
+            </Link>
+          </>
+        )}
       </section>
 
       {/* Clases presenciales: la agenda sobre las rayas del logo */}

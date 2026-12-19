@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 
 type Props = {
   productoId: number;
-  tipo: "pdf" | "portada";
+  tipo: "pdf" | "portada" | "material";
+  claseId?: number;
   idioma?: string;
   texto: string;
 };
@@ -27,7 +28,7 @@ async function achicarFoto(archivo: File): Promise<Blob> {
   );
 }
 
-export function SubirArchivo({ productoId, tipo, idioma, texto }: Props) {
+export function SubirArchivo({ productoId, tipo, idioma, claseId, texto }: Props) {
   const entrada = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const [estado, setEstado] = useState<{ subiendo: boolean; error?: string }>({ subiendo: false });
@@ -46,6 +47,7 @@ export function SubirArchivo({ productoId, tipo, idioma, texto }: Props) {
 
       const parametros = new URLSearchParams({ tipo, producto: String(productoId), nombre: archivo.name });
       if (idioma) parametros.set("idioma", idioma);
+      if (claseId) parametros.set("clase", String(claseId));
       const respuesta = await fetch(`/api/admin/subir?${parametros}`, {
         method: "PUT",
         headers: { "Content-Type": tipoContenido },
@@ -75,7 +77,7 @@ export function SubirArchivo({ productoId, tipo, idioma, texto }: Props) {
       <input
         ref={entrada}
         type="file"
-        accept={tipo === "pdf" ? "application/pdf" : "image/*"}
+        accept={tipo === "portada" ? "image/*" : "application/pdf"}
         className="sr-only"
         tabIndex={-1}
         aria-hidden="true"

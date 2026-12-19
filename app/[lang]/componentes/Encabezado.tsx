@@ -13,7 +13,7 @@ export function Encabezado({ idioma, dic }: Props) {
   const t = dic.nav;
   const secciones = [
     { href: `/${idioma}/patrones`, texto: t.patrones },
-    { href: `/${idioma}#cursos`, texto: t.cursos },
+    { href: `/${idioma}/cursos`, texto: t.cursos },
     { href: `/${idioma}#clases`, texto: t.clases },
     { href: `/${idioma}#sobre-mi`, texto: t.sobreMi },
   ];

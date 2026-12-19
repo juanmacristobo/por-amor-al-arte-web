@@ -5,69 +5,6 @@ import type { Idioma } from "./idiomas";
 
 type Texto = Record<Idioma, string>;
 
-export type CursoDemo = {
-  slug: string;
-  nombre: Texto;
-  resumen: Texto;
-  foto: string;
-  ancho: number;
-  alto: number;
-  alt: Texto;
-  clases: number;
-  minutos: number;
-  precioArs: number;
-  precioUsd: number;
-};
-
-export const CURSOS_DEMO: CursoDemo[] = [
-  {
-    slug: "crochet-desde-cero",
-    nombre: { es: "Crochet desde cero", en: "Crochet from scratch", it: "Uncinetto da zero" },
-    resumen: {
-      es: "Cómo agarrar la aguja, los puntos básicos y tu primer proyecto terminado.",
-      en: "How to hold the hook, the basic stitches and your first finished project.",
-      it: "Come tenere l'uncinetto, i punti base e il tuo primo progetto finito.",
-    },
-    foto: "/fotos/ovillo-y-aguja.jpg",
-    ancho: 360,
-    alto: 640,
-    alt: {
-      es: "Ovillo de hilo crudo con una aguja de crochet",
-      en: "Ball of natural yarn with a crochet hook",
-      it: "Gomitolo di filato naturale con un uncinetto",
-    },
-    clases: 8,
-    minutos: 200,
-    precioArs: 24000,
-    precioUsd: 25,
-  },
-  {
-    slug: "bordes-y-terminaciones",
-    nombre: {
-      es: "Bordes y terminaciones",
-      en: "Edges and finishing",
-      it: "Bordi e rifiniture",
-    },
-    resumen: {
-      es: "Bordes fáciles, borde invisible y costura invisible para que tus tejidos queden prolijos.",
-      en: "Easy edges, invisible edging and invisible seams for neat, polished pieces.",
-      it: "Bordi facili, bordo invisibile e cucitura invisibile per lavori ben rifiniti.",
-    },
-    foto: "/fotos/ovillo-y-mate.jpg",
-    ancho: 360,
-    alto: 640,
-    alt: {
-      es: "Tejido calado blanco junto a un mate y un termo",
-      en: "White lace crochet next to a mate gourd and a thermos",
-      it: "Lavoro traforato bianco accanto a un mate e un thermos",
-    },
-    clases: 5,
-    minutos: 105,
-    precioArs: 15000,
-    precioUsd: 16,
-  },
-];
-
 export type PosteoDemo = { url: string; foto: string; alt: Texto };
 
 // Hasta la Etapa 10 (API de Instagram) son fijos: los últimos posteos con tejidos.

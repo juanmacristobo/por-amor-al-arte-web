@@ -4,47 +4,17 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { and, count, eq } from "drizzle-orm";
 import { bloquesExtra, compras, pdfsPatron, productos, textosProducto } from "@/db/esquema";
-import { exigirAdmin, SinPermiso } from "@/lib/admin";
+import { exigirAdmin } from "@/lib/admin";
+import { aCentavos, idDe, idiomaPanel, texto, verificar, type Estado } from "@/lib/panel";
 import { getArchivos } from "@/lib/archivos";
 import { getDB } from "@/lib/db";
 import { IDIOMAS, esIdioma } from "@/lib/idiomas";
 import { crearSlug, leerPatron, slugLibre, type DatosPatron } from "@/lib/patrones";
 import { idYouTube } from "@/lib/youtube";
 
-export type Estado = { ok: boolean; mensaje: string } | null;
+export type { Estado } from "@/lib/panel";
 
 const DIFICULTADES = ["inicial", "intermedio", "avanzado"] as const;
-
-async function verificar(): Promise<Estado> {
-  try {
-    await exigirAdmin();
-    return null;
-  } catch (e) {
-    if (e instanceof SinPermiso) return { ok: false, mensaje: e.message };
-    throw e;
-  }
-}
-
-const texto = (datos: FormData, campo: string, max = 5000) => String(datos.get(campo) ?? "").trim().slice(0, max);
-const idDe = (datos: FormData, campo = "id") => {
-  const n = Number(datos.get(campo));
-  return Number.isInteger(n) && n > 0 ? n : null;
-};
-const idiomaPanel = (datos: FormData) => {
-  const i = String(datos.get("idioma") ?? "");
-  return esIdioma(i) ? i : "es";
-};
-
-/** "9.500" o "9500" -> 950000 centavos; "10,50" -> 1050. Vacío -> null. */
-function aCentavos(valor: string): number | null | "error" {
-  const limpio = valor.replace(/\s/g, "");
-  if (!limpio) return null;
-  // Formato argentino: punto de miles y coma decimal.
-  const normal = limpio.includes(",") ? limpio.replace(/\./g, "").replace(",", ".") : limpio.replace(/\.(?=\d{3}(\D|$))/g, "");
-  const numero = Number(normal);
-  if (!Number.isFinite(numero) || numero < 0) return "error";
-  return Math.round(numero * 100);
-}
 
 function refrescar() {
   revalidatePath("/", "layout");

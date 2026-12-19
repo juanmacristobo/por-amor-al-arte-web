@@ -16,8 +16,8 @@ export default async function PaginaPagos() {
       <div>
         <h1 className="text-3xl font-semibold">Pagos</h1>
         <p className="mt-3 max-w-prose">
-          Cuando te llegue la plata de una compra, tocá «Confirmar pago» y la clienta va a poder ver el patrón al
-          instante. Si no llegó, «Rechazar».
+          Cuando te llegue la plata de una compra, tocá «Confirmar pago» y la clienta va a tener acceso a lo que
+          compró al instante. Si no llegó, «Rechazar».
         </p>
       </div>
 
@@ -56,7 +56,7 @@ export default async function PaginaPagos() {
                   </form>
                   <form action={rechazarPago}>
                     <input type="hidden" name="id" value={c.id} />
-                    <BotonConfirmar pregunta={`¿Rechazar la compra n.º ${c.id} de ${c.email}? La clienta no va a poder ver el patrón.`}>
+                    <BotonConfirmar pregunta={`¿Rechazar la compra n.º ${c.id} de ${c.email}? La clienta no va a tener acceso.`}>
                       Rechazar
                     </BotonConfirmar>
                   </form>

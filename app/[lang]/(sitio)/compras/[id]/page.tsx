@@ -70,7 +70,7 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
 
       <dl className="mt-6 divide-y divide-dashed divide-chocolate/30 border-y border-dashed border-chocolate/30">
         <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
-          <dt className="text-chocolate-suave">{dic.patrones.titulo}</dt>
+          <dt className="text-chocolate-suave">{t.producto}</dt>
           <dd>{compra.titulo}</dd>
         </div>
         <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
@@ -86,7 +86,7 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
             href={urlVer}
             className="mt-4 inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
           >
-            {t.verlo}
+            {compra.tipo === "curso" ? t.verCurso : t.verlo}
           </Link>
         </div>
       )}

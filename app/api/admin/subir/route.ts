@@ -1,5 +1,5 @@
 import { and, eq } from "drizzle-orm";
-import { pdfsPatron, productos } from "@/db/esquema";
+import { clases, modulos, pdfsPatron, productos } from "@/db/esquema";
 import { exigirAdmin, SinPermiso } from "@/lib/admin";
 import { UMBRAL_FRENO, espacioUsado, getArchivos } from "@/lib/archivos";
 import { getDB } from "@/lib/db";
@@ -55,7 +55,7 @@ async function subir(request: Request) {
 
   const db = await getDB();
   const [producto] = await db.select({ id: productos.id, portada: productos.portada }).from(productos).where(eq(productos.id, productoId));
-  if (!producto) return error("No encontré ese patrón.", 404);
+  if (!producto) return error("No encontré ese patrón o curso.", 404);
 
   // Freno de espacio: nunca pasar el plan gratis de R2.
   if ((await espacioUsado()) + bytes > UMBRAL_FRENO) {
@@ -80,6 +80,26 @@ async function subir(request: Request) {
     } else {
       await db.insert(pdfsPatron).values({ productoId, idioma, claveR2: clave, nombreArchivo: nombre, bytes });
     }
+    return Response.json({ ok: true });
+  }
+
+  if (tipo === "material") {
+    // Material de una clase de curso (un PDF). Se verifica que la clase sea de este curso.
+    if (tipoContenido !== "application/pdf") return error("El material tiene que ser un PDF.");
+    const claseId = Number(url.searchParams.get("clase"));
+    const [clase] = Number.isInteger(claseId)
+      ? await db
+          .select({ id: clases.id, clave: clases.materialClaveR2 })
+          .from(clases)
+          .innerJoin(modulos, eq(modulos.id, clases.moduloId))
+          .where(and(eq(clases.id, claseId), eq(modulos.productoId, productoId)))
+      : [];
+    if (!clase) return error("No encontré esa clase.", 404);
+
+    const clave = `cursos/${productoId}/clase-${clase.id}-${sello}.pdf`;
+    await archivos.put(clave, conLargo(request.body, bytes), { httpMetadata: { contentType: "application/pdf" } });
+    await db.update(clases).set({ materialClaveR2: clave }).where(eq(clases.id, clase.id));
+    if (clase.clave) await archivos.delete(clase.clave);
     return Response.json({ ok: true });
   }
 
