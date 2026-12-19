@@ -52,12 +52,19 @@ export function SubirArchivo({ productoId, tipo, idioma, texto }: Props) {
         body: cuerpo,
       });
       const resultado = (await respuesta.json().catch(() => null)) as { ok: boolean; mensaje?: string } | null;
-      if (!respuesta.ok || !resultado?.ok) throw new Error(resultado?.mensaje ?? "No se pudo subir. Probá de nuevo.");
+      if (!respuesta.ok || !resultado?.ok) {
+        const detalle =
+          respuesta.status === 413 ? "El archivo es demasiado grande (más de 100 MB)." : `No se pudo subir (error ${respuesta.status}). Probá de nuevo.`;
+        throw new Error(resultado?.mensaje ?? detalle);
+      }
 
       setEstado({ subiendo: false });
       router.refresh();
     } catch (e) {
-      setEstado({ subiendo: false, error: e instanceof Error ? e.message : "No se pudo subir." });
+      setEstado({
+        subiendo: false,
+        error: e instanceof TypeError ? "Se cortó la conexión mientras subía. Revisá internet y probá de nuevo." : e instanceof Error ? e.message : "No se pudo subir.",
+      });
     } finally {
       if (entrada.current) entrada.current.value = "";
     }

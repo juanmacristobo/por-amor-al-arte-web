@@ -15,7 +15,26 @@ function error(mensaje: string, estado = 400) {
   return Response.json({ ok: false, mensaje }, { status: estado });
 }
 
+// R2 exige saber cuánto pesa lo que recibe. Al pasar por el proxy de Next el cuerpo
+// pierde ese dato, así que se lo volvemos a dar con un FixedLengthStream (de Cloudflare),
+// sin cargar el archivo entero en memoria.
+function conLargo(cuerpo: ReadableStream, bytes: number) {
+  const { readable, writable } = new FixedLengthStream(bytes);
+  void cuerpo.pipeTo(writable).catch(() => {});
+  return readable;
+}
+
 export async function PUT(request: Request) {
+  try {
+    return await subir(request);
+  } catch (e) {
+    // Queda en los registros del Worker (Cloudflare → Observability) y la admin ve un aviso claro.
+    console.error("Error al subir un archivo", e);
+    return error("Hubo un problema en el servidor al guardar el archivo. Probá de nuevo en un rato.", 500);
+  }
+}
+
+async function subir(request: Request) {
   try {
     await exigirAdmin();
   } catch (e) {
@@ -51,7 +70,7 @@ export async function PUT(request: Request) {
     if (tipoContenido !== "application/pdf") return error("El archivo tiene que ser un PDF.");
 
     const clave = `patrones/${productoId}/${idioma}-${sello}.pdf`;
-    await archivos.put(clave, request.body, { httpMetadata: { contentType: "application/pdf" } });
+    await archivos.put(clave, conLargo(request.body, bytes), { httpMetadata: { contentType: "application/pdf" } });
 
     const condicion = and(eq(pdfsPatron.productoId, productoId), eq(pdfsPatron.idioma, idioma));
     const [anterior] = await db.select().from(pdfsPatron).where(condicion);
@@ -69,7 +88,7 @@ export async function PUT(request: Request) {
     if (!extension) return error("La portada tiene que ser una foto (JPG, PNG o WebP).");
 
     const clave = `portadas/${productoId}-${sello}.${extension}`;
-    await archivos.put(clave, request.body, { httpMetadata: { contentType: tipoContenido } });
+    await archivos.put(clave, conLargo(request.body, bytes), { httpMetadata: { contentType: tipoContenido } });
     await db.update(productos).set({ portada: clave }).where(eq(productos.id, productoId));
     if (producto.portada) await archivos.delete(producto.portada);
     return Response.json({ ok: true });
