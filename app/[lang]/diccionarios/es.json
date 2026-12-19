@@ -1,19 +1,91 @@
 {
   "sitio": {
     "titulo": "Por Amor al Arte",
-    "descripcion": "Patrones y cursos de crochet"
+    "descripcion": "Patrones, cursos grabados y clases de crochet y tricot de María Silvina, en Bahía Blanca."
   },
-  "pruebaHumo": {
-    "titulo": "Prueba técnica (Etapa 0)",
-    "idioma": "Idioma",
-    "sesion": "Sesión",
+  "nav": {
+    "saltar": "Ir al contenido",
+    "inicio": "Por Amor al Arte, inicio",
+    "patrones": "Patrones",
+    "cursos": "Cursos",
+    "clases": "Clases",
+    "sobreMi": "Sobre mí",
+    "menu": "Menú",
     "entrar": "Entrar",
-    "sinSesion": "No iniciaste sesión.",
-    "conSesion": "Iniciaste sesión.",
-    "baseDeDatos": "Base de datos",
-    "registros": "Registros guardados",
-    "agregar": "Agregar un registro",
-    "panel": "Ir al panel de administración"
+    "panel": "Panel",
+    "idioma": "Idioma"
+  },
+  "hero": {
+    "titulo": "Crochet y tricot, explicados punto por punto",
+    "texto": "Soy María Silvina y enseño a tejer en Bahía Blanca. Acá encontrás mis patrones, mis cursos grabados y los horarios de mis clases.",
+    "verPatrones": "Ver patrones",
+    "verCursos": "Ver cursos",
+    "altFoto": "Cuadraditos granny tejidos al crochet en rosa, menta, lila y blanco"
+  },
+  "patrones": {
+    "titulo": "Patrones",
+    "bajada": "Descargás el PDF y seguís el paso a paso a tu ritmo. Algunos incluyen videos.",
+    "gratis": "Gratis",
+    "dificultad": {
+      "inicial": "Nivel inicial",
+      "intermedio": "Nivel intermedio",
+      "avanzado": "Nivel avanzado"
+    }
+  },
+  "cursos": {
+    "titulo": "Cursos grabados",
+    "bajada": "Clases en video para mirar cuando quieras, todas las veces que necesites.",
+    "clases": "{n} clases",
+    "duracion": "{h} h {m} min en total"
+  },
+  "clases": {
+    "titulo": "Clases presenciales",
+    "bajada": "Talleres mensuales en grupos chicos: una clase por semana, de una hora y media.",
+    "hayCupo": "Hay lugar",
+    "completo": "Completo",
+    "consultar": "Consultar por WhatsApp",
+    "mensaje": "Hola María Silvina, quiero consultar por las clases presenciales.",
+    "lugares": {
+      "oveja_reina": "En Oveja Reina",
+      "zona_terrada": "Zona Terrada 2500"
+    },
+    "dias": {
+      "lunes": "Lunes",
+      "martes": "Martes",
+      "miercoles": "Miércoles",
+      "jueves": "Jueves",
+      "viernes": "Viernes",
+      "sabado": "Sábado"
+    }
+  },
+  "sobreMi": {
+    "titulo": "Sobre mí",
+    "parrafos": [
+      "Texto provisorio. Acá va la presentación de María Silvina: cómo empezó a tejer, qué le gusta enseñar y cómo son sus clases.",
+      "Lo va a escribir ella, y lo va a poder cambiar desde el panel cuando quiera."
+    ],
+    "altFoto": "María Silvina con una remera que tejió ella"
+  },
+  "instagram": {
+    "titulo": "En Instagram",
+    "seguir": "Seguir a @poramoralartebb",
+    "verPosteo": "Ver en Instagram"
+  },
+  "newsletter": {
+    "titulo": "Novedades por email",
+    "texto": "Te aviso cuando salen patrones y cursos nuevos.",
+    "etiqueta": "Tu email",
+    "placeholder": "tu@email.com",
+    "boton": "Suscribirme",
+    "pronto": "Muy pronto vas a poder suscribirte."
+  },
+  "pie": {
+    "lugar": "Bahía Blanca, Argentina",
+    "redes": "Redes"
+  },
+  "whatsapp": {
+    "etiqueta": "Escribir por WhatsApp",
+    "mensaje": "Hola María Silvina, te escribo desde la web."
   },
   "admin": {
     "titulo": "Panel de administración",

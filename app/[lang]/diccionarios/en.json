@@ -1,19 +1,91 @@
 {
   "sitio": {
     "titulo": "Por Amor al Arte",
-    "descripcion": "Crochet patterns and courses"
+    "descripcion": "Crochet and knitting patterns, recorded courses and classes by María Silvina, in Bahía Blanca, Argentina."
   },
-  "pruebaHumo": {
-    "titulo": "Technical test (Stage 0)",
-    "idioma": "Language",
-    "sesion": "Session",
+  "nav": {
+    "saltar": "Skip to content",
+    "inicio": "Por Amor al Arte, home",
+    "patrones": "Patterns",
+    "cursos": "Courses",
+    "clases": "Classes",
+    "sobreMi": "About me",
+    "menu": "Menu",
     "entrar": "Sign in",
-    "sinSesion": "You are not signed in.",
-    "conSesion": "You are signed in.",
-    "baseDeDatos": "Database",
-    "registros": "Saved records",
-    "agregar": "Add a record",
-    "panel": "Go to the admin panel"
+    "panel": "Admin",
+    "idioma": "Language"
+  },
+  "hero": {
+    "titulo": "Crochet and knitting, explained stitch by stitch",
+    "texto": "I'm María Silvina and I teach knitting and crochet in Bahía Blanca, Argentina. Here you'll find my patterns, my recorded courses and my class schedule.",
+    "verPatrones": "See patterns",
+    "verCursos": "See courses",
+    "altFoto": "Crochet granny squares in pink, mint, lilac and white"
+  },
+  "patrones": {
+    "titulo": "Patterns",
+    "bajada": "Download the PDF and follow the steps at your own pace. Some include videos.",
+    "gratis": "Free",
+    "dificultad": {
+      "inicial": "Beginner",
+      "intermedio": "Intermediate",
+      "avanzado": "Advanced"
+    }
+  },
+  "cursos": {
+    "titulo": "Recorded courses",
+    "bajada": "Video lessons to watch whenever you like, as many times as you need.",
+    "clases": "{n} lessons",
+    "duracion": "{h} h {m} min in total"
+  },
+  "clases": {
+    "titulo": "In-person classes",
+    "bajada": "Monthly workshops in small groups: one 90-minute class per week.",
+    "hayCupo": "Spots available",
+    "completo": "Full",
+    "consultar": "Ask on WhatsApp",
+    "mensaje": "Hi María Silvina, I'd like to ask about your in-person classes.",
+    "lugares": {
+      "oveja_reina": "At Oveja Reina",
+      "zona_terrada": "Terrada 2500 area"
+    },
+    "dias": {
+      "lunes": "Monday",
+      "martes": "Tuesday",
+      "miercoles": "Wednesday",
+      "jueves": "Thursday",
+      "viernes": "Friday",
+      "sabado": "Saturday"
+    }
+  },
+  "sobreMi": {
+    "titulo": "About me",
+    "parrafos": [
+      "Placeholder text. This is where María Silvina introduces herself: how she started knitting, what she loves to teach and what her classes are like.",
+      "She'll write it herself and can change it from the admin panel at any time."
+    ],
+    "altFoto": "María Silvina wearing a top she knitted"
+  },
+  "instagram": {
+    "titulo": "On Instagram",
+    "seguir": "Follow @poramoralartebb",
+    "verPosteo": "View on Instagram"
+  },
+  "newsletter": {
+    "titulo": "News by email",
+    "texto": "I'll let you know when new patterns and courses come out.",
+    "etiqueta": "Your email",
+    "placeholder": "you@email.com",
+    "boton": "Subscribe",
+    "pronto": "You'll be able to subscribe very soon."
+  },
+  "pie": {
+    "lugar": "Bahía Blanca, Argentina",
+    "redes": "Social"
+  },
+  "whatsapp": {
+    "etiqueta": "Message on WhatsApp",
+    "mensaje": "Hi María Silvina, I'm writing from your website."
   },
   "admin": {
     "titulo": "Admin panel",

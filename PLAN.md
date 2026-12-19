@@ -155,6 +155,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - Tokens (colores, tipografía, puntada) y layout público: encabezado, selector de idioma, pie y WhatsApp flotante.
 - Home completa con placeholders: hero, patrones, cursos, clases, "Acerca de mí", Instagram y newsletter (el formulario todavía no envía nada).
 - Capturas en iPhone para revisar el diseño.
+- Hecho (2026-12-18), falta que Juanma lo revise en celular y PC. Fotos: las de `public/fotos/` salen de @poramoralartebb (en 640 px, lo máximo que da Instagram sin login) y de las que pasó Juanma. Hay que reemplazarlas por originales en alta calidad cuando estén. Pendiente: el número de WhatsApp en `lib/config.ts`. Las tarjetas de patrones y cursos todavía no llevan a ninguna página (Etapas 4 y 8).
 
 ### Etapa 2: base de datos y esqueleto del panel
 - Esquema de Drizzle y migraciones en D1, y rol admin en Clerk.

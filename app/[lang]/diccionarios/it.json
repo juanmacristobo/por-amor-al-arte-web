@@ -1,19 +1,91 @@
 {
   "sitio": {
     "titulo": "Por Amor al Arte",
-    "descripcion": "Schemi e corsi di uncinetto"
+    "descripcion": "Schemi, corsi registrati e lezioni di uncinetto e maglia di María Silvina, a Bahía Blanca, Argentina."
   },
-  "pruebaHumo": {
-    "titulo": "Prova tecnica (Fase 0)",
-    "idioma": "Lingua",
-    "sesion": "Sessione",
+  "nav": {
+    "saltar": "Vai al contenuto",
+    "inicio": "Por Amor al Arte, home",
+    "patrones": "Schemi",
+    "cursos": "Corsi",
+    "clases": "Lezioni",
+    "sobreMi": "Chi sono",
+    "menu": "Menu",
     "entrar": "Accedi",
-    "sinSesion": "Non hai effettuato l'accesso.",
-    "conSesion": "Hai effettuato l'accesso.",
-    "baseDeDatos": "Database",
-    "registros": "Record salvati",
-    "agregar": "Aggiungi un record",
-    "panel": "Vai al pannello di amministrazione"
+    "panel": "Pannello",
+    "idioma": "Lingua"
+  },
+  "hero": {
+    "titulo": "Uncinetto e maglia, spiegati punto per punto",
+    "texto": "Sono María Silvina e insegno a lavorare a maglia e all'uncinetto a Bahía Blanca, in Argentina. Qui trovi i miei schemi, i miei corsi registrati e gli orari delle lezioni.",
+    "verPatrones": "Vedi gli schemi",
+    "verCursos": "Vedi i corsi",
+    "altFoto": "Granny square all'uncinetto in rosa, menta, lilla e bianco"
+  },
+  "patrones": {
+    "titulo": "Schemi",
+    "bajada": "Scarichi il PDF e segui i passaggi con calma. Alcuni includono video.",
+    "gratis": "Gratis",
+    "dificultad": {
+      "inicial": "Livello base",
+      "intermedio": "Livello intermedio",
+      "avanzado": "Livello avanzato"
+    }
+  },
+  "cursos": {
+    "titulo": "Corsi registrati",
+    "bajada": "Lezioni in video da guardare quando vuoi, tutte le volte che ti servono.",
+    "clases": "{n} lezioni",
+    "duracion": "{h} h {m} min in totale"
+  },
+  "clases": {
+    "titulo": "Lezioni in presenza",
+    "bajada": "Laboratori mensili in piccoli gruppi: una lezione a settimana di un'ora e mezza.",
+    "hayCupo": "Posti disponibili",
+    "completo": "Completo",
+    "consultar": "Chiedi su WhatsApp",
+    "mensaje": "Ciao María Silvina, vorrei informazioni sulle lezioni in presenza.",
+    "lugares": {
+      "oveja_reina": "Da Oveja Reina",
+      "zona_terrada": "Zona Terrada 2500"
+    },
+    "dias": {
+      "lunes": "Lunedì",
+      "martes": "Martedì",
+      "miercoles": "Mercoledì",
+      "jueves": "Giovedì",
+      "viernes": "Venerdì",
+      "sabado": "Sabato"
+    }
+  },
+  "sobreMi": {
+    "titulo": "Chi sono",
+    "parrafos": [
+      "Testo provvisorio. Qui María Silvina si presenta: come ha iniziato a lavorare a maglia, cosa le piace insegnare e come sono le sue lezioni.",
+      "Lo scriverà lei e potrà cambiarlo dal pannello quando vuole."
+    ],
+    "altFoto": "María Silvina con una maglia fatta da lei"
+  },
+  "instagram": {
+    "titulo": "Su Instagram",
+    "seguir": "Segui @poramoralartebb",
+    "verPosteo": "Vedi su Instagram"
+  },
+  "newsletter": {
+    "titulo": "Novità via email",
+    "texto": "Ti avviso quando escono nuovi schemi e corsi.",
+    "etiqueta": "La tua email",
+    "placeholder": "tu@email.com",
+    "boton": "Iscriviti",
+    "pronto": "Presto potrai iscriverti."
+  },
+  "pie": {
+    "lugar": "Bahía Blanca, Argentina",
+    "redes": "Social"
+  },
+  "whatsapp": {
+    "etiqueta": "Scrivi su WhatsApp",
+    "mensaje": "Ciao María Silvina, ti scrivo dal sito."
   },
   "admin": {
     "titulo": "Pannello di amministrazione",

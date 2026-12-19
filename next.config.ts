@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   // `cacheComponents` (y `partialPrefetching`, que depende de él) quedan apagados:
   // OpenNext todavía no los soporta en Cloudflare y las páginas se colgaban en el Worker.
   // Seguimiento: https://github.com/opennextjs/opennextjs-cloudflare/pull/1318
+  // Sin optimizador de imágenes: en Cloudflare necesitaría el servicio Images (aparte).
+  // Por ahora las fotos se suben ya achicadas; se revisa cuando la administradora suba las suyas.
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
