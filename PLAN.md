@@ -26,7 +26,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Clases presenciales | La mamá carga horarios y marca si hay cupo. Lugar: "Oveja Reina" o "Zona Terrada 2500" (nunca la dirección exacta). Para anotarse: botón a WhatsApp, sin reserva en la web. |
 | Membresía | No, por ahora. |
 | Hosting | Cloudflare Workers con el adaptador OpenNext. No Vercel: el plan gratis no permite uso comercial. |
-| Dominio | `.com`, para llegar también al público de afuera (nombre a definir; ver Etapa 9). |
+| Dominio | **`poramoralartebb.com`** (igual al Instagram), para llegar también al público de afuera. Se compra en la Etapa 9. |
 | Email | Casilla con el dominio para los emails automáticos. |
 | Instagram | La cuenta es profesional. Últimos 4 posteos con la API oficial; el token se renueva solo y, si falla, llega un aviso a Juanma. |
 | Extras primera versión | Newsletter y botón flotante de WhatsApp. Nada más. |
@@ -192,7 +192,8 @@ Una por vez. Cada una termina con lint, tsc y build en verde, una prueba en iPho
 
 ### Etapa 11: PayPal
 - Precios en dólares con PayPal Orders y webhook (firma validada e idempotente; el estado se confirma consultando a PayPal).
-- La compra queda aprobada sola cuando PayPal confirma el cobro, y aparece en el panel "Pagos" junto con las manuales. *(A confirmar con Juanma: si prefiere que también estas las apruebe la mamá a mano.)*
+- Las compras por PayPal aparecen en el panel "Pagos" junto con las manuales.
+- **Decisión pendiente, se define al arrancar esta etapa:** si la compra se aprueba sola cuando PayPal confirma el cobro, o si también la aprueba la mamá a mano.
 
 ### Etapa 12: legales y lanzamiento
 - Términos y condiciones, política de privacidad, botón de arrepentimiento (Resolución 424/2020) y aviso de cookies si hace falta.
@@ -200,7 +201,7 @@ Una por vez. Cada una termina con lint, tsc y build en verde, una prueba en iPho
 
 ## 6. Tareas fuera del código (en paralelo)
 
-- [ ] **Dominio:** elegir el nombre `.com`. `poramoralarte.com` está tomado (en venta en Afternic). Variantes sin registros DNS al 2026-12-18 (probablemente libres, confirmar al comprar): `poramoralartebb.com`, `poramoralartecrochet.com`, `poramoralartetejidos.com`.
+- [x] **Dominio:** elegido `poramoralartebb.com` (sin registros DNS al 2026-12-18; confirmar que siga libre al comprarlo en la Etapa 9).
 - [ ] **Fiscal:** consultar con un contador cómo cobrar siendo jubilada (por ejemplo, si le conviene el monotributo). Las transferencias que recibe una cuenta también son visibles para ARCA.
 - [ ] **PayPal:** cuenta a nombre de la mamá, y verificar cómo retirar la plata desde Argentina antes de la Etapa 11 (históricamente no se puede retirar directo a un banco argentino).
 - [ ] **Cuentas:** Cloudflare y Clerk (una app nueva) para la Etapa 0; DeepL y Resend más adelante.
