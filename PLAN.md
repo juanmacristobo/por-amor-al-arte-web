@@ -170,6 +170,8 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 ### Etapa 4: patrones (sin pagos)
 - Alta y edición en el panel: textos, portada, datos, PDF por idioma (a R2) y bloques extra.
 - Catálogo y página del patrón con visor pdf.js. Los patrones gratis piden iniciar sesión.
+- 4A hecha (2026-12-19), falta que Juanma la pruebe: panel de patrones (crear, foto de portada achicada en el celular, PDF por idioma a R2, nombre y descripción en 3 idiomas, precio o gratis, dificultad, categoría, aguja, medidas, materiales, material extra con video de YouTube, link o texto, publicar con chequeo de lo que falta, borrar solo si no tiene compras). Medidor de espacio en el panel: aviso desde 8 GB y freno a los 9,5 GB (sin límite por archivo; Cloudflare corta en 100 MB por subida).
+- 4B pendiente: catálogo público y página del patrón con visor pdf.js.
 
 ### Etapa 5: traducción automática
 - Botón "Traducir" en el panel (DeepL) y marca de "revisado" por idioma.

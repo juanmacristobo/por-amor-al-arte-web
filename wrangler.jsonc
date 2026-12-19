@@ -25,6 +25,14 @@
       "migrations_dir": "migraciones"
     }
   ],
+  "r2_buckets": [
+    {
+      // PDFs de patrones y fotos de portada. Nunca públicos: se sirven
+      // a través del sitio, que verifica quién puede ver cada archivo.
+      "binding": "ARCHIVOS",
+      "bucket_name": "por-amor-al-arte-archivos"
+    }
+  ],
   "upload_source_maps": true,
   "observability": {
     "enabled": true

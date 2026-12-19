@@ -4,6 +4,7 @@ import { compras, horarios, productos } from "@/db/esquema";
 import { asegurarAdmin } from "@/lib/admin";
 import { getDB } from "@/lib/db";
 import { idiomaActual } from "../diccionarios";
+import { MedidorEspacio } from "./MedidorEspacio";
 
 // Inicio del panel: lo que necesita atención primero (pagos por confirmar)
 // y un resumen de lo cargado.
@@ -57,6 +58,10 @@ export default async function InicioPanel() {
           </li>
         ))}
       </ul>
+
+      <div className="mt-6">
+        <MedidorEspacio />
+      </div>
     </section>
   );
 }

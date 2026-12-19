@@ -3,7 +3,7 @@ import { asegurarAdmin } from "@/lib/admin";
 import { leerTodosLosHorarios } from "@/lib/horarios";
 import { idiomaActual } from "../../diccionarios";
 import { alternarActivo, alternarCupo, borrarHorario } from "./acciones";
-import { BotonBorrar } from "./BotonBorrar";
+import { BotonConfirmar } from "../BotonConfirmar";
 import { FormHorario } from "./FormHorario";
 import { NOMBRE_DIA, NOMBRE_LUGAR } from "./textos";
 
@@ -71,7 +71,7 @@ export default async function PaginaHorarios() {
                   </form>
                   <form action={borrarHorario}>
                     <input type="hidden" name="id" value={h.id} />
-                    <BotonBorrar descripcion={descripcion} />
+                    <BotonConfirmar pregunta={`¿Borrar el horario del ${descripcion}? No se puede deshacer.`}>Borrar</BotonConfirmar>
                   </form>
                 </div>
               </li>
