@@ -16,7 +16,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Traducción del contenido | Botón "Traducir" en el panel (DeepL) que completa inglés e italiano; alguien revisa antes de publicar. Si falta una traducción, se muestra en español. |
 | Quién carga | La mamá, desde Safari en iPhone y iPad. El panel tiene que ser simple y cómodo con el dedo. |
 | Login | Clerk, sin contraseña: código o link por email, y Google. |
-| Pagos | Mercado Pago integrado (pesos), PayPal (dólares) y transferencia que la mamá aprueba a mano. |
+| Pagos | **Sin Mercado Pago** (descartado el 2026-12-18). Dos caminos: PayPal (dólares) y pago manual por transferencia o efectivo (pesos). En el pago manual se muestran los datos de la cuenta y la compra queda pendiente hasta que la mamá confirme en su panel que le llegó la plata; recién ahí se habilita el contenido. |
 | Compra | Directa: un producto por compra, sin carrito (se puede sumar después). |
 | Patrones | Se ven en la página (visor de PDF) con botón para descargar. El PDF lleva marca de agua con el email de la compradora. Puede haber patrones gratis. |
 | Material extra del patrón | Bloques opcionales en la página del patrón: video de YouTube, link o texto. La mamá elige si lo pone ahí o dentro del PDF. |
@@ -26,7 +26,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Clases presenciales | La mamá carga horarios y marca si hay cupo. Lugar: "Oveja Reina" o "Zona Terrada 2500" (nunca la dirección exacta). Para anotarse: botón a WhatsApp, sin reserva en la web. |
 | Membresía | No, por ahora. |
 | Hosting | Cloudflare Workers con el adaptador OpenNext. No Vercel: el plan gratis no permite uso comercial. |
-| Dominio | `.com.ar` (nombre a definir). |
+| Dominio | `.com`, para llegar también al público de afuera (nombre a definir; ver Etapa 9). |
 | Email | Casilla con el dominio para los emails automáticos. |
 | Instagram | La cuenta es profesional. Últimos 4 posteos con la API oficial; el token se renueva solo y, si falla, llega un aviso a Juanma. |
 | Extras primera versión | Newsletter y botón flotante de WhatsApp. Nada más. |
@@ -43,7 +43,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Login y roles | Clerk | Ya lo usaste. El rol admin va en `publicMetadata.role`. |
 | Idiomas | Rutas `/es`, `/en`, `/it` con diccionarios JSON (el patrón oficial de Next, sin librería) | Una dependencia menos. |
 | PDF | `pdfjs-dist` (visor) y `pdf-lib` (marca de agua) | En iPhone, Safari muestra mal los PDF dentro de la página; pdf.js los dibuja bien. |
-| Pagos | Mercado Pago Checkout Pro y PayPal Orders, ambos por su API REST con `fetch` | Sin SDK, para no engordar el Worker. |
+| Pagos | PayPal Orders por su API REST con `fetch`, y pago manual (transferencia o efectivo) aprobado desde el panel | Sin SDK, para no engordar el Worker. |
 | Emails | Resend (envío) + Cloudflare Email Routing (recibir en `hola@dominio` y reenviar al Gmail) | Gratis en este volumen. |
 | Traducción | DeepL API Free | 500.000 caracteres por mes gratis. |
 | Tareas programadas | Cloudflare Cron Triggers | Renovar el token de Instagram y refrescar los posteos. |
@@ -57,8 +57,9 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 |---|---|
 | Cloudflare (Workers, D1, R2, Email Routing, Cron) | USD 0; USD 5 por mes si se superan los límites gratis |
 | Clerk, Resend, DeepL, YouTube | USD 0 en este volumen |
-| Dominio `.com.ar` (NIC Argentina) | Pago anual en pesos, barato |
-| Mercado Pago / PayPal | Comisión por cada venta, no tienen costo fijo |
+| Dominio `.com` (Cloudflare Registrar, al costo) | Alrededor de USD 10–11 por año |
+| PayPal | Comisión por venta, sin costo fijo |
+| Transferencia / efectivo | Sin costo |
 
 ## 3. Dirección de diseño
 
@@ -132,7 +133,7 @@ Texto alineado a la izquierda. Centrado solo el hero.
 - **PdfPatron**: producto, idioma, clave en R2.
 - **BloqueExtra**: producto, orden, tipo (`video` | `link` | `texto`), contenido por idioma.
 - **Modulo** y **Clase** (cursos): orden, título por idioma, ID del video de YouTube, material adjunto.
-- **Compra**: usuario de Clerk, producto, método (`mercadopago` | `paypal` | `transferencia` | `gratis`), estado (`pendiente` | `aprobada` | `rechazada` | `reembolsada`), monto en centavos, moneda, ID externo único (para no procesar dos veces el mismo aviso), aprobada por.
+- **Compra**: usuario de Clerk, producto, método (`paypal` | `transferencia` | `efectivo` | `gratis`), estado (`pendiente` | `aprobada` | `rechazada` | `reembolsada`), monto en centavos, moneda, ID externo único de PayPal (para no procesar dos veces el mismo aviso), nota de la clienta (por ejemplo, a nombre de quién transfirió), aprobada por y fecha de aprobación.
 - **Horario**: lugar (`oveja_reina` | `zona_terrada`), día, hora, hay cupo, nota, activo.
 - **Suscriptor**: email, idioma, confirmado, token para darse de baja.
 - **Ajuste**: clave y valor (token de Instagram y su vencimiento, caché de posteos, alias y CBU para transferencias, número de WhatsApp).
@@ -168,10 +169,12 @@ Una por vez. Cada una termina con lint, tsc y build en verde, una prueba en iPho
 ### Etapa 5: traducción automática
 - Botón "Traducir" en el panel (DeepL) y marca de "revisado" por idioma.
 
-### Etapa 6: compras con Mercado Pago y transferencia
-- Botón "Comprar" → Checkout Pro → webhook con firma validada e idempotente → compra aprobada.
-- Transferencia: se muestran alias y CBU, la compra queda pendiente, la clienta manda el comprobante por WhatsApp y la mamá la aprueba en el panel.
-- Sección "Mis compras" para la clienta y lista de compras en el panel.
+### Etapa 6: compras con pago manual (transferencia o efectivo)
+- En el panel, la mamá carga los datos que se muestran para pagar: alias, titular y, si quiere, CBU. Solo lo necesario.
+- Botón "Comprar" → la clienta elige "Transferencia" o "Efectivo" → se crea la compra `pendiente` y se muestran los datos para pagar, el monto en pesos y el número de compra.
+- La clienta puede avisar "Ya pagué" con una nota (a nombre de quién transfirió) y tiene un botón de WhatsApp con el número de compra ya escrito, para mandar el comprobante o coordinar el efectivo.
+- Panel "Pagos": lista de pendientes (clienta, producto, monto, método, fecha y nota) con dos botones, "Confirmar pago" (habilita el contenido) y "Rechazar". También muestra el historial de pagos confirmados.
+- Sección "Mis compras" para la clienta, con el estado de cada compra ("Esperando confirmación del pago" o "Listo").
 
 ### Etapa 7: marca de agua y descarga
 - El PDF se genera con el email de la compradora (pdf-lib), detrás de una ruta que verifica la compra. Lo usan tanto el visor como el botón de descarga.
@@ -180,7 +183,7 @@ Una por vez. Cada una termina con lint, tsc y build en verde, una prueba en iPho
 - Módulos y clases con videos de YouTube no listados y material adjunto, visibles solo para quien compró.
 
 ### Etapa 9: dominio, emails y newsletter
-- Conectar el dominio `.com.ar` a Cloudflare y configurar Email Routing (`hola@…` → Gmail).
+- Comprar el dominio `.com` en Cloudflare Registrar (queda en la misma cuenta que el hosting, al costo y con privacidad de WHOIS gratis), conectarlo al sitio y configurar Email Routing (`hola@…` → Gmail).
 - Resend: emails de "Compra confirmada" y "Transferencia aprobada".
 - Newsletter: alta con confirmación, baja y envío desde el panel.
 
@@ -188,17 +191,17 @@ Una por vez. Cada una termina con lint, tsc y build en verde, una prueba en iPho
 - Conectar la cuenta con la app de Meta, guardar el token, renovarlo y refrescar los posteos con Cron, y avisar por email si falla.
 
 ### Etapa 11: PayPal
-- Precios en dólares con PayPal Orders y webhook.
+- Precios en dólares con PayPal Orders y webhook (firma validada e idempotente; el estado se confirma consultando a PayPal).
+- La compra queda aprobada sola cuando PayPal confirma el cobro, y aparece en el panel "Pagos" junto con las manuales. *(A confirmar con Juanma: si prefiere que también estas las apruebe la mamá a mano.)*
 
 ### Etapa 12: legales y lanzamiento
 - Términos y condiciones, política de privacidad, botón de arrepentimiento (Resolución 424/2020) y aviso de cookies si hace falta.
-- Pasar Mercado Pago y PayPal a producción, revisar los textos y hacer una compra real de prueba.
+- Pasar PayPal a producción, revisar los textos y hacer una compra real de prueba por cada método.
 
 ## 6. Tareas fuera del código (en paralelo)
 
-- [ ] **Dominio:** elegir el nombre y que la mamá lo registre en NIC Argentina con su clave fiscal (ella queda como titular).
-- [ ] **Fiscal:** consultar con un contador cómo cobrar siendo jubilada (por ejemplo, si le conviene el monotributo). Mercado Pago informa los cobros a ARCA.
-- [ ] **Mercado Pago:** la cuenta tiene que estar a nombre de la mamá; crear una aplicación en Mercado Pago Developers.
-- [ ] **PayPal:** verificar cómo retirar la plata desde Argentina antes de la Etapa 11 (históricamente no se puede retirar directo a un banco argentino).
+- [ ] **Dominio:** elegir el nombre `.com`. `poramoralarte.com` está tomado (en venta en Afternic). Variantes sin registros DNS al 2026-12-18 (probablemente libres, confirmar al comprar): `poramoralartebb.com`, `poramoralartecrochet.com`, `poramoralartetejidos.com`.
+- [ ] **Fiscal:** consultar con un contador cómo cobrar siendo jubilada (por ejemplo, si le conviene el monotributo). Las transferencias que recibe una cuenta también son visibles para ARCA.
+- [ ] **PayPal:** cuenta a nombre de la mamá, y verificar cómo retirar la plata desde Argentina antes de la Etapa 11 (históricamente no se puede retirar directo a un banco argentino).
 - [ ] **Cuentas:** Cloudflare y Clerk (una app nueva) para la Etapa 0; DeepL y Resend más adelante.
 - [ ] **Contenido:** nombre de la mamá, texto "Acerca de mí", fotos de los tejidos, primeros patrones en PDF y número de WhatsApp.
