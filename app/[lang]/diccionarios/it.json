@@ -30,6 +30,29 @@
       "inicial": "Livello base",
       "intermedio": "Livello intermedio",
       "avanzado": "Livello avanzato"
+    },
+    "verTodos": "Vedi tutti gli schemi",
+    "vacio": "Sto preparando i primi schemi. Li troverai qui molto presto.",
+    "volver": "Tutti gli schemi",
+    "descargar": "Scarica il PDF",
+    "entrarParaVer": "Questo schema è gratis. Accedi per vederlo e scaricarlo.",
+    "entrar": "Accedi",
+    "comprar": "Compra lo schema",
+    "prontoComprar": "Presto potrai comprarlo da qui. Nel frattempo, scrivimi su WhatsApp.",
+    "borrador": "Bozza: solo tu vedi questa pagina.",
+    "datos": {
+      "dificultad": "Livello",
+      "aguja": "Uncinetto",
+      "medidas": "Misure",
+      "materiales": "Materiali",
+      "categoria": "Categoria"
+    },
+    "materialExtra": "Materiale extra",
+    "sinPdf": "Il PDF di questo schema non è ancora stato caricato.",
+    "visor": {
+      "cargando": "Caricamento dello schema…",
+      "error": "Non è stato possibile mostrare il PDF. Prova con «Scarica il PDF».",
+      "pagina": "Pagina {n} di {total}"
     }
   },
   "cursos": {

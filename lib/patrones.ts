@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, ne } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, ne } from "drizzle-orm";
 import { bloquesExtra, pdfsPatron, productos, textosProducto } from "@/db/esquema";
 import { getDB } from "./db";
 import type { Idioma } from "./idiomas";
@@ -87,4 +87,63 @@ export async function listarPatronesPanel() {
 /** URL pública de una portada guardada en R2. */
 export function urlPortada(clave: string | null): string | null {
   return clave ? `/api/archivos/${clave}` : null;
+}
+
+// ---------- Lado público ----------
+
+export type PatronEnLista = {
+  id: number;
+  slug: string;
+  titulo: string;
+  portada: string | null;
+  gratis: boolean;
+  dificultad: Producto["dificultad"];
+  precioArsCentavos: number | null;
+  precioUsdCentavos: number | null;
+};
+
+/** Patrones publicados, con el título en el idioma pedido (o en español si falta). */
+export async function listarPatronesPublicos(idioma: Idioma, limite?: number): Promise<PatronEnLista[]> {
+  const db = await getDB();
+  const consulta = db
+    .select()
+    .from(productos)
+    .where(and(eq(productos.tipo, "patron"), eq(productos.estado, "publicado")))
+    .orderBy(asc(productos.orden), desc(productos.id));
+  const lista = limite ? await consulta.limit(limite) : await consulta;
+  if (lista.length === 0) return [];
+
+  const textos = await db
+    .select()
+    .from(textosProducto)
+    .where(inArray(textosProducto.productoId, lista.map((p) => p.id)));
+  const titulo = (id: number) =>
+    textos.find((t) => t.productoId === id && t.idioma === idioma)?.titulo ??
+    textos.find((t) => t.productoId === id && t.idioma === "es")?.titulo ??
+    "";
+
+  return lista.map((p) => ({
+    id: p.id,
+    slug: p.slug,
+    titulo: titulo(p.id),
+    portada: urlPortada(p.portada),
+    gratis: p.gratis,
+    dificultad: p.dificultad,
+    precioArsCentavos: p.precioArsCentavos,
+    precioUsdCentavos: p.precioUsdCentavos,
+  }));
+}
+
+export async function leerPatronPorSlug(slug: string): Promise<PatronCompleto | null> {
+  const db = await getDB();
+  const [fila] = await db
+    .select({ id: productos.id })
+    .from(productos)
+    .where(and(eq(productos.slug, slug), eq(productos.tipo, "patron")));
+  return fila ? leerPatron(fila.id) : null;
+}
+
+/** El PDF en el idioma pedido; si no hay, el de español; si no, cualquiera. */
+export function pdfParaIdioma(patron: PatronCompleto, idioma: Idioma): PdfPatron | null {
+  return patron.pdfs[idioma] ?? patron.pdfs.es ?? Object.values(patron.pdfs)[0] ?? null;
 }

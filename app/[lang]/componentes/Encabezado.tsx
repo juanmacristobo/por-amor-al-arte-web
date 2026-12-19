@@ -12,10 +12,10 @@ type Props = { idioma: Idioma; dic: Diccionario };
 export function Encabezado({ idioma, dic }: Props) {
   const t = dic.nav;
   const secciones = [
-    { ancla: "patrones", texto: t.patrones },
-    { ancla: "cursos", texto: t.cursos },
-    { ancla: "clases", texto: t.clases },
-    { ancla: "sobre-mi", texto: t.sobreMi },
+    { href: `/${idioma}/patrones`, texto: t.patrones },
+    { href: `/${idioma}#cursos`, texto: t.cursos },
+    { href: `/${idioma}#clases`, texto: t.clases },
+    { href: `/${idioma}#sobre-mi`, texto: t.sobreMi },
   ];
 
   return (
@@ -43,9 +43,9 @@ export function Encabezado({ idioma, dic }: Props) {
         <nav aria-label={t.menu} className="hidden flex-1 md:block">
           <ul className="flex items-center gap-1 lg:gap-3">
             {secciones.map((s) => (
-              <li key={s.ancla}>
+              <li key={s.href}>
                 <a
-                  href={`/${idioma}#${s.ancla}`}
+                  href={s.href}
                   className="inline-flex min-h-11 items-center rounded-full px-3 hover:bg-rubor"
                 >
                   {s.texto}
@@ -85,9 +85,9 @@ export function Encabezado({ idioma, dic }: Props) {
             <div className="absolute right-0 mt-2 w-56 rounded-lg border-2 border-chocolate bg-hilo p-2">
               <ul>
                 {secciones.map((s) => (
-                  <li key={s.ancla}>
+                  <li key={s.href}>
                     <a
-                      href={`/${idioma}#${s.ancla}`}
+                      href={s.href}
                       className="flex min-h-12 items-center rounded-md px-3 text-lg hover:bg-rubor"
                     >
                       {s.texto}

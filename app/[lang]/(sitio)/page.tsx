@@ -1,11 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import { INSTAGRAM_URL, enlaceWhatsApp } from "@/lib/config";
 import { leerAjustes } from "@/lib/ajustes";
-import { CURSOS_DEMO, PATRONES_DEMO, POSTEOS_DEMO } from "@/lib/contenido-demo";
+import { CURSOS_DEMO, POSTEOS_DEMO } from "@/lib/contenido-demo";
 import { completar, formatearPrecio } from "@/lib/formato";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
+import { listarPatronesPublicos } from "@/lib/patrones";
 import { getDiccionario, idiomaActual } from "../diccionarios";
 import { MarcoVintage } from "../componentes/MarcoVintage";
+import { TarjetaPatron } from "../componentes/TarjetaPatron";
 
 // Home de la Etapa 1. El contenido es de ejemplo (lib/contenido-demo.ts);
 // desde la Etapa 2 sale de la base y lo carga María Silvina.
@@ -14,6 +17,7 @@ export default async function Inicio() {
   const dic = await getDiccionario();
   const { whatsapp } = await leerAjustes();
   const horarios = await leerHorariosPublicos();
+  const patrones = await listarPatronesPublicos(idioma, 4);
 
   // "Hola María Silvina, quiero consultar por la clase del martes a las 14:00 en Oveja Reina."
   const mensajeClase = (h: Horario) => {
@@ -63,31 +67,25 @@ export default async function Inicio() {
       {/* Patrones */}
       <section id="patrones" aria-labelledby="t-patrones" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <Encabezado id="t-patrones" titulo={dic.patrones.titulo} bajada={dic.patrones.bajada} />
-        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
-          {PATRONES_DEMO.map((p) => (
-            <li key={p.slug}>
-              <div className="relative">
-                <Image
-                  src={p.foto}
-                  alt={p.alt[idioma]}
-                  width={p.ancho}
-                  height={p.alto}
-                  sizes="(min-width: 1024px) 22vw, 45vw"
-                  className="aspect-[4/5] w-full rounded-md object-cover"
-                />
-                {p.gratis && <Banderin texto={dic.patrones.gratis} />}
-              </div>
-              <h3 className="mt-3 text-xl leading-tight font-medium">{p.nombre[idioma]}</h3>
-              <p className="mt-1 text-base text-chocolate-suave">{dic.patrones.dificultad[p.dificultad]}</p>
-              {!p.gratis && p.precioArs && p.precioUsd && (
-                <p className="mt-1 text-base">
-                  {formatearPrecio(p.precioArs, "ARS", idioma)}
-                  <span className="text-chocolate-suave"> / {formatearPrecio(p.precioUsd, "USD", idioma)}</span>
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
+        {patrones.length === 0 ? (
+          <p className="mt-10 max-w-[40rem] rounded-lg bg-rubor px-5 py-4">{dic.patrones.vacio}</p>
+        ) : (
+          <>
+            <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+              {patrones.map((p) => (
+                <li key={p.id}>
+                  <TarjetaPatron patron={p} idioma={idioma} dic={dic} />
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={`/${idioma}/patrones`}
+              className="mt-10 inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-6 text-lg font-medium hover:bg-rubor"
+            >
+              {dic.patrones.verTodos}
+            </Link>
+          </>
+        )}
       </section>
 
       <div className="puntada" aria-hidden="true" />
@@ -280,14 +278,5 @@ function Encabezado({ id, titulo, bajada }: { id: string; titulo: string; bajada
       </h2>
       <p className="mt-3 text-chocolate-suave text-pretty">{bajada}</p>
     </div>
-  );
-}
-
-// Banderín menta como los de la portada: marca los patrones gratis.
-function Banderin({ texto }: { texto: string }) {
-  return (
-    <span className="absolute top-0 left-3 bg-menta px-2.5 pt-1.5 pb-4 text-base font-medium [clip-path:polygon(0_0,100%_0,100%_100%,50%_78%,0_100%)]">
-      {texto}
-    </span>
   );
 }

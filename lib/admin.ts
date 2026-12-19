@@ -8,7 +8,7 @@ import { currentUser } from "@clerk/nextjs/server";
 // esconder un botón no alcanza para proteger nada.
 
 // `cache` evita pedirle el usuario a Clerk varias veces en la misma visita.
-const usuarioActual = cache(() => currentUser());
+export const usuarioActual = cache(() => currentUser());
 
 export async function esAdmin(): Promise<boolean> {
   const usuario = await usuarioActual();

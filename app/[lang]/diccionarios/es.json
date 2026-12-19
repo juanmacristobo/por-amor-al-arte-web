@@ -30,6 +30,29 @@
       "inicial": "Nivel inicial",
       "intermedio": "Nivel intermedio",
       "avanzado": "Nivel avanzado"
+    },
+    "verTodos": "Ver todos los patrones",
+    "vacio": "Estoy preparando los primeros patrones. Muy pronto los vas a encontrar acá.",
+    "volver": "Todos los patrones",
+    "descargar": "Descargar PDF",
+    "entrarParaVer": "Este patrón es gratis. Iniciá sesión para verlo y descargarlo.",
+    "entrar": "Iniciar sesión",
+    "comprar": "Comprar patrón",
+    "prontoComprar": "Muy pronto vas a poder comprarlo desde acá. Mientras tanto, escribime por WhatsApp.",
+    "borrador": "Borrador: solo vos ves esta página.",
+    "datos": {
+      "dificultad": "Dificultad",
+      "aguja": "Aguja",
+      "medidas": "Medidas",
+      "materiales": "Materiales",
+      "categoria": "Categoría"
+    },
+    "materialExtra": "Material extra",
+    "sinPdf": "Este patrón todavía no tiene el PDF cargado.",
+    "visor": {
+      "cargando": "Cargando el patrón…",
+      "error": "No se pudo mostrar el PDF. Probá con «Descargar PDF».",
+      "pagina": "Página {n} de {total}"
     }
   },
   "cursos": {

@@ -30,6 +30,29 @@
       "inicial": "Beginner",
       "intermedio": "Intermediate",
       "avanzado": "Advanced"
+    },
+    "verTodos": "See all patterns",
+    "vacio": "I'm getting the first patterns ready. You'll find them here very soon.",
+    "volver": "All patterns",
+    "descargar": "Download PDF",
+    "entrarParaVer": "This pattern is free. Sign in to view and download it.",
+    "entrar": "Sign in",
+    "comprar": "Buy pattern",
+    "prontoComprar": "You'll be able to buy it here very soon. In the meantime, message me on WhatsApp.",
+    "borrador": "Draft: only you can see this page.",
+    "datos": {
+      "dificultad": "Level",
+      "aguja": "Hook",
+      "medidas": "Size",
+      "materiales": "Materials",
+      "categoria": "Category"
+    },
+    "materialExtra": "Extra material",
+    "sinPdf": "This pattern's PDF hasn't been uploaded yet.",
+    "visor": {
+      "cargando": "Loading the pattern…",
+      "error": "The PDF couldn't be displayed. Try «Download PDF».",
+      "pagina": "Page {n} of {total}"
     }
   },
   "cursos": {
