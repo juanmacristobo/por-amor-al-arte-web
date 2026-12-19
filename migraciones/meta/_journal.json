@@ -15,6 +15,13 @@
       "when": 1797654793342,
       "tag": "0001_borrar_prueba_humo",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797664468629,
+      "tag": "0002_aviso_pago",
+      "breakpoints": true
     }
   ]
 }

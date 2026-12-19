@@ -13,7 +13,8 @@
     "menu": "Menú",
     "entrar": "Entrar",
     "panel": "Panel",
-    "idioma": "Idioma"
+    "idioma": "Idioma",
+    "misCompras": "Mis compras"
   },
   "hero": {
     "titulo": "Crochet y tricot, explicados punto por punto",
@@ -37,8 +38,6 @@
     "descargar": "Descargar PDF",
     "entrarParaVer": "Este patrón es gratis. Iniciá sesión para verlo y descargarlo.",
     "entrar": "Iniciar sesión",
-    "comprar": "Comprar patrón",
-    "prontoComprar": "Muy pronto vas a poder comprarlo desde acá. Mientras tanto, escribime por WhatsApp.",
     "borrador": "Borrador: solo vos ves esta página.",
     "datos": {
       "dificultad": "Dificultad",
@@ -116,5 +115,49 @@
   "whatsapp": {
     "etiqueta": "Escribir por WhatsApp",
     "mensaje": "Hola María Silvina, te escribo desde la web."
+  },
+  "compra": {
+    "titulo": "Comprar",
+    "elegirMetodo": "¿Cómo querés pagar?",
+    "transferencia": "Transferencia bancaria",
+    "transferenciaAyuda": "Te muestro el alias para transferir desde tu banco o billetera.",
+    "efectivo": "Efectivo",
+    "efectivoAyuda": "Coordinamos por WhatsApp dónde y cuándo.",
+    "continuar": "Continuar",
+    "entrarParaComprar": "Para comprar, primero iniciá sesión. Así el patrón queda guardado en tu cuenta.",
+    "entrar": "Iniciar sesión",
+    "desdeAfuera": "¿Estás fuera de Argentina? Muy pronto vas a poder pagar con PayPal. Mientras tanto, escribime por WhatsApp.",
+    "yaLoTenes": "Ya tenés este patrón.",
+    "verlo": "Ver el patrón",
+    "numero": "Compra n.º {n}",
+    "monto": "Total",
+    "estados": {
+      "pendiente": "Esperando confirmación del pago",
+      "aprobada": "Listo",
+      "rechazada": "Pago no confirmado",
+      "reembolsada": "Reembolsada"
+    },
+    "pasosTransferencia": "Transferí el total a esta cuenta. Cuando me llegue la plata, te habilito el patrón.",
+    "alias": "Alias",
+    "titular": "Titular",
+    "cbu": "CBU",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "sinDatos": "Todavía no cargué los datos para transferir. Escribime por WhatsApp y te los paso.",
+    "pasosEfectivo": "Escribime por WhatsApp y coordinamos dónde y cuándo pagás. Cuando reciba el pago, te habilito el patrón.",
+    "avisar": "Avisar que ya pagué",
+    "avisarAyuda": "Contame a nombre de quién hiciste la transferencia, así la encuentro rápido. Es opcional.",
+    "notaEtiqueta": "Nota (opcional)",
+    "avisado": "Ya me avisaste que pagaste. Te habilito el patrón apenas lo confirme.",
+    "mandarComprobante": "Mandar el comprobante por WhatsApp",
+    "mensajeWhatsApp": "Hola María Silvina, hice la compra n.º {n} ({titulo}).",
+    "listoTexto": "Tu pago está confirmado. Ya podés ver y descargar el patrón.",
+    "rechazadaTexto": "No pude confirmar este pago. Si creés que es un error, escribime por WhatsApp.",
+    "misCompras": "Mis compras",
+    "sinCompras": "Todavía no hiciste ninguna compra.",
+    "verPatrones": "Ver los patrones",
+    "verCompra": "Ver la compra",
+    "esperando": "Tu compra está esperando que confirme el pago.",
+    "comprarPatron": "Comprar patrón"
   }
 }

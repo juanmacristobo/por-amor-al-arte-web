@@ -175,6 +175,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 
 ### Etapa 5: traducción automática
 - Botón "Traducir" en el panel (DeepL) y marca de "revisado" por idioma.
+- Pendiente por decisión de Juanma (2026-12-19). Mientras tanto, el inglés y el italiano se cargan a mano en el panel o se muestra el español.
 
 ### Etapa 6: compras con pago manual (transferencia o efectivo)
 - En el panel, la mamá carga los datos que se muestran para pagar: alias, titular y, si quiere, CBU. Solo lo necesario.
@@ -182,6 +183,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - La clienta puede avisar "Ya pagué" con una nota (a nombre de quién transfirió) y tiene un botón de WhatsApp con el número de compra ya escrito, para mandar el comprobante o coordinar el efectivo.
 - Panel "Pagos": lista de pendientes (clienta, producto, monto, método, fecha y nota) con dos botones, "Confirmar pago" (habilita el contenido) y "Rechazar". También muestra el historial de pagos confirmados.
 - Sección "Mis compras" para la clienta, con el estado de cada compra ("Esperando confirmación del pago" o "Listo").
+- Hecha (2026-12-19), falta que Juanma la pruebe. Etapa 4 probada por Juanma en PC y celular. Rutas: `/comprar/[slug]` (elegir método), `/compras/[id]` (datos para pagar, "Ya pagué" con nota, WhatsApp con el número de compra), `/compras` (Mis compras). Panel → Pagos confirma o rechaza; un rechazo se puede corregir con "Confirmar igual". Si ya hay una compra pendiente del mismo producto, se reusa. El monto sale siempre de la base. Columna nueva `compras.aviso_pago_en` (migración 0002, aplicada en local y remoto).
 
 ### Etapa 7: marca de agua y descarga
 - El PDF se genera con el email de la compradora (pdf-lib), detrás de una ruta que verifica la compra. Lo usan tanto el visor como el botón de descarga.

@@ -52,6 +52,13 @@ export function Encabezado({ idioma, dic }: Props) {
                 </a>
               </li>
             ))}
+            <Show when="signed-in">
+              <li>
+                <Link href={`/${idioma}/compras`} className="inline-flex min-h-11 items-center rounded-full px-3 hover:bg-rubor">
+                  {t.misCompras}
+                </Link>
+              </li>
+            </Show>
           </ul>
         </nav>
 
@@ -94,6 +101,13 @@ export function Encabezado({ idioma, dic }: Props) {
                     </a>
                   </li>
                 ))}
+                <Show when="signed-in">
+                  <li>
+                    <Link href={`/${idioma}/compras`} className="flex min-h-12 items-center rounded-md px-3 text-lg hover:bg-rubor">
+                      {t.misCompras}
+                    </Link>
+                  </li>
+                </Show>
               </ul>
               <div className="mt-2 border-t border-crema pt-2 sm:hidden">
                 <SelectorIdioma actual={idioma} etiqueta={t.idioma} />

@@ -13,7 +13,8 @@
     "menu": "Menu",
     "entrar": "Accedi",
     "panel": "Pannello",
-    "idioma": "Lingua"
+    "idioma": "Lingua",
+    "misCompras": "I miei acquisti"
   },
   "hero": {
     "titulo": "Uncinetto e maglia, spiegati punto per punto",
@@ -37,8 +38,6 @@
     "descargar": "Scarica il PDF",
     "entrarParaVer": "Questo schema è gratis. Accedi per vederlo e scaricarlo.",
     "entrar": "Accedi",
-    "comprar": "Compra lo schema",
-    "prontoComprar": "Presto potrai comprarlo da qui. Nel frattempo, scrivimi su WhatsApp.",
     "borrador": "Bozza: solo tu vedi questa pagina.",
     "datos": {
       "dificultad": "Livello",
@@ -116,5 +115,49 @@
   "whatsapp": {
     "etiqueta": "Scrivi su WhatsApp",
     "mensaje": "Ciao María Silvina, ti scrivo dal sito."
+  },
+  "compra": {
+    "titulo": "Acquista",
+    "elegirMetodo": "Come vuoi pagare?",
+    "transferencia": "Bonifico bancario",
+    "transferenciaAyuda": "Ti mostro l'alias per il bonifico dalla tua banca o wallet (Argentina).",
+    "efectivo": "Contanti",
+    "efectivoAyuda": "Ci accordiamo su WhatsApp per dove e quando.",
+    "continuar": "Continua",
+    "entrarParaComprar": "Per acquistare, accedi prima. Così lo schema resta salvato nel tuo account.",
+    "entrar": "Accedi",
+    "desdeAfuera": "Sei fuori dall'Argentina? Presto potrai pagare con PayPal. Nel frattempo, scrivimi su WhatsApp.",
+    "yaLoTenes": "Hai già questo schema.",
+    "verlo": "Vedi lo schema",
+    "numero": "Ordine n. {n}",
+    "monto": "Totale",
+    "estados": {
+      "pendiente": "In attesa di conferma del pagamento",
+      "aprobada": "Pronto",
+      "rechazada": "Pagamento non confermato",
+      "reembolsada": "Rimborsato"
+    },
+    "pasosTransferencia": "Fai il bonifico del totale su questo conto. Appena lo ricevo, ti sblocco lo schema.",
+    "alias": "Alias",
+    "titular": "Intestatario",
+    "cbu": "CBU",
+    "copiar": "Copia",
+    "copiado": "Copiato",
+    "sinDatos": "Non ho ancora inserito i dati per il bonifico. Scrivimi su WhatsApp e te li mando.",
+    "pasosEfectivo": "Scrivimi su WhatsApp e ci accordiamo su dove e quando paghi. Appena lo ricevo, ti sblocco lo schema.",
+    "avisar": "Avvisami che hai pagato",
+    "avisarAyuda": "Dimmi a nome di chi è il bonifico, così lo trovo subito. Facoltativo.",
+    "notaEtiqueta": "Nota (facoltativa)",
+    "avisado": "Mi hai avvisato che hai pagato. Ti sblocco lo schema appena lo confermo.",
+    "mandarComprobante": "Invia la ricevuta su WhatsApp",
+    "mensajeWhatsApp": "Ciao María Silvina, ho fatto l'ordine n. {n} ({titulo}).",
+    "listoTexto": "Il tuo pagamento è confermato. Ora puoi vedere e scaricare lo schema.",
+    "rechazadaTexto": "Non sono riuscita a confermare questo pagamento. Se pensi sia un errore, scrivimi su WhatsApp.",
+    "misCompras": "I miei acquisti",
+    "sinCompras": "Non hai ancora fatto acquisti.",
+    "verPatrones": "Vedi gli schemi",
+    "verCompra": "Vedi l'ordine",
+    "esperando": "Il tuo ordine aspetta che confermi il pagamento.",
+    "comprarPatron": "Acquista lo schema"
   }
 }

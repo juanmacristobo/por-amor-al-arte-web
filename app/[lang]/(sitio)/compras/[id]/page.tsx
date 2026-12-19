@@ -1,0 +1,172 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { esAdmin, usuarioActual } from "@/lib/admin";
+import { leerAjustes } from "@/lib/ajustes";
+import { leerCompra, urlProducto } from "@/lib/compras";
+import { enlaceWhatsApp } from "@/lib/config";
+import { completar, formatearPrecio } from "@/lib/formato";
+import { getDiccionario, idiomaActual } from "../../../diccionarios";
+import { CopiarTexto } from "../../../componentes/CopiarTexto";
+import { avisarPago } from "../acciones";
+
+export const metadata: Metadata = { robots: { index: false } };
+
+const ESTILO_ESTADO = {
+  pendiente: "bg-crema",
+  aprobada: "bg-menta/60",
+  rechazada: "bg-rosa-suave",
+  reembolsada: "bg-crema",
+} as const;
+
+export default async function DetalleCompra({ params }: PageProps<"/[lang]/compras/[id]">) {
+  const idioma = await idiomaActual();
+  const dic = await getDiccionario();
+  const t = dic.compra;
+  const id = Number((await params).id);
+  if (!Number.isInteger(id)) notFound();
+
+  const usuario = await usuarioActual();
+  if (!usuario) redirect(`/${idioma}`);
+  const compra = await leerCompra(id, idioma);
+  // Cada clienta ve solo sus compras (la admin puede ver todas).
+  if (!compra || (compra.usuarioId !== usuario.id && !(await esAdmin()))) notFound();
+
+  const ajustes = await leerAjustes();
+  const numero = completar(t.numero, { n: String(compra.id) });
+  const mensaje = completar(t.mensajeWhatsApp, { n: String(compra.id), titulo: compra.titulo });
+  const urlVer = urlProducto(compra.tipo, compra.slug, idioma);
+  const datosTransferencia = [
+    { etiqueta: t.alias, valor: ajustes.alias },
+    { etiqueta: t.titular, valor: ajustes.titular, sinCopiar: true },
+    { etiqueta: t.cbu, valor: ajustes.cbu },
+  ].filter((d) => d.valor);
+  const botonWhatsApp = (
+    <a
+      href={enlaceWhatsApp(ajustes.whatsapp, mensaje)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-6 text-lg font-medium hover:bg-chocolate hover:text-hilo"
+    >
+      {t.mandarComprobante}
+    </a>
+  );
+
+  return (
+    <main className="mx-auto max-w-xl px-4 py-10 sm:px-6 sm:py-14">
+      <Link
+        href={`/${idioma}/compras`}
+        className="inline-flex min-h-11 items-center underline decoration-rosa decoration-2 underline-offset-4"
+      >
+        {t.misCompras}
+      </Link>
+
+      <h1 className="mt-4 text-4xl font-medium">{numero}</h1>
+      <p className="mt-3">
+        <span className={`inline-block rounded-full px-3 py-1 font-medium ${ESTILO_ESTADO[compra.estado]}`}>
+          {t.estados[compra.estado]}
+        </span>
+      </p>
+
+      <dl className="mt-6 divide-y divide-dashed divide-chocolate/30 border-y border-dashed border-chocolate/30">
+        <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
+          <dt className="text-chocolate-suave">{dic.patrones.titulo}</dt>
+          <dd>{compra.titulo}</dd>
+        </div>
+        <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
+          <dt className="text-chocolate-suave">{t.monto}</dt>
+          <dd className="text-2xl">{formatearPrecio(compra.montoCentavos / 100, compra.moneda, idioma)}</dd>
+        </div>
+      </dl>
+
+      {compra.estado === "aprobada" && (
+        <div className="mt-8">
+          <p>{t.listoTexto}</p>
+          <Link
+            href={urlVer}
+            className="mt-4 inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
+          >
+            {t.verlo}
+          </Link>
+        </div>
+      )}
+
+      {compra.estado === "rechazada" && (
+        <div className="mt-8 space-y-4">
+          <p>{t.rechazadaTexto}</p>
+          {botonWhatsApp}
+        </div>
+      )}
+
+      {compra.estado === "pendiente" && (
+        <div className="mt-8 space-y-8">
+          {compra.metodo === "transferencia" ? (
+            <section aria-labelledby="t-pagar">
+              <h2 id="t-pagar" className="text-2xl font-medium">
+                {t.transferencia}
+              </h2>
+              {datosTransferencia.length > 0 ? (
+                <>
+                  <p className="mt-2">{t.pasosTransferencia}</p>
+                  <ul className="mt-4 space-y-3">
+                    {datosTransferencia.map((d) => (
+                      <li
+                        key={d.etiqueta}
+                        className="flex items-center justify-between gap-3 rounded-lg border-2 border-crema bg-white px-4 py-3"
+                      >
+                        <span className="min-w-0">
+                          <span className="block text-chocolate-suave">{d.etiqueta}</span>
+                          <span className="block text-xl break-all select-all">{d.valor}</span>
+                        </span>
+                        {!d.sinCopiar && <CopiarTexto texto={d.valor} etiqueta={t.copiar} copiado={t.copiado} />}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p className="mt-2 rounded-lg bg-rubor px-4 py-3">{t.sinDatos}</p>
+              )}
+            </section>
+          ) : (
+            <section aria-labelledby="t-pagar">
+              <h2 id="t-pagar" className="text-2xl font-medium">
+                {t.efectivo}
+              </h2>
+              <p className="mt-2">{t.pasosEfectivo}</p>
+            </section>
+          )}
+
+          {compra.avisoPagoEn ? (
+            <p className="rounded-lg bg-menta/40 px-4 py-3">{t.avisado}</p>
+          ) : (
+            <form action={avisarPago} className="rounded-lg bg-rubor px-4 py-5 sm:px-5">
+              <input type="hidden" name="id" value={compra.id} />
+              <h2 className="text-xl font-medium">{t.avisar}</h2>
+              <label htmlFor="nota" className="mt-3 block">
+                {t.notaEtiqueta}
+              </label>
+              <p id="ayuda-nota" className="text-chocolate-suave">
+                {t.avisarAyuda}
+              </p>
+              <input
+                id="nota"
+                name="nota"
+                maxLength={300}
+                aria-describedby="ayuda-nota"
+                className="mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate"
+              />
+              <button
+                type="submit"
+                className="mt-4 min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
+              >
+                {t.avisar}
+              </button>
+            </form>
+          )}
+
+          {botonWhatsApp}
+        </div>
+      )}
+    </main>
+  );
+}

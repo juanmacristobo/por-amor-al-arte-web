@@ -1,0 +1,1 @@
+ALTER TABLE `compras` ADD `aviso_pago_en` text;

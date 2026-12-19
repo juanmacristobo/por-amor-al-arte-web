@@ -24,7 +24,15 @@ export async function guardarAjustesAccion(_previo: EstadoAjustes, datos: FormDa
     };
   }
 
-  await guardarAjustes({ whatsapp });
+  const alias = String(datos.get("alias") ?? "").trim().slice(0, 40);
+  const titular = String(datos.get("titular") ?? "").trim().slice(0, 80);
+  const cbu = String(datos.get("cbu") ?? "").replace(/\D/g, "");
+  // El CBU (o CVU) tiene siempre 22 números. Es opcional: con el alias alcanza.
+  if (cbu && cbu.length !== 22) {
+    return { ok: false, mensaje: "El CBU tiene que tener 22 números. Si no querés mostrarlo, dejalo vacío." };
+  }
+
+  await guardarAjustes({ whatsapp, alias, titular, cbu });
   revalidatePath("/", "layout");
   return { ok: true, mensaje: "Ajustes guardados." };
 }

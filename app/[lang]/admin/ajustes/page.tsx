@@ -4,15 +4,15 @@ import { FormAjustes } from "./FormAjustes";
 
 export default async function PaginaAjustes() {
   await asegurarAdmin();
-  const { whatsapp } = await leerAjustes();
+  const ajustes = await leerAjustes();
 
   return (
     <section>
       <h1 className="text-3xl font-semibold">Ajustes</h1>
       <p className="mt-3 max-w-prose">
-        Datos generales del sitio. Más adelante acá también van los datos para recibir transferencias.
+        Datos generales del sitio y los datos para recibir transferencias.
       </p>
-      <FormAjustes whatsapp={whatsapp} />
+      <FormAjustes whatsapp={ajustes.whatsapp} alias={ajustes.alias} titular={ajustes.titular} cbu={ajustes.cbu} />
     </section>
   );
 }

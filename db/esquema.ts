@@ -134,6 +134,8 @@ export const compras = sqliteTable(
     // Id de la orden de PayPal: único, para no procesar dos veces el mismo aviso.
     idExterno: text("id_externo"),
     notaClienta: text("nota_clienta"),
+    // Cuándo la clienta tocó "Ya pagué" (null si todavía no avisó).
+    avisoPagoEn: text("aviso_pago_en"),
     aprobadaPor: text("aprobada_por"),
     aprobadaEn: text("aprobada_en"),
     creadoEn: creadoEn(),

@@ -1,13 +1,111 @@
 import { asegurarAdmin } from "@/lib/admin";
-import { Proximamente } from "../Proximamente";
+import { comprasPanel, formatearFecha, type CompraConProducto } from "@/lib/compras";
+import { formatearPrecio } from "@/lib/formato";
+import { BotonConfirmar } from "../BotonConfirmar";
+import { confirmarPago, rechazarPago } from "./acciones";
 
-export default async function Pagina() {
+const METODO = { transferencia: "Transferencia", efectivo: "Efectivo", paypal: "PayPal", gratis: "Gratis" } as const;
+const ESTADO = { pendiente: "Pendiente", aprobada: "Confirmado", rechazada: "Rechazado", reembolsada: "Reembolsado" } as const;
+
+export default async function PaginaPagos() {
   await asegurarAdmin();
+  const { pendientes, resueltas } = await comprasPanel();
+
   return (
-    <Proximamente
-      titulo="Pagos"
-      texto="Acá vas a ver las compras por transferencia o efectivo que esperan tu confirmación. Cuando te llegue la plata, tocás «Aprobar» y la compradora recibe acceso."
-      etapa={6}
-    />
+    <section className="space-y-10">
+      <div>
+        <h1 className="text-3xl font-semibold">Pagos</h1>
+        <p className="mt-3 max-w-prose">
+          Cuando te llegue la plata de una compra, tocá «Confirmar pago» y la clienta va a poder ver el patrón al
+          instante. Si no llegó, «Rechazar».
+        </p>
+      </div>
+
+      <div>
+        <h2 className="text-2xl font-semibold">Esperando tu confirmación</h2>
+        {pendientes.length === 0 ? (
+          <p className="mt-4 rounded-lg bg-rubor px-5 py-4">No hay pagos por confirmar.</p>
+        ) : (
+          <ul className="mt-4 space-y-4">
+            {pendientes.map((c) => (
+              <li key={c.id} className="rounded-lg border-2 border-rosa bg-white px-4 py-4 sm:px-5">
+                <Datos compra={c} />
+                {c.avisoPagoEn ? (
+                  <p className="mt-3 rounded-md bg-menta/40 px-3 py-2">
+                    Avisó que pagó el {formatearFecha(c.avisoPagoEn)}
+                    {c.notaClienta ? (
+                      <>
+                        : <span className="font-medium">«{c.notaClienta}»</span>
+                      </>
+                    ) : (
+                      "."
+                    )}
+                  </p>
+                ) : (
+                  <p className="mt-3 text-chocolate-suave">Todavía no avisó que pagó.</p>
+                )}
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <form action={confirmarPago}>
+                    <input type="hidden" name="id" value={c.id} />
+                    <button
+                      type="submit"
+                      className="min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
+                    >
+                      Confirmar pago
+                    </button>
+                  </form>
+                  <form action={rechazarPago}>
+                    <input type="hidden" name="id" value={c.id} />
+                    <BotonConfirmar pregunta={`¿Rechazar la compra n.º ${c.id} de ${c.email}? La clienta no va a poder ver el patrón.`}>
+                      Rechazar
+                    </BotonConfirmar>
+                  </form>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div>
+        <h2 className="text-2xl font-semibold">Historial</h2>
+        {resueltas.length === 0 ? (
+          <p className="mt-4 text-chocolate-suave">Todavía no hay pagos confirmados ni rechazados.</p>
+        ) : (
+          <ul className="mt-4 divide-y divide-crema border-y border-crema">
+            {resueltas.map((c) => (
+              <li key={c.id} className="py-4">
+                <Datos compra={c} />
+                <p className="mt-2">
+                  <span className={c.estado === "aprobada" ? "font-medium" : "font-medium text-red-800"}>{ESTADO[c.estado]}</span>
+                  {c.aprobadaEn ? ` el ${formatearFecha(c.aprobadaEn)}` : ""}
+                </p>
+                {c.estado === "rechazada" && (
+                  <form action={confirmarPago} className="mt-2">
+                    <input type="hidden" name="id" value={c.id} />
+                    <BotonConfirmar pregunta={`¿Confirmar igual el pago de la compra n.º ${c.id}?`}>Confirmar igual</BotonConfirmar>
+                  </form>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Datos({ compra: c }: { compra: CompraConProducto }) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <div className="min-w-0">
+        <p className="text-lg font-semibold">{c.titulo || "Producto borrado"}</p>
+        <p className="break-all text-chocolate-suave">{c.email}</p>
+        <p className="text-chocolate-suave">
+          Compra n.º {c.id}, {METODO[c.metodo]}, {formatearFecha(c.creadoEn)}
+        </p>
+      </div>
+      <p className="text-2xl font-semibold tabular-nums">{formatearPrecio(c.montoCentavos / 100, c.moneda, "es")}</p>
+    </div>
   );
 }

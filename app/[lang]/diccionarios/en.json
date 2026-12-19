@@ -13,7 +13,8 @@
     "menu": "Menu",
     "entrar": "Sign in",
     "panel": "Admin",
-    "idioma": "Language"
+    "idioma": "Language",
+    "misCompras": "My purchases"
   },
   "hero": {
     "titulo": "Crochet and knitting, explained stitch by stitch",
@@ -37,8 +38,6 @@
     "descargar": "Download PDF",
     "entrarParaVer": "This pattern is free. Sign in to view and download it.",
     "entrar": "Sign in",
-    "comprar": "Buy pattern",
-    "prontoComprar": "You'll be able to buy it here very soon. In the meantime, message me on WhatsApp.",
     "borrador": "Draft: only you can see this page.",
     "datos": {
       "dificultad": "Level",
@@ -116,5 +115,49 @@
   "whatsapp": {
     "etiqueta": "Message on WhatsApp",
     "mensaje": "Hi María Silvina, I'm writing from your website."
+  },
+  "compra": {
+    "titulo": "Buy",
+    "elegirMetodo": "How would you like to pay?",
+    "transferencia": "Bank transfer",
+    "transferenciaAyuda": "I'll show you the alias to transfer from your bank or wallet (Argentina).",
+    "efectivo": "Cash",
+    "efectivoAyuda": "We'll arrange where and when on WhatsApp.",
+    "continuar": "Continue",
+    "entrarParaComprar": "To buy, please sign in first. That way the pattern stays in your account.",
+    "entrar": "Sign in",
+    "desdeAfuera": "Outside Argentina? PayPal is coming very soon. In the meantime, message me on WhatsApp.",
+    "yaLoTenes": "You already have this pattern.",
+    "verlo": "View the pattern",
+    "numero": "Order no. {n}",
+    "monto": "Total",
+    "estados": {
+      "pendiente": "Waiting for payment confirmation",
+      "aprobada": "Ready",
+      "rechazada": "Payment not confirmed",
+      "reembolsada": "Refunded"
+    },
+    "pasosTransferencia": "Transfer the total to this account. Once I receive it, I'll unlock the pattern for you.",
+    "alias": "Alias",
+    "titular": "Account holder",
+    "cbu": "CBU",
+    "copiar": "Copy",
+    "copiado": "Copied",
+    "sinDatos": "I haven't added the transfer details yet. Message me on WhatsApp and I'll send them to you.",
+    "pasosEfectivo": "Message me on WhatsApp and we'll arrange where and when you pay. Once I receive it, I'll unlock the pattern for you.",
+    "avisar": "Let me know you've paid",
+    "avisarAyuda": "Tell me whose name the transfer is under, so I can find it quickly. Optional.",
+    "notaEtiqueta": "Note (optional)",
+    "avisado": "You told me you've paid. I'll unlock the pattern as soon as I confirm it.",
+    "mandarComprobante": "Send the receipt on WhatsApp",
+    "mensajeWhatsApp": "Hi María Silvina, I placed order no. {n} ({titulo}).",
+    "listoTexto": "Your payment is confirmed. You can now view and download the pattern.",
+    "rechazadaTexto": "I couldn't confirm this payment. If you think it's a mistake, message me on WhatsApp.",
+    "misCompras": "My purchases",
+    "sinCompras": "You haven't bought anything yet.",
+    "verPatrones": "See the patterns",
+    "verCompra": "View order",
+    "esperando": "Your order is waiting for me to confirm the payment.",
+    "comprarPatron": "Buy pattern"
   }
 }

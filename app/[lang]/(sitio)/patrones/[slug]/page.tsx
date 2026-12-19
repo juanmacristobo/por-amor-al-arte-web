@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SignInButton } from "@clerk/nextjs";
 import { accesoA } from "@/lib/acceso";
-import { leerAjustes } from "@/lib/ajustes";
-import { enlaceWhatsApp } from "@/lib/config";
+import { usuarioActual } from "@/lib/admin";
+import { compraPendiente } from "@/lib/compras";
 import { formatearPrecio } from "@/lib/formato";
 import type { Idioma } from "@/lib/idiomas";
 import { leerPatronPorSlug, pdfParaIdioma, urlPortada, type BloqueExtra, type DatosPatron, type PatronCompleto } from "@/lib/patrones";
@@ -42,7 +42,8 @@ export default async function PaginaPatron({ params }: Props) {
   const portada = urlPortada(patron.portada);
   const pdf = pdfParaIdioma(patron, idioma);
   const urlPdf = pdf ? `/api/patrones/${patron.slug}/pdf?idioma=${pdf.idioma}` : null;
-  const { whatsapp } = await leerAjustes();
+  const usuario = await usuarioActual();
+  const pendiente = !acceso.puede && usuario ? await compraPendiente(usuario.id, patron.id) : null;
 
   const filasDatos = [
     { etiqueta: t.datos.dificultad, valor: patron.dificultad ? t.dificultad[patron.dificultad] : null },
@@ -127,28 +128,23 @@ export default async function PaginaPatron({ params }: Props) {
                   </button>
                 </SignInButton>
               </div>
-            ) : (
-              <div className="max-w-[34rem]">
-                <button
-                  type="button"
-                  disabled
-                  aria-describedby="nota-compra"
-                  className="min-h-12 cursor-not-allowed rounded-full bg-chocolate px-6 text-lg font-medium text-hilo opacity-60"
+            ) : pendiente ? (
+              <div className="max-w-[34rem] rounded-lg bg-crema px-5 py-5">
+                <p>{dic.compra.esperando}</p>
+                <Link
+                  href={`/${idioma}/compras/${pendiente.id}`}
+                  className="mt-4 inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
                 >
-                  {t.comprar}
-                </button>
-                <p id="nota-compra" className="mt-3 text-chocolate-suave">
-                  {t.prontoComprar}{" "}
-                  <a
-                    href={enlaceWhatsApp(whatsapp, `${dic.whatsapp.mensaje} ${texto?.titulo ?? ""}`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-rosa decoration-2 underline-offset-4"
-                  >
-                    WhatsApp
-                  </a>
-                </p>
+                  {dic.compra.verCompra}
+                </Link>
               </div>
+            ) : (
+              <Link
+                href={`/${idioma}/comprar/${patron.slug}`}
+                className="inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
+              >
+                {dic.compra.comprarPatron}
+              </Link>
             )}
           </div>
         </div>

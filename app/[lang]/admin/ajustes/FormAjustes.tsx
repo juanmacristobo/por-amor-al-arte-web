@@ -3,7 +3,12 @@
 import { useActionState } from "react";
 import { guardarAjustesAccion, type EstadoAjustes } from "./acciones";
 
-export function FormAjustes({ whatsapp }: { whatsapp: string }) {
+const campo =
+  "mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate";
+
+type Valores = { whatsapp: string; alias: string; titular: string; cbu: string };
+
+export function FormAjustes({ whatsapp, alias, titular, cbu }: Valores) {
   const [estado, accion, guardando] = useActionState<EstadoAjustes, FormData>(guardarAjustesAccion, null);
 
   return (
@@ -27,6 +32,32 @@ export function FormAjustes({ whatsapp }: { whatsapp: string }) {
           className="mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate"
         />
       </div>
+
+      <fieldset className="space-y-6 border-t-2 border-crema pt-6">
+        <legend className="pt-6 text-2xl font-semibold">Datos para transferencias</legend>
+        <p className="text-chocolate-suave">
+          Es lo que ve la clienta cuando elige pagar por transferencia. Cargá solo lo necesario: con el alias y el
+          titular alcanza.
+        </p>
+        <div>
+          <label htmlFor="alias" className="block font-medium">
+            Alias
+          </label>
+          <input id="alias" name="alias" autoCapitalize="none" autoCorrect="off" spellCheck={false} defaultValue={alias} className={campo} />
+        </div>
+        <div>
+          <label htmlFor="titular" className="block font-medium">
+            Titular de la cuenta
+          </label>
+          <input id="titular" name="titular" autoComplete="name" defaultValue={titular} className={campo} />
+        </div>
+        <div>
+          <label htmlFor="cbu" className="block font-medium">
+            CBU o CVU (opcional)
+          </label>
+          <input id="cbu" name="cbu" inputMode="numeric" defaultValue={cbu} className={campo} />
+        </div>
+      </fieldset>
 
       <div className="flex flex-wrap items-center gap-4">
         <button

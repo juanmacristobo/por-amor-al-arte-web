@@ -9,6 +9,10 @@ import { getDB } from "./db";
 // se usa el valor por defecto.
 export const AJUSTES_POR_DEFECTO = {
   whatsapp: WHATSAPP_NUMERO,
+  // Datos que ve la clienta para pagar por transferencia. Vacíos hasta que la admin los cargue.
+  alias: "",
+  titular: "",
+  cbu: "",
 } as const;
 
 export type ClaveAjuste = keyof typeof AJUSTES_POR_DEFECTO;
