@@ -52,7 +52,10 @@
       "cargando": "Cargando el patrón…",
       "error": "No se pudo mostrar el PDF. Probá con «Descargar PDF».",
       "pagina": "Página {n} de {total}"
-    }
+    },
+    "marca": "Para uso personal de {email}",
+    "preparando": "Preparando el PDF…",
+    "errorDescarga": "No se pudo preparar el PDF. Probá de nuevo."
   },
   "cursos": {
     "titulo": "Cursos grabados",

@@ -52,7 +52,10 @@
       "cargando": "Loading the pattern…",
       "error": "The PDF couldn't be displayed. Try «Download PDF».",
       "pagina": "Page {n} of {total}"
-    }
+    },
+    "marca": "For the personal use of {email}",
+    "preparando": "Preparing the PDF…",
+    "errorDescarga": "The PDF couldn't be prepared. Please try again."
   },
   "cursos": {
     "titulo": "Recorded courses",

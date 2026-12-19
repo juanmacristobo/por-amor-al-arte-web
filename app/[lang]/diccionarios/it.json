@@ -52,7 +52,10 @@
       "cargando": "Caricamento dello schema…",
       "error": "Non è stato possibile mostrare il PDF. Prova con «Scarica il PDF».",
       "pagina": "Pagina {n} di {total}"
-    }
+    },
+    "marca": "Per uso personale di {email}",
+    "preparando": "Preparazione del PDF…",
+    "errorDescarga": "Non è stato possibile preparare il PDF. Riprova."
   },
   "cursos": {
     "titulo": "Corsi registrati",

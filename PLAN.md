@@ -187,6 +187,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 
 ### Etapa 7: marca de agua y descarga
 - El PDF se genera con el email de la compradora (pdf-lib), detrás de una ruta que verifica la compra. Lo usan tanto el visor como el botón de descarga.
+- Hecha (2026-12-19), falta que Juanma la pruebe. Decisión de Juanma: la marca se pone **en el navegador**, no en el servidor, porque pdf-lib tarda ~30 ms de CPU por PDF y el plan gratis de Workers corta a los 10 ms. Es un disuasivo: alguien con conocimientos técnicos podría bajar el PDF sin marca desde la ruta protegida. Si algún día se pasa a Workers Paid (USD 5/mes), se mueve `marcarPdf` (lib/marcaAgua.ts) a la ruta `/api/patrones/[slug]/pdf`. Texto: "Para uso personal de {email}", en diagonal rosa suave y al pie de cada página, en el visor y en la descarga.
 
 ### Etapa 8: cursos grabados
 - Módulos y clases con videos de YouTube no listados y material adjunto, visibles solo para quien compró.

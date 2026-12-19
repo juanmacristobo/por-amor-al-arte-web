@@ -5,11 +5,12 @@ import { SignInButton } from "@clerk/nextjs";
 import { accesoA } from "@/lib/acceso";
 import { usuarioActual } from "@/lib/admin";
 import { compraPendiente } from "@/lib/compras";
-import { formatearPrecio } from "@/lib/formato";
+import { completar, formatearPrecio } from "@/lib/formato";
 import type { Idioma } from "@/lib/idiomas";
-import { leerPatronPorSlug, pdfParaIdioma, urlPortada, type BloqueExtra, type DatosPatron, type PatronCompleto } from "@/lib/patrones";
+import { crearSlug, leerPatronPorSlug, pdfParaIdioma, urlPortada, type BloqueExtra, type DatosPatron, type PatronCompleto } from "@/lib/patrones";
 import { getDiccionario, idiomaActual } from "../../../diccionarios";
 import { VisorPdf } from "../../../componentes/VisorPdf";
+import { BotonDescargar } from "../../../componentes/BotonDescargar";
 import { Banderin } from "../../../componentes/TarjetaPatron";
 
 type Props = PageProps<"/[lang]/patrones/[slug]">;
@@ -41,6 +42,7 @@ export default async function PaginaPatron({ params }: Props) {
   const datos = (patron.datos ?? {}) as DatosPatron;
   const portada = urlPortada(patron.portada);
   const pdf = pdfParaIdioma(patron, idioma);
+  const marca = completar(t.marca, { email: acceso.puede ? acceso.email : "" });
   const urlPdf = pdf ? `/api/patrones/${patron.slug}/pdf?idioma=${pdf.idioma}` : null;
   const usuario = await usuarioActual();
   const pendiente = !acceso.puede && usuario ? await compraPendiente(usuario.id, patron.id) : null;
@@ -110,12 +112,12 @@ export default async function PaginaPatron({ params }: Props) {
           <div className="mt-8">
             {acceso.puede ? (
               urlPdf ? (
-                <a
-                  href={`${urlPdf}&descargar=1`}
-                  className="inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
-                >
-                  {t.descargar}
-                </a>
+                <BotonDescargar
+                  url={urlPdf}
+                  nombreArchivo={`${crearSlug(texto?.titulo ?? patron.slug)}.pdf`}
+                  marca={marca}
+                  textos={{ descargar: t.descargar, preparando: t.preparando, error: t.errorDescarga }}
+                />
               ) : (
                 <p className="rounded-lg bg-rubor px-4 py-3">{t.sinPdf}</p>
               )
@@ -153,7 +155,7 @@ export default async function PaginaPatron({ params }: Props) {
       {acceso.puede && urlPdf && (
         <section aria-label={texto?.titulo} className="mx-auto mt-12 max-w-3xl">
           <div className="puntada mb-8" aria-hidden="true" />
-          <VisorPdf url={urlPdf} textos={t.visor} />
+          <VisorPdf url={urlPdf} marca={marca} textos={t.visor} />
         </section>
       )}
 

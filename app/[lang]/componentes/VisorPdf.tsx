@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { PDFDocumentLoadingTask } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { marcarLienzo } from "@/lib/marcaAgua";
 
 type Textos = { cargando: string; error: string; pagina: string };
 
@@ -9,7 +10,7 @@ type Textos = { cargando: string; error: string; pagina: string };
 // Safari en iPhone muestra mal los PDF dentro de una página, por eso no se usa <iframe>.
 // Las páginas se dibujan recién cuando están por verse y se borran cuando quedan
 // lejos: un patrón largo en el iPhone podría quedarse sin memoria si se dibujan todas.
-export function VisorPdf({ url, textos }: { url: string; textos: Textos }) {
+export function VisorPdf({ url, marca, textos }: { url: string; marca: string; textos: Textos }) {
   const contenedor = useRef<HTMLDivElement>(null);
   const [estado, setEstado] = useState<"cargando" | "listo" | "error">("cargando");
 
@@ -64,6 +65,7 @@ export function VisorPdf({ url, textos }: { url: string; textos: Textos }) {
             lienzo.height = Math.floor(vista.height);
             lienzo.className = "absolute inset-0 h-full w-full";
             await pagina.render({ canvas: lienzo, viewport: vista }).promise;
+            marcarLienzo(lienzo, marca);
             if (!cancelado) lugar.appendChild(lienzo);
           } finally {
             dibujando.delete(n);
@@ -100,7 +102,7 @@ export function VisorPdf({ url, textos }: { url: string; textos: Textos }) {
       void tarea?.destroy();
       caja.replaceChildren();
     };
-  }, [url, textos.pagina]);
+  }, [url, marca, textos.pagina]);
 
   return (
     <div>
