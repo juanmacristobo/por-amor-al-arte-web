@@ -8,6 +8,9 @@
 /.open-next/
 /.wrangler/
 
+# Clerk (claves temporales del modo sin cuenta)
+/.clerk/
+
 # secretos
 .env*
 !.env.example

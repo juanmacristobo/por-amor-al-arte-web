@@ -1,0 +1,23 @@
+{
+  "sitio": {
+    "titulo": "Por Amor al Arte",
+    "descripcion": "Patrones y cursos de crochet"
+  },
+  "pruebaHumo": {
+    "titulo": "Prueba técnica (Etapa 0)",
+    "idioma": "Idioma",
+    "sesion": "Sesión",
+    "entrar": "Entrar",
+    "sinSesion": "No iniciaste sesión.",
+    "conSesion": "Iniciaste sesión.",
+    "baseDeDatos": "Base de datos",
+    "registros": "Registros guardados",
+    "agregar": "Agregar un registro",
+    "panel": "Ir al panel de administración"
+  },
+  "admin": {
+    "titulo": "Panel de administración",
+    "bienvenida": "Tenés acceso de administradora.",
+    "sinPermiso": "Esta sección es solo para la administradora."
+  }
+}

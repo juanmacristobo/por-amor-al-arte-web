@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "por-amor-al-arte",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-18",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Tiene que coincidir con "name".
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "por-amor-al-arte"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "por-amor-al-arte",
+      // Se reemplaza por el ID real después de `wrangler d1 create por-amor-al-arte`.
+      // En local no hace falta: Wrangler simula la base en .wrangler/.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migraciones"
+    }
+  ],
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": true
+  }
+}

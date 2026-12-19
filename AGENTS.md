@@ -1,3 +1,21 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
 # AGENTS.md: Por Amor al Arte
 
 Sitio de la mamá de Juanma (@poramoralartebb) para vender patrones de crochet en PDF y cursos grabados, y mostrar sus clases presenciales. Tiene usuarias y pagos reales, así que los errores de plata, permisos y acceso a contenido pago importan.
@@ -16,6 +34,15 @@ Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigrav
 - No instales dependencias que no estén en `PLAN.md` sin avisar y justificarlo. El plan gratis de Cloudflare limita el tamaño del Worker: preferí `fetch` y APIs nativas antes que SDKs pesados.
 - Next.js 16 cambió APIs respecto de versiones anteriores (por ejemplo, `middleware.ts` ahora es `proxy.ts`). Antes de escribir código, leé la guía correspondiente en `node_modules/next/dist/docs/`.
 - Las partes críticas (webhooks, permisos, acceso a PDFs y videos pagos, importes) se explican en detalle y se dejan para revisión antes de darlas por terminadas.
+
+## Comandos
+
+- `npm run dev`: desarrollo local (D1 y demás recursos de Cloudflare simulados en `.wrangler/`).
+- `npm run lint`, `npx tsc --noEmit`, `npm run build`: verificación, en ese orden.
+- `npm run preview`: arma el Worker y lo corre en local con el motor de Cloudflare (workerd). Es la prueba más fiel antes de publicar.
+- `npm run deploy`: publica en Cloudflare.
+- `npm run db:migrar:local` / `npm run db:migrar:remoto`: aplica las migraciones de `migraciones/` en la base local o en la real.
+- `npm run cf-typegen`: regenera `cloudflare-env.d.ts` después de tocar `wrangler.jsonc`.
 
 ## Reglas del producto
 

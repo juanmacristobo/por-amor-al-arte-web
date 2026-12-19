@@ -1,0 +1,23 @@
+{
+  "sitio": {
+    "titulo": "Por Amor al Arte",
+    "descripcion": "Crochet patterns and courses"
+  },
+  "pruebaHumo": {
+    "titulo": "Technical test (Stage 0)",
+    "idioma": "Language",
+    "sesion": "Session",
+    "entrar": "Sign in",
+    "sinSesion": "You are not signed in.",
+    "conSesion": "You are signed in.",
+    "baseDeDatos": "Database",
+    "registros": "Saved records",
+    "agregar": "Add a record",
+    "panel": "Go to the admin panel"
+  },
+  "admin": {
+    "titulo": "Admin panel",
+    "bienvenida": "You have admin access.",
+    "sinPermiso": "This section is for the administrator only."
+  }
+}
