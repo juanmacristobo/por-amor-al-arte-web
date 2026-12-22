@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { asegurarAdmin } from "@/lib/admin";
 import { listarCursosPanel } from "@/lib/cursos";
 import { urlPortada } from "@/lib/patrones";
 import { idiomaActual } from "../../diccionarios";
+import { ListaProductos } from "../ListaProductos";
 import { MedidorEspacio } from "../MedidorEspacio";
 import { FormNuevoPatron } from "../patrones/Formularios";
 
@@ -32,34 +32,17 @@ export default async function PaginaCursos() {
       {lista.length === 0 ? (
         <p className="rounded-lg border-2 border-dashed border-chocolate/30 px-5 py-4">Todavía no hay cursos cargados.</p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {lista.map((c) => {
-            const portada = urlPortada(c.portada);
-            return (
-              <li key={c.id}>
-                <Link
-                  href={`/${idioma}/admin/cursos/${c.id}`}
-                  className="flex min-h-24 items-center gap-4 rounded-lg border-2 border-crema bg-white p-3 hover:border-rosa"
-                >
-                  {portada ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={portada} alt="" className="aspect-[4/5] w-16 shrink-0 rounded-md object-cover" />
-                  ) : (
-                    <span className="aspect-[4/5] w-16 shrink-0 rounded-md bg-crema" aria-hidden="true" />
-                  )}
-                  <span className="min-w-0">
-                    <span className="block truncate text-lg font-semibold">{c.titulo ?? "Sin nombre"}</span>
-                    <span className="mt-1 block text-chocolate-suave">
-                      {c.estado === "publicado" ? "Publicado" : "Borrador"}
-                      {", "}
-                      {c.gratis ? "gratis" : pesos(c.precioArsCentavos) || "sin precio"}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <ListaProductos
+          items={lista.map((c) => ({
+            id: c.id,
+            titulo: c.titulo,
+            estado: c.estado,
+            gratis: c.gratis,
+            precio: pesos(c.precioArsCentavos),
+            portada: urlPortada(c.portada),
+            href: `/${idioma}/admin/cursos/${c.id}`,
+          }))}
+        />
       )}
 
       <MedidorEspacio />
