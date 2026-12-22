@@ -1,11 +1,12 @@
-// Últimos posteos de Instagram, con la API oficial de Meta.
+// Últimos posteos de Instagram, con la API oficial de Meta (Instagram API with Unified Login).
 //
 // Lo usan el sitio (Next) y la tarea programada (worker.ts), que corre fuera de
 // Next. Por eso este archivo recibe la base y los archivos como parámetro y no
 // importa nada de Next ni "server-only".
 //
-// El token es la llave que da Meta para leer la cuenta. Dura 60 días y se
-// renueva solo. Vive en la tabla `ajustes`, nunca se muestra ni se registra en los logs.
+// El token es la llave que da Meta para leer la cuenta. Es de "usuario del sistema"
+// y no vence, pero deja de servir si se anula o si la cuenta cambia de portfolio.
+// Vive en la tabla `ajustes`, nunca se muestra ni se registra en los logs.
 import { eq, inArray, sql } from "drizzle-orm";
 import { ajustes } from "@/db/esquema";
 import type { BaseDeDatos } from "./db";
@@ -15,17 +16,15 @@ import { EMAIL_REMITENTE, SITIO_URL } from "./config";
 export type Recursos = { db: BaseDeDatos; archivos: R2Bucket };
 export type Posteo = { id: string; url: string; texto: string };
 
-const API = "https://graph.instagram.com";
+const API = "https://graph.facebook.com/v27.0";
 const DIA = 24 * 60 * 60 * 1000;
-const RENOVAR_CADA = 7 * DIA; // Meta exige que el token tenga al menos 1 día.
 const AVISAR_TRAS = 1 * DIA; // Una falla suelta no molesta a nadie.
 const REPETIR_AVISO = 3 * DIA;
 const CANTIDAD = 4;
 
 const CLAVES = {
   token: "ig_token",
-  vence: "ig_vence",
-  renovado: "ig_renovado",
+  cuenta: "ig_cuenta",
   usuario: "ig_usuario",
   posteos: "ig_posteos",
   actualizado: "ig_actualizado",
@@ -93,8 +92,8 @@ async function pedir(ruta: string, parametros: Record<string, string>): Promise<
   const codigo = (datos.error as { code?: number } | undefined)?.code;
   // Solo el código: la dirección del pedido lleva el token y no puede quedar en los logs.
   console.error("Instagram", ruta, r.status, codigo);
-  // 190 = token vencido, revocado o mal copiado.
-  if (codigo === 190) throw new ErrorInstagram("Instagram no acepta el token: venció, se anuló o está mal copiado. Hay que generar uno nuevo.");
+  // 190 = token anulado o mal copiado.
+  if (codigo === 190) throw new ErrorInstagram("Instagram no acepta el token: se anuló o está mal copiado. Hay que generar uno nuevo.");
   throw new ErrorInstagram(`Instagram contestó con un error (${codigo ?? r.status}).`);
 }
 
@@ -106,8 +105,8 @@ const mensajeDe = (e: unknown) => {
 
 type Medio = { id: string; caption?: string; media_type: string; media_url?: string; thumbnail_url?: string; permalink: string };
 
-async function traerPosteos({ db, archivos }: Recursos, token: string) {
-  const { data } = await pedir("/me/media", {
+async function traerPosteos({ db, archivos }: Recursos, cuenta: string, token: string) {
+  const { data } = await pedir(`/${cuenta}/media`, {
     fields: "id,caption,media_type,media_url,thumbnail_url,permalink",
     limit: "12", // Se piden de más por si alguno viene sin imagen.
     access_token: token,
@@ -139,26 +138,11 @@ async function traerPosteos({ db, archivos }: Recursos, token: string) {
   if (viejas.length) await archivos.delete(viejas);
 }
 
-async function renovarToken(db: BaseDeDatos, token: string): Promise<string> {
-  const r = await pedir("/refresh_access_token", { grant_type: "ig_refresh_token", access_token: token });
-  if (typeof r.access_token !== "string" || typeof r.expires_in !== "number") {
-    throw new ErrorInstagram("Instagram no devolvió un token nuevo.");
-  }
-  const ahora = Date.now();
-  await guardar(db, {
-    token: r.access_token,
-    vence: new Date(ahora + r.expires_in * 1000).toISOString(),
-    renovado: new Date(ahora).toISOString(),
-  });
-  return r.access_token;
-}
-
 // ---------- Panel ----------
 
 export type EstadoInstagram = {
   conectado: boolean;
   usuario: string;
-  vence: string;
   actualizado: string;
   error: string;
   /** Lleva más de un día fallando: hay que mirarlo. */
@@ -172,7 +156,6 @@ export async function estadoInstagram(db: BaseDeDatos): Promise<EstadoInstagram>
   return {
     conectado: Boolean(d.token),
     usuario: d.usuario,
-    vence: d.vence,
     actualizado: d.actualizado,
     error: d.error,
     necesitaAtencion: Boolean(d.fallaDesde) && Date.now() - Date.parse(d.fallaDesde) >= AVISAR_TRAS,
@@ -185,20 +168,21 @@ export const guardarEmailAvisos = (db: BaseDeDatos, emailAvisos: string) => guar
 /** Prueba el token con Meta y recién si sirve lo guarda. Devuelve el nombre de la cuenta. */
 export async function conectar(r: Recursos, token: string): Promise<{ ok: true; usuario: string } | { ok: false; mensaje: string }> {
   try {
-    const yo = await pedir("/me", { fields: "user_id,username", access_token: token });
-    if (typeof yo.username !== "string") throw new ErrorInstagram("Instagram no devolvió el nombre de la cuenta.");
-    const ahora = Date.now();
+    // Con este tipo de token "/me" no es la cuenta de Instagram: hay que pedir cuáles se compartieron.
+    const { data } = await pedir("/me/assigned_instagram_accounts", { fields: "id,username", access_token: token });
+    const cuentas = (data ?? []) as { id?: string; username?: string }[];
+    if (cuentas.length > 1) throw new ErrorInstagram("Ese token da acceso a más de una cuenta de Instagram. Generá uno que comparta solo la del sitio.");
+    const [cuenta] = cuentas;
+    if (!cuenta?.username || !/^\d+$/.test(cuenta.id ?? "")) throw new ErrorInstagram("Ese token no da acceso a ninguna cuenta de Instagram.");
     await guardar(r.db, {
       token,
-      usuario: yo.username,
-      // Meta no informa el vencimiento de un token recién creado: son 60 días.
-      vence: new Date(ahora + 60 * DIA).toISOString(),
-      renovado: new Date(ahora).toISOString(),
+      cuenta: cuenta.id,
+      usuario: cuenta.username,
       error: "",
       fallaDesde: "",
       avisado: "",
     });
-    return { ok: true, usuario: yo.username };
+    return { ok: true, usuario: cuenta.username };
   } catch (e) {
     return { ok: false, mensaje: mensajeDe(e) };
   }
@@ -207,30 +191,19 @@ export async function conectar(r: Recursos, token: string): Promise<{ ok: true; 
 // ---------- Actualización ----------
 
 /**
- * Renueva el token si hace falta y trae los posteos. La llaman la tarea programada
- * y el botón "Actualizar ahora". Devuelve el error, o null si salió bien.
+ * Trae los posteos. La llaman la tarea programada y el botón "Actualizar ahora".
+ * Devuelve el error, o null si salió bien.
  */
 export async function actualizarInstagram(r: Recursos): Promise<string | null> {
   const d = await leer(r.db);
-  if (!d.token) return "Todavía no está conectada la cuenta de Instagram.";
+  if (!d.token || !d.cuenta) return "Todavía no está conectada la cuenta de Instagram.";
 
-  const errores: string[] = [];
-  let token = d.token;
-  // Son dos pasos independientes: si falla la renovación, los posteos se actualizan igual.
-  if (Date.now() - Date.parse(d.renovado || "1970-01-01") >= RENOVAR_CADA) {
-    try {
-      token = await renovarToken(r.db, token);
-    } catch (e) {
-      errores.push(mensajeDe(e));
-    }
-  }
+  let error = "";
   try {
-    await traerPosteos(r, token);
+    await traerPosteos(r, d.cuenta, d.token);
   } catch (e) {
-    errores.push(mensajeDe(e));
+    error = mensajeDe(e);
   }
-
-  const error = [...new Set(errores)].join(" ");
   if (error) await guardar(r.db, { error, fallaDesde: d.fallaDesde || new Date().toISOString() });
   else if (d.error || d.fallaDesde) await guardar(r.db, { error: "", fallaDesde: "", avisado: "" });
   return error || null;
@@ -254,7 +227,7 @@ export async function tareaInstagram(r: Recursos): Promise<void> {
     subject: "Por Amor al Arte: Instagram dejó de actualizarse",
     text:
       `El sitio no puede actualizar los posteos de Instagram desde hace más de un día.\n\n${error}\n\n` +
-      `El token vence el ${d.vence.slice(0, 10)}. La home sigue mostrando los últimos posteos guardados.\n\n` +
+      `La home sigue mostrando los últimos posteos guardados.\n\n` +
       `Para revisarlo: ${SITIO_URL}/es/admin/ajustes`,
   });
   if (ok) await guardar(r.db, { avisado: new Date(ahora).toISOString() });

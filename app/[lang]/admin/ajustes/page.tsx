@@ -27,8 +27,7 @@ export default async function PaginaAjustes() {
         {instagram.conectado && (
           <p className="mt-4 max-w-prose rounded-lg bg-rubor px-5 py-4">
             <span className="font-medium">Conectada: @{instagram.usuario}.</span>
-            {instagram.actualizado && ` Última actualización: ${formatearFecha(instagram.actualizado)}.`} El permiso vence el{" "}
-            {formatearFecha(instagram.vence)} y se renueva solo.
+            {instagram.actualizado && ` Última actualización: ${formatearFecha(instagram.actualizado)}.`}
           </p>
         )}
         {instagram.error && (

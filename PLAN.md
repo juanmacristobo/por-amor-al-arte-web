@@ -47,7 +47,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Pagos | PayPal Orders por su API REST con `fetch`, y pago manual (transferencia o efectivo) aprobado desde el panel | Sin SDK, para no engordar el Worker. |
 | Emails | Resend (envío) + Cloudflare Email Routing (recibir en `silvi@poramoralartebb.com` y reenviar al Gmail) | Gratis en este volumen. |
 | Traducción | DeepL API Free | 500.000 caracteres por mes gratis. |
-| Tareas programadas | Cloudflare Cron Triggers | Renovar el token de Instagram y refrescar los posteos. |
+| Tareas programadas | Cloudflare Cron Triggers | Refrescar los posteos de Instagram. |
 | Estilos | Tailwind v4 con tokens propios | |
 
 **Riesgo a validar primero (Etapa 0):** en Next 16, `middleware.ts` pasó a llamarse `proxy.ts` y corre en Node.js. La documentación de OpenNext para Cloudflare dice que todavía no soporta middleware de Node, y tanto Clerk como la redirección de idioma usan el proxy. Si no funciona, hay que buscar una salida (proteger cada ruta del lado del servidor sin proxy, o cambiar de hosting) antes de construir nada encima.
@@ -205,10 +205,11 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
   - Pendiente al conectar el dominio: cambiar `SITIO_URL` en `lib/config.ts`, agregar el dominio en `wrangler.jsonc` y personalizar la página de baja en Resend.
 
 ### Etapa 10: Instagram
-- Conectar la cuenta con la app de Meta, guardar el token, renovarlo y refrescar los posteos con Cron, y avisar por email si falla.
+- Conectar la cuenta con la app de Meta, guardar el token y refrescar los posteos con Cron, y avisar por email si falla.
 - Código hecho (2026-12-22). Falta crear la app en Meta y pegar el token en Panel → Ajustes → Instagram. Hasta entonces la home muestra 4 posteos fijos.
   - `lib/instagram.ts` hace todo; `worker.ts` es la entrada del Worker (sitio de OpenNext + tarea programada, cada 6 horas, en `wrangler.jsonc`).
-  - El token vive en la tabla `ajustes` (no en un secreto, porque cambia al renovarse). Se renueva cada 7 días y dura 60. Las fotos se copian a R2 (`instagram/`), porque las direcciones de Instagram vencen.
+  - El token vive en la tabla `ajustes` para poder cambiarlo desde el panel. Es un token de "usuario del sistema" y no vence. Las fotos se copian a R2 (`instagram/`), porque las direcciones de Instagram vencen.
+  - App de Meta: "Por Amor al Arte Web", con *API setup with Unified login* (el login con Instagram ya no existe para apps nuevas) y expiración *Never*. Permisos: solo `instagram_basic` y `instagram_manage_messages`, que Meta exige; el sitio solo lee posteos.
   - Si falla más de un día: aviso en el Inicio del panel y email (este último necesita Resend, Etapa 9).
   - Ojo con el tamaño: el Worker pesa 2,5 MB comprimido (2026-12-22) y el plan gratis permite 3 MB. Revisarlo con `npx wrangler deploy --dry-run` antes de sumar librerías.
 

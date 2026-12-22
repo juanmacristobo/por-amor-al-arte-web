@@ -11,7 +11,7 @@ const recursos = async () => ({ db: await getDB(), archivos: await getArchivos()
 export async function conectarInstagram(_previo: Estado, datos: FormData): Promise<Estado> {
   const sinPermiso = await verificar();
   if (sinPermiso) return sinPermiso;
-  const token = texto(datos, "token", 1000).replace(/\s/g, "");
+  const token = texto(datos, "token", 4000).replace(/\s/g, "");
   if (!/^[\w.|-]{30,}$/.test(token)) return { ok: false, mensaje: "Eso no parece un token. Copialo entero desde la página de Meta." };
 
   const r = await recursos();
