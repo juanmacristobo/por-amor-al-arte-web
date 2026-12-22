@@ -9,6 +9,7 @@ const SECCIONES = [
   { ruta: "/horarios", texto: "Horarios" },
   { ruta: "/patrones", texto: "Patrones" },
   { ruta: "/cursos", texto: "Cursos" },
+  { ruta: "/novedades", texto: "Novedades" },
   { ruta: "/ajustes", texto: "Ajustes" },
 ];
 

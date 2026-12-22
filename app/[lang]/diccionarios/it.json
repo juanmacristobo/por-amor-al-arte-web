@@ -130,7 +130,20 @@
     "etiqueta": "La tua email",
     "placeholder": "tu@email.com",
     "boton": "Iscriviti",
-    "pronto": "Presto potrai iscriverti."
+    "pronto": "Presto potrai iscriverti.",
+    "enviando": "Invio in corso…",
+    "listo": "Ci siamo quasi! Ti ho mandato un'email: aprila e tocca il pulsante per confermare. Se non la vedi, controlla nello spam.",
+    "errorEmail": "Controlla l'email, sembra che manchi qualcosa.",
+    "error": "Non è stato possibile completare l'iscrizione. Riprova più tardi.",
+    "confirmarTitulo": "Conferma la tua iscrizione",
+    "confirmarTexto": "Riceverai un'email a {email} quando ci saranno nuovi schemi o corsi. Puoi annullare l'iscrizione quando vuoi.",
+    "confirmarBoton": "Conferma iscrizione",
+    "confirmarError": "Non è stato possibile confermare. Riprova tra un po'.",
+    "confirmada": "Fatto, iscrizione confermata!",
+    "confirmadaTexto": "Ti scrivo quando c'è qualcosa di nuovo.",
+    "linkVencido": "Questo link non funziona",
+    "linkVencidoTexto": "Potrebbe essere incompleto, o forse hai già annullato l'iscrizione. Lascia di nuovo la tua email dalla pagina iniziale.",
+    "irInicio": "Vai alla pagina iniziale"
   },
   "pie": {
     "lugar": "Bahía Blanca, Argentina",
@@ -185,5 +198,22 @@
     "comprarPatron": "Acquista lo schema",
     "verCurso": "Vai al corso",
     "producto": "Acquisto"
+  },
+  "emails": {
+    "compraAsunto": "Il tuo acquisto è confermato: {titulo}",
+    "compraTitulo": "Grazie per il tuo acquisto!",
+    "compraPatron": "Ho confermato il pagamento, quindi «{titulo}» è tuo. Accedi con questa stessa email per vederlo sul sito o scaricare il PDF.\n\nBuon lavoro all'uncinetto!\nMaría Silvina",
+    "compraCurso": "Ho confermato il pagamento, quindi hai accesso a «{titulo}». Accedi con questa stessa email e guarda le lezioni quando vuoi, tutte le volte che ti serve.\n\nBuon lavoro all'uncinetto!\nMaría Silvina",
+    "botonPatron": "Vedi lo schema",
+    "botonCurso": "Inizia il corso",
+    "compraPie": "Acquisto n. {n}, a nome di {email}. Se hai dubbi, rispondi a questa email.",
+    "altaAsunto": "Conferma la tua iscrizione a Por Amor al Arte",
+    "altaTitulo": "Manca un passaggio",
+    "altaTexto": "Tocca il pulsante per confermare che vuoi ricevere un'email quando escono nuovi schemi e corsi.",
+    "altaBoton": "Conferma iscrizione",
+    "altaPie": "Se non l'hai chiesto tu, ignora questa email: senza conferma non ne riceverai altre.",
+    "novedadBoton": "Visita il sito",
+    "novedadPie": "Por Amor al Arte, Bahía Blanca, Argentina. Ricevi questa email perché hai chiesto di ricevere le novità dal sito.",
+    "novedadBaja": "Non voglio più ricevere queste email"
   }
 }

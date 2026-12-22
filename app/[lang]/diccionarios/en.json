@@ -130,7 +130,20 @@
     "etiqueta": "Your email",
     "placeholder": "you@email.com",
     "boton": "Subscribe",
-    "pronto": "You'll be able to subscribe very soon."
+    "pronto": "You'll be able to subscribe very soon.",
+    "enviando": "Sending…",
+    "listo": "Almost there! I've sent you an email: open it and tap the button to confirm. If you can't find it, check your spam folder.",
+    "errorEmail": "Check your email address, something seems to be missing.",
+    "error": "We couldn't complete your subscription. Please try again later.",
+    "confirmarTitulo": "Confirm your subscription",
+    "confirmarTexto": "You'll get an email at {email} when there are new patterns or courses. You can unsubscribe anytime.",
+    "confirmarBoton": "Confirm subscription",
+    "confirmarError": "We couldn't confirm it. Please try again in a while.",
+    "confirmada": "You're subscribed!",
+    "confirmadaTexto": "I'll write to you when there's something new.",
+    "linkVencido": "This link doesn't work",
+    "linkVencidoTexto": "It may be incomplete, or you may have already unsubscribed. Leave your email again on the home page.",
+    "irInicio": "Go to the home page"
   },
   "pie": {
     "lugar": "Bahía Blanca, Argentina",
@@ -185,5 +198,22 @@
     "comprarPatron": "Buy pattern",
     "verCurso": "Go to the course",
     "producto": "Item"
+  },
+  "emails": {
+    "compraAsunto": "Your purchase is confirmed: {titulo}",
+    "compraTitulo": "Thank you for your purchase!",
+    "compraPatron": "I've confirmed your payment, so “{titulo}” is yours. Sign in with this same email to view it on the site or download the PDF.\n\nHappy crocheting!\nMaría Silvina",
+    "compraCurso": "I've confirmed your payment, so you now have access to “{titulo}”. Sign in with this same email and watch the classes whenever you like, as many times as you need.\n\nHappy crocheting!\nMaría Silvina",
+    "botonPatron": "View the pattern",
+    "botonCurso": "Start the course",
+    "compraPie": "Purchase no. {n}, for {email}. If you have any questions, just reply to this email.",
+    "altaAsunto": "Confirm your subscription to Por Amor al Arte",
+    "altaTitulo": "One more step",
+    "altaTexto": "Tap the button to confirm you'd like an email when new patterns and courses come out.",
+    "altaBoton": "Confirm subscription",
+    "altaPie": "If you didn't ask for this, you can ignore it: you won't get any more emails unless you confirm.",
+    "novedadBoton": "Visit the site",
+    "novedadPie": "Por Amor al Arte, Bahía Blanca, Argentina. You're getting this email because you subscribed to news on the site.",
+    "novedadBaja": "I don't want to get these emails anymore"
   }
 }

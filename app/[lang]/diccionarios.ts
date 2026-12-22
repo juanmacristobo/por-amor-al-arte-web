@@ -23,3 +23,6 @@ export async function idiomaActual(): Promise<Idioma> {
 export async function getDiccionario(): Promise<Diccionario> {
   return diccionarios[await idiomaActual()]();
 }
+
+/** Para los emails, que se escriben en el idioma de quien los recibe y no en el de la página. */
+export const diccionarioDe = (idioma: Idioma): Promise<Diccionario> => diccionarios[idioma]();

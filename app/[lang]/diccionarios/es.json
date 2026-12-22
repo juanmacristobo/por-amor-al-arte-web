@@ -130,7 +130,20 @@
     "etiqueta": "Tu email",
     "placeholder": "tu@email.com",
     "boton": "Suscribirme",
-    "pronto": "Muy pronto vas a poder suscribirte."
+    "pronto": "Muy pronto vas a poder suscribirte.",
+    "enviando": "Enviando…",
+    "listo": "¡Casi listo! Te mandé un email: abrilo y tocá el botón para confirmar. Si no lo ves, mirá en spam.",
+    "errorEmail": "Revisá el email, parece que le falta algo.",
+    "error": "No se pudo completar la suscripción. Probá de nuevo más tarde.",
+    "confirmarTitulo": "Confirmá tu suscripción",
+    "confirmarTexto": "Vas a recibir un email en {email} cuando haya patrones o cursos nuevos. Te podés dar de baja cuando quieras.",
+    "confirmarBoton": "Confirmar suscripción",
+    "confirmarError": "No se pudo confirmar. Probá de nuevo en un rato.",
+    "confirmada": "¡Listo! Tu suscripción está confirmada",
+    "confirmadaTexto": "Te escribo cuando haya algo nuevo.",
+    "linkVencido": "Este link no funciona",
+    "linkVencidoTexto": "Puede que esté incompleto o que ya te hayas dado de baja. Dejá tu email de nuevo desde el inicio.",
+    "irInicio": "Ir al inicio"
   },
   "pie": {
     "lugar": "Bahía Blanca, Argentina",
@@ -185,5 +198,22 @@
     "comprarPatron": "Comprar patrón",
     "verCurso": "Ir al curso",
     "producto": "Compraste"
+  },
+  "emails": {
+    "compraAsunto": "Tu compra está confirmada: {titulo}",
+    "compraTitulo": "¡Gracias por tu compra!",
+    "compraPatron": "Ya confirmé tu pago, así que «{titulo}» es tuyo. Entrá con este mismo email para verlo en el sitio o descargar el PDF.\n\nQue lo disfrutes tejiendo.\nMaría Silvina",
+    "compraCurso": "Ya confirmé tu pago, así que tenés acceso a «{titulo}». Entrá con este mismo email y mirá las clases cuando quieras, todas las veces que necesites.\n\nQue lo disfrutes tejiendo.\nMaría Silvina",
+    "botonPatron": "Ver el patrón",
+    "botonCurso": "Empezar el curso",
+    "compraPie": "Compra n.º {n}, a nombre de {email}. Si tenés alguna duda, respondé este email.",
+    "altaAsunto": "Confirmá tu suscripción a Por Amor al Arte",
+    "altaTitulo": "Falta un paso",
+    "altaTexto": "Tocá el botón para confirmar que querés recibir un email cuando haya patrones y cursos nuevos.",
+    "altaBoton": "Confirmar suscripción",
+    "altaPie": "Si no pediste esto, no hagas nada: sin confirmar no te va a llegar ningún otro email.",
+    "novedadBoton": "Visitar el sitio",
+    "novedadPie": "Por Amor al Arte, Bahía Blanca, Argentina. Te llega este email porque te suscribiste a las novedades en el sitio.",
+    "novedadBaja": "No quiero recibir más estos emails"
   }
 }

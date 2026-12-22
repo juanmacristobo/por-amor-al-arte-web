@@ -5,12 +5,14 @@ import { leerAjustes } from "@/lib/ajustes";
 import { POSTEOS_DEMO } from "@/lib/contenido-demo";
 import { listarCursosPublicos } from "@/lib/cursos";
 import { completar } from "@/lib/formato";
+import { emailsActivos } from "@/lib/resend";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
 import { listarPatronesPublicos } from "@/lib/patrones";
 import { getDiccionario, idiomaActual } from "../diccionarios";
 import { MarcoVintage } from "../componentes/MarcoVintage";
 import { TarjetaPatron } from "../componentes/TarjetaPatron";
 import { TarjetaCurso } from "../componentes/TarjetaCurso";
+import { FormNewsletter } from "../componentes/FormNewsletter";
 
 // Home de la Etapa 1. El contenido es de ejemplo (lib/contenido-demo.ts);
 // desde la Etapa 2 sale de la base y lo carga María Silvina.
@@ -229,37 +231,14 @@ export default async function Inicio() {
         </ul>
       </section>
 
-      {/* Newsletter (se conecta en la Etapa 9) */}
+      {/* Newsletter. Sin la clave de Resend, el formulario se ve desactivado. */}
       <section aria-labelledby="t-newsletter" className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
         <div className="rounded-lg bg-rubor px-5 py-10 sm:px-10">
           <h2 id="t-newsletter" className="text-3xl font-medium sm:text-4xl">
             {dic.newsletter.titulo}
           </h2>
           <p className="mt-2 text-chocolate-suave">{dic.newsletter.texto}</p>
-          <form className="mt-6 flex max-w-xl flex-col gap-3 sm:flex-row" aria-describedby="nota-newsletter">
-            <label htmlFor="email-newsletter" className="sr-only">
-              {dic.newsletter.etiqueta}
-            </label>
-            <input
-              id="email-newsletter"
-              type="email"
-              name="email"
-              autoComplete="email"
-              placeholder={dic.newsletter.placeholder}
-              disabled
-              className="min-h-12 flex-1 rounded-full border-2 border-chocolate/50 bg-hilo px-5 text-base disabled:cursor-not-allowed"
-            />
-            <button
-              type="submit"
-              disabled
-              className="min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {dic.newsletter.boton}
-            </button>
-          </form>
-          <p id="nota-newsletter" className="mt-3 text-base text-chocolate-suave">
-            {dic.newsletter.pronto}
-          </p>
+          <FormNewsletter idioma={idioma} activo={emailsActivos()} textos={dic.newsletter} />
         </div>
       </section>
     </main>

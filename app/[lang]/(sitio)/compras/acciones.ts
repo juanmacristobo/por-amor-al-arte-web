@@ -36,7 +36,7 @@ export async function iniciarCompra(datos: FormData) {
   const pendiente = await compraPendiente(usuario.id, producto.id);
   let id: number;
   if (pendiente) {
-    await db.update(compras).set({ metodo }).where(eq(compras.id, pendiente.id));
+    await db.update(compras).set({ metodo, idioma }).where(eq(compras.id, pendiente.id));
     id = pendiente.id;
   } else {
     const [nueva] = await db
@@ -49,6 +49,7 @@ export async function iniciarCompra(datos: FormData) {
         estado: "pendiente",
         montoCentavos: producto.precioArsCentavos,
         moneda: "ARS",
+        idioma,
       })
       .returning({ id: compras.id });
     id = nueva.id;

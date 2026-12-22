@@ -197,6 +197,11 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - Comprar el dominio `.com` en Cloudflare Registrar (queda en la misma cuenta que el hosting, al costo y con privacidad de WHOIS gratis), conectarlo al sitio y configurar Email Routing (`hola@…` → Gmail).
 - Resend: emails de "Compra confirmada" y "Transferencia aprobada".
 - Newsletter: alta con confirmación, baja y envío desde el panel.
+- Código hecho (2026-12-22). Falta la parte de cuentas (dominio, Email Routing, Resend) y que Juanma lo pruebe. Mientras no exista `RESEND_API_KEY`, los emails están apagados: el formulario se ve desactivado y el resto del sitio funciona igual.
+  - `lib/resend.ts` (API con `fetch`), `lib/emails.ts` (plantilla y aviso de compra), `lib/novedades.ts` (newsletter). Migración `0003_emails_y_novedades`.
+  - Un solo email de compra: sale cuando la admin confirma el pago, en el idioma en el que compró (`compras.idioma`). Si falla, la compra queda aprobada igual y el error va a los logs. PayPal (Etapa 11) usa el mismo.
+  - Newsletter: el alta se confirma con un botón. Tope de 50 confirmaciones por día y 10 minutos entre emails a la misma dirección (Resend gratis: 100 emails por día). Las novedades salen como "broadcast" de Resend, sin límite de envíos hasta 1.000 contactos, con una lista por idioma. La baja la maneja Resend; el panel la sincroniza al abrir Novedades.
+  - Pendiente al conectar el dominio: cambiar `SITIO_URL` en `lib/config.ts`, agregar el dominio en `wrangler.jsonc` y personalizar la página de baja en Resend.
 
 ### Etapa 10: Instagram
 - Conectar la cuenta con la app de Meta, guardar el token, renovarlo y refrescar los posteos con Cron, y avisar por email si falla.

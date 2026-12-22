@@ -136,6 +136,8 @@ export const compras = sqliteTable(
     notaClienta: text("nota_clienta"),
     // Cuándo la clienta tocó "Ya pagué" (null si todavía no avisó).
     avisoPagoEn: text("aviso_pago_en"),
+    // Idioma en el que compró, para escribirle en ese idioma.
+    idioma: text("idioma", { enum: ["es", "en", "it"] }).notNull().default("es"),
     aprobadaPor: text("aprobada_por"),
     aprobadaEn: text("aprobada_en"),
     creadoEn: creadoEn(),
@@ -168,10 +170,30 @@ export const suscriptores = sqliteTable(
     email: text("email").notNull(),
     idioma: text("idioma").notNull(),
     confirmado: integer("confirmado", { mode: "boolean" }).notNull().default(false),
-    tokenBaja: text("token_baja").notNull(),
+    // Va en el link de confirmación. Solo lo conoce quien recibe el email.
+    // (La baja la maneja Resend; la columna conserva su nombre original.)
+    token: text("token_baja").notNull(),
+    // Último email de confirmación enviado, para no mandar uno atrás de otro.
+    confirmacionEnviadaEn: text("confirmacion_enviada_en"),
     creadoEn: creadoEn(),
   },
   (t) => [uniqueIndex("suscriptores_email_unico").on(t.email)],
+);
+
+// Novedades (newsletter) ya enviadas desde el panel.
+export const novedades = sqliteTable(
+  "novedades",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    // Única por envío: si el formulario llega dos veces, se manda una sola.
+    clave: text("clave").notNull(),
+    asunto: text("asunto").notNull(), // en español
+    mensaje: text("mensaje").notNull(),
+    destinatarias: integer("destinatarias").notNull(),
+    enviadaPor: text("enviada_por").notNull(),
+    creadoEn: creadoEn(),
+  },
+  (t) => [uniqueIndex("novedades_clave_unica").on(t.clave)],
 );
 
 // ---------- Ajustes (clave y valor) ----------
