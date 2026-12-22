@@ -38,19 +38,9 @@ export function Pie({ idioma, dic }: { idioma: Idioma; dic: Diccionario }) {
 
       <nav
         aria-label={dic.legales.etiqueta}
-        className="mx-auto mt-8 flex max-w-6xl flex-col gap-4 px-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6"
+        className="mx-auto mt-8 max-w-6xl px-4 sm:px-6"
       >
-        {/* El nombre y que se destaque del resto los pide la Disposición 954/2025: no cambiarlos. */}
-        <Link
-          href={`/${idioma}/arrepentimiento`}
-          className="inline-flex min-h-12 items-center self-start rounded-full border-2 border-chocolate px-5 font-medium hover:bg-chocolate hover:text-hilo"
-        >
-          <span>
-            <span lang="es">BOTÓN DE ARREPENTIMIENTO</span>
-            {idioma !== "es" && ` (${dic.arrepentimiento.titulo})`}
-          </span>
-        </Link>
-        <ul className="flex flex-col sm:-mx-3 sm:flex-row sm:flex-wrap sm:gap-x-2">
+        <ul className="flex flex-col sm:-mx-2 sm:flex-row sm:flex-wrap sm:items-center">
           {[
             { href: `/${idioma}/terminos`, texto: dic.legales.terminos },
             { href: `/${idioma}/privacidad`, texto: dic.legales.privacidad },
@@ -58,11 +48,24 @@ export function Pie({ idioma, dic }: { idioma: Idioma; dic: Diccionario }) {
             { href: `/${idioma}/terminos`, texto: "Contratos de adhesión - Ley N° 24.240 de Defensa del Consumidor", lang: "es" },
           ].map((l) => (
             <li key={l.texto}>
-              <Link href={l.href} lang={l.lang} className="inline-flex min-h-11 items-center underline decoration-rosa decoration-2 underline-offset-4 sm:px-3">
+              <Link href={l.href} lang={l.lang} className="inline-flex min-h-11 items-center text-base underline decoration-rosa decoration-2 underline-offset-4 sm:px-2">
                 {l.texto}
               </Link>
             </li>
           ))}
+          {/* La Disposición 954/2025 pide este nombre exacto y que se destaque: hubo multas por
+              mostrarlo con el mismo tamaño y letra que los otros links. No igualarlo al resto. */}
+          <li>
+            <Link
+              href={`/${idioma}/arrepentimiento`}
+              className="inline-flex min-h-11 items-center text-lg font-bold underline decoration-chocolate decoration-2 underline-offset-4 sm:px-2"
+            >
+              <span>
+                <span lang="es">BOTÓN DE ARREPENTIMIENTO</span>
+                {idioma !== "es" && ` (${dic.arrepentimiento.titulo})`}
+              </span>
+            </Link>
+          </li>
         </ul>
       </nav>
     </footer>

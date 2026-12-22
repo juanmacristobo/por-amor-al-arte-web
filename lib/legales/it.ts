@@ -3,120 +3,98 @@ import type { TextosLegales } from "./tipos";
 export const it: TextosLegales = {
   terminos: {
     titulo: "Termini e condizioni",
-    bajada: "Le regole di acquisto di questo sito, in parole semplici. Le accetti quando selezioni la casella al momento dell'acquisto; visitare il sito non significa accettarle.",
     secciones: [
       {
-        titulo: "Cosa si vende qui",
+        titulo: "1. Parti e oggetto",
         parrafos: [
-          "Schemi all'uncinetto in PDF e corsi registrati. Sono prodotti digitali: non si spedisce nulla per posta. Alcuni schemi sono gratuiti.",
-          "Le lezioni in presenza non si vendono sul sito: si organizzano su WhatsApp.",
+          "I presenti termini disciplinano l'acquisto di prodotti digitali su questo sito (il «Sito») tra la persona identificata in «Dati della venditrice» (la «Venditrice») e chi effettua l'acquisto (il «Cliente»).",
+          "I prodotti sono schemi all'uncinetto in formato PDF e corsi registrati. Non comprendono la spedizione di beni fisici né lezioni in presenza.",
         ],
       },
       {
-        titulo: "Prezzi e pagamenti",
+        titulo: "2. Prezzo e pagamento",
         parrafos: [
-          "I prezzi sono in pesos argentini e sono finali. Alcuni prodotti hanno anche un prezzo in dollari, per pagare da altri paesi con PayPal.",
-          "Puoi pagare con bonifico, in contanti o con PayPal, a seconda del prodotto. Vale il prezzo che vedi al momento dell'acquisto.",
+          "I prezzi sono espressi in pesos argentini e sono finali. Ove indicato per il prodotto, il pagamento può essere effettuato anche in dollari statunitensi.",
+          "I mezzi di pagamento sono bonifico bancario, contanti e PayPal, a seconda di quelli disponibili per ciascun prodotto. Il prezzo applicabile è quello indicato al momento della conferma dell'acquisto.",
         ],
       },
       {
-        titulo: "Quando ricevi ciò che hai comprato",
+        titulo: "3. Consegna",
         parrafos: [
-          "I pagamenti si confermano a mano. Quando confermo che il tuo è arrivato, lo schema o il corso si sblocca nel tuo account, in «I miei acquisti».",
-          "L'accesso è solo per il tuo account e non ha scadenza. Gli schemi si possono scaricare e riportano la tua email come filigrana.",
+          "La Venditrice verifica ogni pagamento. Una volta confermata la ricezione del pagamento, abilita l'accesso al prodotto nell'account del Cliente, nella sezione «I miei acquisti». Il prodotto si considera consegnato al momento dell'abilitazione dell'accesso.",
+          "L'accesso è personale e non ha scadenza. Gli schemi riportano l'indirizzo email del Cliente come filigrana.",
         ],
       },
       {
-        titulo: "Uso personale",
-        parrafos: ["Gli schemi e i corsi sono per uso personale. Non si possono rivendere, pubblicare né condividere, né interi né in parte. Neanche l'account si può condividere."],
+        titulo: "4. Licenza d'uso",
+        parrafos: [
+          "L'acquisto conferisce una licenza d'uso personale, non esclusiva e non trasferibile. È vietato rivendere, pubblicare, distribuire o cedere il prodotto, in tutto o in parte, e condividere l'account con terzi.",
+        ],
       },
       {
         id: "devoluciones",
-        titulo: "Recesso e rimborsi",
+        titulo: "5. Diritto di recesso",
+        destacada: true,
         parrafos: [
-          "Hai 10 giorni di calendario per ripensarci, senza dare spiegazioni, purché tu non abbia aperto né scaricato ciò che hai comprato. Il termine parte da quando si sblocca il tuo accesso. Si chiede con il pulsante di recesso, in fondo a tutte le pagine, e ti viene restituito tutto quello che hai pagato.",
-          "Una volta aperto o scaricato lo schema o il corso, non c'è rimborso per ripensamento, perché il contenuto digitale è già stato usato (Disposición 954/2025 argentina, art. 3, e Codice Civile e Commerciale argentino, art. 1116). Il sito registra la data in cui lo apri e lo scarichi per la prima volta.",
-          "Questo non limita i tuoi diritti se il prodotto è difettoso.",
+          "Il Cliente ha il diritto di recedere dall'acquisto entro 10 giorni di calendario dall'abilitazione dell'accesso al prodotto, senza indicarne il motivo e senza costi (Legge argentina 24.240, art. 34, e Codice Civile e Commerciale argentino, art. 1110). Se il termine scade in un giorno non lavorativo in Argentina, è prorogato al primo giorno lavorativo successivo. Il diritto si esercita mediante il link «BOTÓN DE ARREPENTIMIENTO» (Annullare un acquisto) del Sito.",
+          "Tale diritto non si applica se il Cliente ha aperto o scaricato il prodotto prima di richiedere il recesso (Disposición 954/2025 argentina, art. 3, e Codice Civile e Commerciale, art. 1116). Il Sito registra la data e l'ora della prima apertura e del primo download.",
         ],
       },
       {
-        titulo: "Se qualcosa non va",
-        parrafos: ["Se il file non si apre, è incompleto, un video non funziona o non è ciò che diceva la descrizione, scrivimi, anche se l'hai già aperto. Puoi scegliere che lo sistemi, che ti dia un prodotto equivalente o che ti restituisca i soldi."],
-      },
-      {
-        titulo: "Come si fa il rimborso",
-        parrafos: ["Con lo stesso metodo con cui hai pagato e senza costi per te. Dopo il rimborso, il prodotto non è più disponibile nel tuo account."],
-      },
-      {
-        titulo: "Domande e reclami",
-        parrafos: ["Rispondo io, ai contatti indicati in «Chi vende». Se non troviamo un accordo, puoi presentare un reclamo all'autorità di tutela dei consumatori."],
-      },
-      {
-        titulo: "Modifiche a questi termini",
-        parrafos: ["Se cambiano, i nuovi valgono solo per gli acquisti successivi. Per gli acquisti precedenti restano validi i termini che hai accettato."],
-      },
-      {
-        titulo: "Legge applicabile",
+        titulo: "6. Prodotti difettosi",
         parrafos: [
-          "Si applica la legge argentina. In caso di causa, puoi avviarla nel tribunale del luogo in cui vivi. Se vivi in un altro paese, conservi la protezione delle norme sui consumatori del tuo paese.",
-          "Questi termini sono in spagnolo, inglese e italiano. In caso di differenze vale la versione spagnola, salvo che la legge del tuo paese disponga diversamente.",
+          "Se il prodotto è difettoso, è incompleto o non corrisponde a quanto offerto, il Cliente può esigere, a sua scelta, la correzione del prodotto, un prodotto equivalente o la restituzione del prezzo, anche se lo ha aperto o scaricato.",
+        ],
+      },
+      {
+        titulo: "7. Rimborsi",
+        parrafos: [
+          "Gli acquisti non sono rimborsabili, salvo nei casi di cui ai punti 5 e 6 e negli altri casi stabiliti dalla legge.",
+          "Quando il rimborso è dovuto, viene rimborsato l'intero importo pagato, con lo stesso mezzo di pagamento e senza costi per il Cliente. Una volta effettuato il rimborso, l'accesso al prodotto viene revocato.",
+        ],
+      },
+      {
+        titulo: "8. Contatti",
+        parrafos: [
+          "Il Cliente può contattare direttamente la Venditrice ai recapiti indicati in «Dati della venditrice», oppure utilizzare il «BOTÓN DE ARREPENTIMIENTO» per recedere da un acquisto.",
         ],
       },
     ],
   },
   privacidad: {
     titulo: "Informativa sulla privacy",
-    bajada: "Quali tuoi dati conserva questo sito, perché, e come chiedere di correggerli o cancellarli.",
     secciones: [
       {
-        titulo: "Quali dati si conservano",
-        parrafos: ["Solo quelli necessari al funzionamento del sito:"],
-        lista: [
-          "Il tuo account: email e, se lo inserisci, il tuo nome.",
-          "I tuoi acquisti: prodotto, prezzo, metodo di pagamento, data, la nota che lasci quando avvisi del pagamento e i termini che hai accettato.",
-          "L'uso di ciò che hai comprato: la data in cui lo apri e lo scarichi per la prima volta.",
-          "Novità via email: il tuo indirizzo, se ti iscrivi.",
-          "Richieste di recesso: l'email e il numero d'ordine che scrivi.",
-          "Dati tecnici della connessione, come l'indirizzo IP, che i servizi che ospitano il sito trattano per sicurezza.",
-        ],
-      },
-      {
-        titulo: "Cosa non si conserva",
-        parrafos: ["Il sito non chiede né conserva dati di carte o password bancarie. I pagamenti si fanno nella tua banca o su PayPal."],
-      },
-      {
-        titulo: "A cosa servono",
+        titulo: "1. Dati e finalità",
         parrafos: [
-          "A darti accesso a ciò che hai comprato, confermare i pagamenti, rispondere alle domande, gestire rimborsi e reclami e inviarti le novità se le hai chieste. La data in cui apri un acquisto serve a sapere se spetta un rimborso e come prova di consegna. La tua email appare come filigrana sugli schemi che compri.",
-          "I tuoi dati non si vendono né si usano per la pubblicità di altri.",
+          "I dati personali raccolti su questo sito (il «Sito») fanno parte di una banca dati sotto la responsabilità della persona identificata in «Titolare del trattamento». Si tratta dei dati dell'account, degli acquisti e del loro utilizzo, delle richieste di recesso, dell'iscrizione alle novità e dei dati tecnici della connessione.",
+          "Sono utilizzati unicamente per gestire l'account, i pagamenti, l'accesso ai prodotti, i rimborsi e i reclami, e per inviare novità a chi ne faccia richiesta. Il Sito non richiede né conserva dati di carte né password bancarie.",
         ],
       },
       {
-        titulo: "Se preferisci non dare i tuoi dati",
-        parrafos: ["Puoi visitare il sito senza darne nessuno. L'email è obbligatoria per comprare, perché senza non si può darti accesso; la nota del pagamento è facoltativa. Se l'email è scritta male, non riceverai gli avvisi."],
-      },
-      {
-        titulo: "Con chi si condividono",
-        parrafos: ["Con i servizi che fanno funzionare il sito, solo per questo. Alcuni conservano dati fuori dall'Argentina, per esempio negli Stati Uniti:"],
-        lista: [
-          "Cloudflare: ospita il sito, il database e i file.",
-          "Clerk: gestisce gli account e l'accesso.",
-          "Resend: invia le email.",
-          "YouTube: mostra i video. Riceve dati della tua connessione quando apri una pagina con un video.",
-          "WhatsApp e PayPal: solo se scegli di usarli. Ognuno ha la propria informativa.",
+        titulo: "2. Dati obbligatori e facoltativi",
+        parrafos: [
+          "L'indirizzo email è obbligatorio per acquistare, richiedere il recesso o iscriversi alle novità; in sua assenza, tali operazioni non possono essere effettuate. I campi indicati come facoltativi possono essere lasciati vuoti. Se i dati sono inesatti, potrebbe non essere possibile consegnare il prodotto né rispondere alla richiesta.",
         ],
       },
       {
-        titulo: "Cookie",
-        parrafos: ["Il sito usa solo i cookie necessari per mantenere l'accesso. Non usa cookie pubblicitari né statistici. I video si mostrano con la versione di YouTube che evita i cookie di tracciamento finché non premi play."],
+        titulo: "3. Destinatari",
+        parrafos: [
+          "I dati non sono venduti né ceduti a terzi per fini commerciali. Vi accedono soltanto i fornitori dei servizi tecnici necessari al funzionamento del Sito, che possono essere ubicati fuori dall'Argentina, e le autorità quando la legge lo richieda.",
+        ],
       },
       {
-        titulo: "Per quanto tempo si conservano",
-        parrafos: ["I dati dell'account, finché ce l'hai. Quelli degli acquisti, finché servono per darti accesso e rispettare gli obblighi di legge. L'iscrizione alle novità, finché non ti cancelli con il link presente in ogni email."],
+        titulo: "4. Sicurezza, conservazione e cookie",
+        parrafos: [
+          "Si applicano misure tecniche e organizzative per proteggere i dati. I dati sono conservati finché sono necessari per le finalità indicate o finché lo richieda la legge.",
+          "Il Sito utilizza solo i cookie necessari per mantenere attiva la sessione. I video incorporati possono utilizzare cookie propri durante la riproduzione.",
+        ],
       },
       {
-        titulo: "I tuoi diritti",
-        parrafos: ["Puoi chiedere gratis di vedere, correggere, aggiornare o cancellare i tuoi dati, ai contatti indicati in «Responsabile dei dati». L'accesso gratuito si può chiedere ogni sei mesi, o prima se hai un interesse legittimo (Legge argentina 25.326, art. 14)."],
+        titulo: "5. Diritti",
+        parrafos: [
+          "L'interessato può esercitare gratuitamente i diritti di accesso, rettifica, aggiornamento e cancellazione ai recapiti indicati in «Titolare del trattamento». Il diritto di accesso gratuito può essere esercitato a intervalli non inferiori a sei mesi, salvo che si dimostri un interesse legittimo (Legge argentina 25.326, art. 14).",
+        ],
       },
     ],
   },

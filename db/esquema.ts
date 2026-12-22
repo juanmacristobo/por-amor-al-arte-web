@@ -160,7 +160,9 @@ export const arrepentimientos = sqliteTable(
     id: integer("id").primaryKey({ autoIncrement: true }),
     codigo: text("codigo").notNull(),
     email: text("email").notNull(),
-    numeroCompra: integer("numero_compra"),
+    producto: text("producto").notNull().default(""), // el nombre que escribió, sin verificar
+    telefono: text("telefono"), // opcional, por si hace falta llamarla
+    numeroCompra: integer("numero_compra"), // solo si llegó desde el detalle de su compra
     idioma: text("idioma", { enum: ["es", "en", "it"] }).notNull().default("es"),
     resueltoPor: text("resuelto_por"),
     resueltoEn: text("resuelto_en"),

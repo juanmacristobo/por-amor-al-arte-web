@@ -57,6 +57,13 @@
       "when": 1797981344130,
       "tag": "0007_legales",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797982637978,
+      "tag": "0008_datos_arrepentimiento",
+      "breakpoints": true
     }
   ]
 }

@@ -34,7 +34,6 @@ export function DocumentoLegal({ doc, fecha, tituloDatos, ajustes, t, children }
   return (
     <main className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
       <h1 className="text-4xl font-medium">{doc.titulo}</h1>
-      <p className="mt-3 text-xl">{doc.bajada}</p>
       <p className="mt-3 text-chocolate-suave">{fecha}</p>
 
       <section className="mt-8 rounded-lg bg-rubor px-5 py-5">
@@ -50,20 +49,17 @@ export function DocumentoLegal({ doc, fecha, tituloDatos, ajustes, t, children }
       </section>
 
       {doc.secciones.map((s) => (
-        <section key={s.titulo} id={s.id} className="mt-9 scroll-mt-28">
+        <section
+          key={s.titulo}
+          id={s.id}
+          className={`mt-9 scroll-mt-28 ${s.destacada ? "rounded-lg border-2 border-chocolate px-5 py-5 font-medium" : ""}`}
+        >
           <h2 className="text-2xl font-medium">{s.titulo}</h2>
           {s.parrafos.map((p) => (
             <p key={p} className="mt-3">
               {p}
             </p>
           ))}
-          {s.lista && (
-            <ul className="mt-3 list-disc space-y-2 pl-6 marker:text-rosa">
-              {s.lista.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
-          )}
         </section>
       ))}
       {children}

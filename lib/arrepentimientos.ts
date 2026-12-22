@@ -20,21 +20,27 @@ function codigoNuevo() {
   return `ARR-${[...azar].map((n) => LETRAS[n % LETRAS.length]).join("")}`;
 }
 
+export type Pedido = { email: string; producto: string; telefono: string | null; numeroCompra: number | null; idioma: Idioma };
+
 /** Anota el pedido y devuelve su código, o null si no se pudo. */
-export async function pedirArrepentimiento(email: string, numeroCompra: number | null, idioma: Idioma): Promise<string | null> {
+export async function pedirArrepentimiento({ email, producto, telefono, numeroCompra, idioma }: Pedido): Promise<string | null> {
   const db = await getDB();
   // El mismo pedido dos veces (doble toque, o volver a mandarlo) recibe el mismo código.
   const [previo] = await db
-    .select({ codigo: arrepentimientos.codigo })
+    .select({ id: arrepentimientos.id, codigo: arrepentimientos.codigo })
     .from(arrepentimientos)
     .where(
       and(
         eq(arrepentimientos.email, email),
+        eq(arrepentimientos.producto, producto),
         numeroCompra === null ? isNull(arrepentimientos.numeroCompra) : eq(arrepentimientos.numeroCompra, numeroCompra),
         isNull(arrepentimientos.resueltoEn),
       ),
     );
-  if (previo) return previo.codigo;
+  if (previo) {
+    if (telefono) await db.update(arrepentimientos).set({ telefono }).where(eq(arrepentimientos.id, previo.id));
+    return previo.codigo;
+  }
 
   const ayer = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const [{ n }] = await db.select({ n: count() }).from(arrepentimientos).where(gte(arrepentimientos.creadoEn, ayer));
@@ -44,7 +50,7 @@ export async function pedirArrepentimiento(email: string, numeroCompra: number |
   }
 
   const codigo = codigoNuevo();
-  await db.insert(arrepentimientos).values({ codigo, email, numeroCompra, idioma, creadoEn: new Date().toISOString() });
+  await db.insert(arrepentimientos).values({ codigo, email, producto, telefono, numeroCompra, idioma, creadoEn: new Date().toISOString() });
   return codigo;
 }
 

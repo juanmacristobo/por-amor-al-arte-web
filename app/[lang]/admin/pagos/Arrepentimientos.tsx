@@ -42,6 +42,15 @@ export function Arrepentimientos({ pedidos, url }: { pedidos: Pedidos; url: stri
           <li key={p.id} className="rounded-lg border-2 border-chocolate/40 bg-white px-4 py-4 sm:px-5">
             <p className="text-lg font-semibold">{p.codigo}</p>
             <p className="break-all">{p.email}</p>
+            {p.telefono && (
+              <p>
+                Teléfono:{" "}
+                <a href={`tel:${p.telefono.replace(/[^\d+]/g, "")}`} className="underline underline-offset-4">
+                  {p.telefono}
+                </a>
+              </p>
+            )}
+            {p.producto && <p className="break-words">Producto que escribió: «{p.producto}»</p>}
             <p className="text-chocolate-suave">Lo pidió el {formatearFecha(p.creadoEn)}.</p>
             {p.numeroAjeno && (
               <p className="mt-2 font-medium">Puso la compra n.º {p.numeroCompra}, que no es de este email. Preguntale antes de devolver.</p>

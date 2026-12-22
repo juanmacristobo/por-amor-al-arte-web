@@ -1,11 +1,18 @@
-// Cambiarla cada vez que cambien los términos: cada compra guarda con qué versión se aceptó.
-export const VERSION_TERMINOS = "2026-12-22";
+// Cambiar las dos cada vez que cambien los términos: cada compra guarda con qué versión se aceptó.
+export const VERSION_TERMINOS = "2026-12-22-b";
+export const FECHA_LEGALES = "2026-12-22";
 
 /** Plazo legal para arrepentirse, en días corridos (Ley 24.240, art. 34). */
 export const DIAS_ARREPENTIMIENTO = 10;
 
-export type Seccion = { id?: string; titulo: string; parrafos: string[]; lista?: string[] };
-export type Documento = { titulo: string; bajada: string; secciones: Seccion[] };
+export type Seccion = {
+  id?: string;
+  titulo: string;
+  parrafos: string[];
+  /** Se muestra resaltada: la ley pide que el derecho a arrepentirse se informe de forma clara y notoria. */
+  destacada?: boolean;
+};
+export type Documento = { titulo: string; secciones: Seccion[] };
 export type TextosLegales = { terminos: Documento; privacidad: Documento };
 
 /** Texto exacto que pide la Resolución AAIP 14/2018, art. 3. No se traduce ni se cambia. */
