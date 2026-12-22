@@ -45,7 +45,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Idiomas | Rutas `/es`, `/en`, `/it` con diccionarios JSON (el patrón oficial de Next, sin librería) | Una dependencia menos. |
 | PDF | `pdfjs-dist` (visor) y `pdf-lib` (marca de agua) | En iPhone, Safari muestra mal los PDF dentro de la página; pdf.js los dibuja bien. |
 | Pagos | PayPal Orders por su API REST con `fetch`, y pago manual (transferencia o efectivo) aprobado desde el panel | Sin SDK, para no engordar el Worker. |
-| Emails | Resend (envío) + Cloudflare Email Routing (recibir en `hola@dominio` y reenviar al Gmail) | Gratis en este volumen. |
+| Emails | Resend (envío) + Cloudflare Email Routing (recibir en `silvi@poramoralartebb.com` y reenviar al Gmail) | Gratis en este volumen. |
 | Traducción | DeepL API Free | 500.000 caracteres por mes gratis. |
 | Tareas programadas | Cloudflare Cron Triggers | Renovar el token de Instagram y refrescar los posteos. |
 | Estilos | Tailwind v4 con tokens propios | |
@@ -194,7 +194,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - Hecha (2026-12-20), falta que Juanma la pruebe. Panel → Cursos: crear, foto, textos en 3 idiomas, precio o gratis, dificultad, categoría; módulos y clases con orden (subir/bajar), cada clase con link de YouTube, minutos, descripción y un PDF de material opcional (R2, `cursos/{id}/clase-{clase}-...pdf`). Publicar exige nombre, foto, una clase con video y precios. Sitio: `/cursos`, `/cursos/[slug]` (temario visible para todos, sin los IDs de video) y `/cursos/[slug]/clases/[clase]` (solo con acceso: video youtube-nocookie, material con marca de agua, anterior/siguiente, temario al costado). Material por `/api/cursos/[slug]/clases/[clase]/material`, con verificación de acceso. La compra usa el mismo flujo que los patrones; los textos de compra quedaron neutros. Límite conocido: un video no listado lo puede ver cualquiera que tenga el link.
 
 ### Etapa 9: dominio, emails y newsletter
-- Comprar el dominio `.com` en Cloudflare Registrar (queda en la misma cuenta que el hosting, al costo y con privacidad de WHOIS gratis), conectarlo al sitio y configurar Email Routing (`hola@…` → Gmail).
+- Comprar el dominio `.com` en Cloudflare Registrar (queda en la misma cuenta que el hosting, al costo y con privacidad de WHOIS gratis), conectarlo al sitio y configurar Email Routing (`silvi@…` → Gmail de María Silvina). Para que responda con esa misma dirección: Gmail "Enviar como" con el SMTP de Resend y una clave aparte, solo de envío.
 - Resend: emails de "Compra confirmada" y "Transferencia aprobada".
 - Newsletter: alta con confirmación, baja y envío desde el panel.
 - Código hecho (2026-12-22). Falta la parte de cuentas (dominio, Email Routing, Resend) y que Juanma lo pruebe. Mientras no exista `RESEND_API_KEY`, los emails están apagados: el formulario se ve desactivado y el resto del sitio funciona igual.

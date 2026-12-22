@@ -23,4 +23,4 @@ export const SITIO_URL =
   process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://por-amor-al-arte.por-amor-al-arte.workers.dev";
 
 // Remitente de los emails. Resend solo lo acepta con el dominio verificado.
-export const EMAIL_REMITENTE = "Por Amor al Arte <hola@poramoralartebb.com>";
+export const EMAIL_REMITENTE = "Por Amor al Arte <silvi@poramoralartebb.com>";
