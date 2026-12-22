@@ -1,8 +1,7 @@
-import "server-only";
-
 // Cliente mínimo de Resend (el servicio que manda los emails), con `fetch`
 // en vez de su librería para no agrandar el Worker.
 // La clave está en RESEND_API_KEY: .env.local en tu compu, secreto en Cloudflare.
+// Sin "server-only" porque también lo usa la tarea programada (worker.ts), fuera de Next.
 
 /** Sin clave, los emails quedan apagados y el resto del sitio funciona igual. */
 export const emailsActivos = () => Boolean(process.env.RESEND_API_KEY);

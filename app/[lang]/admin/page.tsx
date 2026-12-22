@@ -3,6 +3,7 @@ import { count, eq } from "drizzle-orm";
 import { compras, horarios, productos } from "@/db/esquema";
 import { asegurarAdmin } from "@/lib/admin";
 import { getDB } from "@/lib/db";
+import { estadoInstagram } from "@/lib/instagram";
 import { idiomaActual } from "../diccionarios";
 import { MedidorEspacio } from "./MedidorEspacio";
 
@@ -19,6 +20,8 @@ export default async function InicioPanel() {
     db.select({ n: count() }).from(productos).where(eq(productos.tipo, "curso")),
     db.select({ n: count() }).from(horarios).where(eq(horarios.activo, true)),
   ]);
+
+  const instagram = await estadoInstagram(db);
 
   const base = `/${idioma}/admin`;
   const resumen = [
@@ -47,6 +50,16 @@ export default async function InicioPanel() {
         </span>
         <span className="shrink-0 font-semibold underline underline-offset-4">Ver pagos</span>
       </Link>
+
+      {instagram.necesitaAtencion && (
+        <Link
+          href={`${base}/ajustes#instagram`}
+          className="mt-3 flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border-2 border-rosa bg-white px-5 py-4"
+        >
+          <span className="font-medium">Los posteos de Instagram dejaron de actualizarse.</span>
+          <span className="shrink-0 font-semibold underline underline-offset-4">Ver qué pasó</span>
+        </Link>
+      )}
 
       <ul className="mt-6 grid gap-3 sm:grid-cols-3">
         {resumen.map((r) => (

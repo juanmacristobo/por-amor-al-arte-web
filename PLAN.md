@@ -197,6 +197,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - Comprar el dominio `.com` en Cloudflare Registrar (queda en la misma cuenta que el hosting, al costo y con privacidad de WHOIS gratis), conectarlo al sitio y configurar Email Routing (`silvi@…` → Gmail de María Silvina). Para que responda con esa misma dirección: Gmail "Enviar como" con el SMTP de Resend y una clave aparte, solo de envío.
 - Resend: emails de "Compra confirmada" y "Transferencia aprobada".
 - Newsletter: alta con confirmación, baja y envío desde el panel.
+- **En pausa hasta comprar el dominio (decisión de Juanma, 2026-12-22).** Orden: 1) comprar `poramoralartebb.com`, 2) Email Routing `silvi@` → Gmail, 3) Resend con el dominio verificado y clave, 4) Gmail "Enviar como" `silvi@` (sin hacerla predeterminada).
 - Código hecho (2026-12-22). Falta la parte de cuentas (dominio, Email Routing, Resend) y que Juanma lo pruebe. Mientras no exista `RESEND_API_KEY`, los emails están apagados: el formulario se ve desactivado y el resto del sitio funciona igual.
   - `lib/resend.ts` (API con `fetch`), `lib/emails.ts` (plantilla y aviso de compra), `lib/novedades.ts` (newsletter). Migración `0003_emails_y_novedades`.
   - Un solo email de compra: sale cuando la admin confirma el pago, en el idioma en el que compró (`compras.idioma`). Si falla, la compra queda aprobada igual y el error va a los logs. PayPal (Etapa 11) usa el mismo.
@@ -205,6 +206,11 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 
 ### Etapa 10: Instagram
 - Conectar la cuenta con la app de Meta, guardar el token, renovarlo y refrescar los posteos con Cron, y avisar por email si falla.
+- Código hecho (2026-12-22). Falta crear la app en Meta y pegar el token en Panel → Ajustes → Instagram. Hasta entonces la home muestra 4 posteos fijos.
+  - `lib/instagram.ts` hace todo; `worker.ts` es la entrada del Worker (sitio de OpenNext + tarea programada, cada 6 horas, en `wrangler.jsonc`).
+  - El token vive en la tabla `ajustes` (no en un secreto, porque cambia al renovarse). Se renueva cada 7 días y dura 60. Las fotos se copian a R2 (`instagram/`), porque las direcciones de Instagram vencen.
+  - Si falla más de un día: aviso en el Inicio del panel y email (este último necesita Resend, Etapa 9).
+  - Ojo con el tamaño: el Worker pesa 2,5 MB comprimido (2026-12-22) y el plan gratis permite 3 MB. Revisarlo con `npx wrangler deploy --dry-run` antes de sumar librerías.
 
 ### Etapa 11: PayPal
 - Precios en dólares con PayPal Orders y webhook (firma validada e idempotente; el estado se confirma consultando a PayPal).

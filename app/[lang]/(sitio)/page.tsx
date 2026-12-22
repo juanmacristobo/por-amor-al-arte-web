@@ -4,6 +4,8 @@ import { INSTAGRAM_URL, enlaceWhatsApp } from "@/lib/config";
 import { leerAjustes } from "@/lib/ajustes";
 import { POSTEOS_DEMO } from "@/lib/contenido-demo";
 import { listarCursosPublicos } from "@/lib/cursos";
+import { getDB } from "@/lib/db";
+import { posteosGuardados, urlFoto } from "@/lib/instagram";
 import { completar } from "@/lib/formato";
 import { emailsActivos } from "@/lib/resend";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
@@ -23,6 +25,11 @@ export default async function Inicio() {
   const horarios = await leerHorariosPublicos();
   const patrones = await listarPatronesPublicos(idioma, 4);
   const cursos = await listarCursosPublicos(idioma, 4);
+  const guardados = await posteosGuardados(await getDB());
+  const posteos =
+    guardados.length > 0
+      ? guardados.map((p) => ({ url: p.url, foto: urlFoto(p.id), alt: p.texto }))
+      : POSTEOS_DEMO.map((p) => ({ url: p.url, foto: p.foto, alt: p.alt[idioma] }));
 
   // "Hola María Silvina, quiero consultar por la clase del martes a las 14:00 en Oveja Reina."
   const mensajeClase = (h: Horario) => {
@@ -200,7 +207,7 @@ export default async function Inicio() {
 
       <div className="puntada" aria-hidden="true" />
 
-      {/* Instagram (fijo hasta la Etapa 10) */}
+      {/* Instagram: los últimos posteos, o los fijos si la cuenta todavía no está conectada */}
       <section aria-labelledby="t-instagram" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="t-instagram" className="text-4xl font-medium sm:text-5xl">
@@ -214,12 +221,12 @@ export default async function Inicio() {
           </a>
         </div>
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-          {POSTEOS_DEMO.map((p) => (
+          {posteos.map((p) => (
             <li key={p.url}>
               <a href={p.url} target="_blank" rel="noopener noreferrer" className="block rounded-md">
                 <Image
                   src={p.foto}
-                  alt={`${p.alt[idioma]}. ${dic.instagram.verPosteo}`}
+                  alt={p.alt ? `${p.alt}. ${dic.instagram.verPosteo}` : dic.instagram.verPosteo}
                   width={360}
                   height={640}
                   sizes="(min-width: 768px) 22vw, 45vw"

@@ -1,12 +1,17 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "por-amor-al-arte",
-  "main": ".open-next/worker.js",
+  // El sitio (OpenNext) más la tarea programada.
+  "main": "worker.ts",
   "compatibility_date": "2026-12-18",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
+  },
+  "triggers": {
+    // Cada 6 horas: trae los últimos posteos de Instagram y, una vez por semana, renueva el token.
+    "crons": ["17 */6 * * *"]
   },
   "services": [
     {

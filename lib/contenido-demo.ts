@@ -7,7 +7,7 @@ type Texto = Record<Idioma, string>;
 
 export type PosteoDemo = { url: string; foto: string; alt: Texto };
 
-// Hasta la Etapa 10 (API de Instagram) son fijos: los últimos posteos con tejidos.
+// Se muestran solo mientras la cuenta de Instagram no esté conectada desde el panel.
 export const POSTEOS_DEMO: PosteoDemo[] = [
   {
     url: "https://www.instagram.com/poramoralartebb/reel/DhECoe6SO1l/",
