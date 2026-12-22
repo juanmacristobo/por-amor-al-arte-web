@@ -113,7 +113,7 @@ export default async function PaginaPatron({ params }: Props) {
             {acceso.puede ? (
               urlPdf ? (
                 <BotonDescargar
-                  url={urlPdf}
+                  url={`${urlPdf}&descargar=1`}
                   nombreArchivo={`${crearSlug(texto?.titulo ?? patron.slug)}.pdf`}
                   marca={marca}
                   textos={{ descargar: t.descargar, preparando: t.preparando, error: t.errorDescarga }}

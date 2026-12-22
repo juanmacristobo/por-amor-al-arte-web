@@ -220,6 +220,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - **Hecha y probada en modo de prueba (sandbox) el 2026-12-22:** compra, confirmación desde el panel y devolución avisada por webhook. Para cobrar de verdad falta la cuenta PayPal Business de la mamá: cambiar las cuatro claves y pasar `PAYPAL_MODO` a `live`.
   - `lib/paypal.ts` hace todo. Aprobar en PayPal no mueve plata: se cobra cuando el servidor captura la orden, en `app/api/paypal/vuelta` o en `app/api/paypal/webhook`.
   - `compras.cobrado_en`: cuándo PayPal confirmó el cobro. Sin eso, una compra de PayPal no se puede confirmar desde el panel.
+  - `compras.visto_en` y `compras.descargado_en`: primera vez que la clienta abrió y descargó lo que compró. Se ven en el historial de "Pagos" y sirven como prueba de entrega ante un reclamo. Mencionarlo en la política de privacidad (Etapa 12).
   - Un pago de PayPal no se rechaza desde el panel: se devuelve en PayPal y la compra pasa sola a reembolsada (y pierde el acceso).
   - Variables: `PAYPAL_MODO` (`sandbox` o `live`), `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID`. En `sandbox` solo ven PayPal las cuentas con `publicMetadata.role = "prueba"` en Clerk, porque la plata es de mentira.
 

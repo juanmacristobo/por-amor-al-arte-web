@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { accesoA } from "@/lib/acceso";
+import { accesoA, registrarUso } from "@/lib/acceso";
 import { clasesEnOrden, enIdioma, leerCursoPorSlug } from "@/lib/cursos";
 import { completar } from "@/lib/formato";
 import { crearSlug } from "@/lib/patrones";
@@ -28,6 +28,8 @@ export default async function PaginaClase({ params }: PageProps<"/[lang]/cursos/
   const i = todas.findIndex((c) => c.id === Number(p.clase));
   if (i < 0) notFound();
   const clase = todas[i];
+  // Los links a las clases van sin prefetch: si no, Next podría cargarla por adelantado y anotarla como vista.
+  await registrarUso(acceso, "visto");
   const anterior = todas[i - 1];
   const siguiente = todas[i + 1];
   const titulo = enIdioma(clase.titulo, idioma);
@@ -79,7 +81,7 @@ export default async function PaginaClase({ params }: PageProps<"/[lang]/cursos/
 
           <nav aria-label={t.temario} className="mt-10 flex flex-wrap justify-between gap-4 border-t border-dashed border-chocolate/30 pt-4">
             {anterior ? (
-              <Link href={urlClase(anterior.id)} className={enlace}>
+              <Link href={urlClase(anterior.id)} prefetch={false} className={enlace}>
                 {t.anterior}
               </Link>
             ) : (
@@ -88,6 +90,7 @@ export default async function PaginaClase({ params }: PageProps<"/[lang]/cursos/
             {siguiente ? (
               <Link
                 href={urlClase(siguiente.id)}
+                prefetch={false}
                 className="inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
               >
                 {t.siguiente}
@@ -118,6 +121,7 @@ export default async function PaginaClase({ params }: PageProps<"/[lang]/cursos/
                         <li key={c.id}>
                           <Link
                             href={urlClase(c.id)}
+                            prefetch={false}
                             aria-current={actual ? "page" : undefined}
                             className={
                               "flex min-h-11 items-center justify-between gap-3 rounded-md px-3 py-1.5 " +

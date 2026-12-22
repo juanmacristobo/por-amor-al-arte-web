@@ -1,4 +1,4 @@
-import { accesoA } from "@/lib/acceso";
+import { accesoA, registrarUso } from "@/lib/acceso";
 import { getArchivos } from "@/lib/archivos";
 import { IDIOMA_BASE, esIdioma } from "@/lib/idiomas";
 import { crearSlug, leerPatronPorSlug, pdfParaIdioma } from "@/lib/patrones";
@@ -34,6 +34,7 @@ export async function GET(request: Request, { params }: RouteContext<"/api/patro
   const titulo = patron.textos[pdf.idioma as "es"]?.titulo ?? patron.textos.es?.titulo ?? patron.slug;
   const nombre = `${crearSlug(titulo)}.pdf`;
   const descargar = url.searchParams.get("descargar") === "1";
+  await registrarUso(acceso, descargar ? "descargado" : "visto");
 
   return new Response(objeto.body, {
     headers: {

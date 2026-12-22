@@ -1,4 +1,4 @@
-import { accesoA } from "@/lib/acceso";
+import { accesoA, registrarUso } from "@/lib/acceso";
 import { getArchivos } from "@/lib/archivos";
 import { clasesEnOrden, leerCursoPorSlug } from "@/lib/cursos";
 
@@ -24,6 +24,8 @@ export async function GET(_request: Request, { params }: RouteContext<"/api/curs
 
   const objeto = await (await getArchivos()).get(clase.materialClaveR2);
   if (!objeto) return new Response("No encontrado", { status: 404 });
+
+  await registrarUso(acceso, "descargado");
 
   return new Response(objeto.body, {
     headers: {

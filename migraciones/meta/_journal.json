@@ -36,6 +36,13 @@
       "when": 1797976700031,
       "tag": "0004_paypal",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797978327596,
+      "tag": "0005_uso_compras",
+      "breakpoints": true
     }
   ]
 }

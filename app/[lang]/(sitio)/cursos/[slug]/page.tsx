@@ -93,7 +93,7 @@ export default async function PaginaCurso({ params }: Props) {
           <div className="mt-8">
             {acceso.puede ? (
               primera && (
-                <Link href={urlClase(primera.id)} className={boton}>
+                <Link href={urlClase(primera.id)} prefetch={false} className={boton}>
                   {t.empezar}
                 </Link>
               )
@@ -147,7 +147,7 @@ export default async function PaginaCurso({ params }: Props) {
                         <li key={c.id}>
                           {acceso.puede ? (
                             <Link
-                              href={urlClase(c.id)}
+                              href={urlClase(c.id)} prefetch={false}
                               className="flex min-h-12 items-center justify-between gap-4 py-2 hover:underline hover:decoration-rosa hover:decoration-2 hover:underline-offset-4"
                             >
                               {contenido}

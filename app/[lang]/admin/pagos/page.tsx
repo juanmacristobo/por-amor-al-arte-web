@@ -90,6 +90,7 @@ export default async function PaginaPagos() {
                   <span className={c.estado === "aprobada" ? "font-medium" : "font-medium text-red-800"}>{ESTADO[c.estado]}</span>
                   {c.aprobadaEn ? ` el ${formatearFecha(c.aprobadaEn)}` : ""}
                 </p>
+                {(c.estado === "aprobada" || c.estado === "reembolsada") && <p className="text-chocolate-suave">{uso(c)}</p>}
                 {c.estado === "rechazada" && c.metodo !== "paypal" && (
                   <form action={confirmarPago} className="mt-2">
                     <input type="hidden" name="id" value={c.id} />
@@ -103,6 +104,14 @@ export default async function PaginaPagos() {
       </div>
     </section>
   );
+}
+
+// Lo que sirve como prueba de entrega si la clienta reclama el pago.
+function uso({ vistoEn, descargadoEn }: CompraConProducto) {
+  if (!vistoEn && !descargadoEn) return "Sin registro de que lo haya abierto.";
+  return [vistoEn && `Lo abrió por primera vez el ${formatearFecha(vistoEn)}.`, descargadoEn && `Lo descargó el ${formatearFecha(descargadoEn)}.`]
+    .filter(Boolean)
+    .join(" ");
 }
 
 function Datos({ compra: c }: { compra: CompraConProducto }) {

@@ -138,6 +138,9 @@ export const compras = sqliteTable(
     avisoPagoEn: text("aviso_pago_en"),
     // Cuándo PayPal confirmó que cobró (null en los pagos manuales).
     cobradoEn: text("cobrado_en"),
+    // La primera vez que abrió y que descargó lo que compró: prueba de entrega ante un reclamo.
+    vistoEn: text("visto_en"),
+    descargadoEn: text("descargado_en"),
     // Idioma en el que compró, para escribirle en ese idioma.
     idioma: text("idioma", { enum: ["es", "en", "it"] }).notNull().default("es"),
     aprobadaPor: text("aprobada_por"),
