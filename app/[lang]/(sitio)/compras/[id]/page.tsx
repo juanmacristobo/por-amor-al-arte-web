@@ -107,26 +107,22 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
               <h2 id="t-pagar" className="text-2xl font-medium">
                 {t.paypal}
               </h2>
-              {ajustes.paypal ? (
+              {enlace ? (
                 <>
-                  <p className="mt-2">{completar(t.pasosPaypal, { n: compra.id })}</p>
-                  <div className="mt-4 flex items-center justify-between gap-3 rounded-lg border-2 border-crema bg-white px-4 py-3">
-                    <span className="min-w-0">
-                      <span className="block text-chocolate-suave">{t.paypalCuenta}</span>
-                      <span className="block text-xl break-all select-all">{ajustes.paypal.replace("https://", "")}</span>
-                    </span>
-                    <CopiarTexto texto={ajustes.paypal} etiqueta={t.copiar} copiado={t.copiado} />
-                  </div>
-                  {enlace && !compra.avisoPagoEn && (
+                  {!compra.avisoPagoEn && <p className="mt-2">{t.pasosPaypal}</p>}
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
                     <a
                       href={enlace}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
+                      className={`inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-6 text-lg font-medium ${
+                        compra.avisoPagoEn ? "hover:bg-rubor" : "bg-chocolate text-hilo hover:bg-chocolate-suave"
+                      }`}
                     >
-                      {t.abrirPaypal}
+                      {completar(t.abrirPaypal, { monto: formatearPrecio(compra.montoCentavos / 100, compra.moneda, idioma) })}
                     </a>
-                  )}
+                    <CopiarTexto texto={enlace} etiqueta={t.copiarLink} copiado={t.copiado} />
+                  </div>
                 </>
               ) : (
                 <p className="mt-2 rounded-lg bg-rubor px-4 py-3">{t.sinDatos}</p>

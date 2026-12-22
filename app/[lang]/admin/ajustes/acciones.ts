@@ -35,7 +35,7 @@ export async function guardarAjustesAccion(_previo: EstadoAjustes, datos: FormDa
 
   const paypal = normalizarPaypal(String(datos.get("paypal") ?? ""));
   if (paypal === null) {
-    return { ok: false, mensaje: "Revisá PayPal: tiene que ser el email de tu cuenta o tu link paypal.me. Si no lo querés usar, dejalo vacío." };
+    return { ok: false, mensaje: "Revisá PayPal: tiene que ser tu link, por ejemplo paypal.me/tunombre. El email no sirve, porque no permite poner el monto. Si no lo querés usar, dejalo vacío." };
   }
 
   await guardarAjustes({ whatsapp, alias, titular, cbu, paypal });

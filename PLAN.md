@@ -215,7 +215,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 
 ### Etapa 11: PayPal
 - **Decisión de Juanma (2026-12-22): PayPal se usa como un alias.** La clienta manda los dólares a mano a la cuenta Personal de la mamá y ella controla todo desde "Pagos". Se había hecho una integración con la API (requiere cuenta Business) y se borró; quedó en el historial de git, en los commits `f491e40` a `edb088f`.
-- La cuenta (email o link paypal.me) se carga en Panel → Ajustes → PayPal. Vacía = el sitio no ofrece PayPal.
+- En Panel → Ajustes → PayPal se carga el link `paypal.me` (no el email: con email no se puede precargar el monto). El sitio le agrega el monto de cada compra (`paypal.me/nombre/10USD`). Vacío = el sitio no ofrece PayPal.
 - "Pagos": cada estado tiene su color (por confirmar, confirmado, reembolsado, rechazado). "Marcar como reembolsado" quita el acceso, y se puede deshacer. No mueve plata: la devolución la hace ella por su cuenta. Se busca por email o número de compra.
 - `compras.visto_en` y `compras.descargado_en`: primera vez que la clienta abrió y descargó lo que compró. Se ven en "Pagos" y sirven como prueba de entrega ante un reclamo. Mencionarlo en la política de privacidad (Etapa 12).
 

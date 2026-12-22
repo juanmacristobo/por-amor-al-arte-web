@@ -200,12 +200,12 @@
     "producto": "Compraste",
     "paypal": "PayPal",
     "paypalAyuda": "Desde tu cuenta de PayPal, en dólares. Es la opción si estás fuera de Argentina.",
-    "pasosPaypal": "Entrá a tu cuenta de PayPal y mandá el total en dólares a esta cuenta. En la nota poné «Compra n.º {n}». Cuando me llegue, te habilito el acceso.",
+    "pasosPaypal": "Tocá el botón y se abre PayPal con el monto ya puesto: solo tenés que iniciar sesión y enviarlo. Después volvé acá y avisame que pagaste. Cuando me llegue, te habilito el acceso.",
     "cambiarMetodo": "Cambiar la forma de pago",
     "dudas": "¿Tenés dudas con el pago? Escribime por",
-    "paypalCuenta": "Mi cuenta de PayPal",
     "avisarAyudaPaypal": "Contame el nombre o el email de tu cuenta de PayPal, así encuentro tu pago rápido. Es opcional.",
-    "abrirPaypal": "Abrir PayPal"
+    "abrirPaypal": "Pagar {monto} con PayPal",
+    "copiarLink": "Copiar link"
   },
   "emails": {
     "compraAsunto": "Tu compra está confirmada: {titulo}",

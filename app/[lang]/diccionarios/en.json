@@ -200,12 +200,12 @@
     "producto": "Item",
     "paypal": "PayPal",
     "paypalAyuda": "From your PayPal account, in US dollars. Choose this if you're outside Argentina.",
-    "pasosPaypal": "Go to your PayPal account and send the total in US dollars to this account. In the note, write “Order no. {n}”. Once I receive it, I'll unlock your access.",
+    "pasosPaypal": "Tap the button to open PayPal with the amount already filled in: just log in and send it. Then come back here and let me know you've paid. Once I receive it, I'll unlock your access.",
     "cambiarMetodo": "Change payment method",
     "dudas": "Questions about paying? Message me on",
-    "paypalCuenta": "My PayPal account",
     "avisarAyudaPaypal": "Tell me the name or email on your PayPal account, so I can find your payment quickly. Optional.",
-    "abrirPaypal": "Open PayPal"
+    "abrirPaypal": "Pay {monto} with PayPal",
+    "copiarLink": "Copy link"
   },
   "emails": {
     "compraAsunto": "Your purchase is confirmed: {titulo}",

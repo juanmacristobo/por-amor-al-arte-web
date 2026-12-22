@@ -62,16 +62,16 @@ export function FormAjustes({ whatsapp, alias, titular, cbu, paypal }: Valores) 
       <fieldset className="border-t-2 border-crema pt-6">
         <legend className="pt-6 text-2xl font-semibold">PayPal</legend>
         <label htmlFor="paypal" className="mt-4 block font-medium">
-          Email de tu cuenta o link paypal.me
+          Tu link de PayPal
         </label>
         <p id="ayuda-paypal" className="mt-1 text-chocolate-suave">
-          Lo ve la clienta cuando elige pagar en dólares, y te manda la plata ahí. Si lo dejás vacío, el sitio no ofrece
-          PayPal.
+          Por ejemplo, paypal.me/tunombre. En cada compra el sitio le agrega el monto, así la clienta no tiene que
+          escribirlo. Lo encontrás entrando a paypal.me con tu cuenta. Si lo dejás vacío, el sitio no ofrece PayPal.
         </p>
         <input
           id="paypal"
           name="paypal"
-          inputMode="email"
+          inputMode="url"
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
