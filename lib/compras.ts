@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, ne, or } from "drizzle-orm";
 import { compras, productos, textosProducto } from "@/db/esquema";
 import { getDB } from "./db";
 import type { Idioma } from "./idiomas";
@@ -60,11 +60,20 @@ export async function comprasDe(usuarioId: string, idioma: Idioma): Promise<Comp
   return conProducto(lista, idioma);
 }
 
+/**
+ * Las que esperan a la admin. Una de PayPal recién cuenta cuando la clienta pagó:
+ * antes es solo alguien que fue a PayPal y no terminó.
+ */
+export const esperaConfirmacion = and(
+  eq(compras.estado, "pendiente"),
+  or(ne(compras.metodo, "paypal"), isNotNull(compras.avisoPagoEn)),
+);
+
 /** Para el panel: las pendientes y las últimas 50 ya resueltas. */
 export async function comprasPanel() {
   const db = await getDB();
   const [pendientes, resueltas] = await Promise.all([
-    db.select().from(compras).where(eq(compras.estado, "pendiente")).orderBy(desc(compras.id)),
+    db.select().from(compras).where(esperaConfirmacion).orderBy(desc(compras.id)),
     db
       .select()
       .from(compras)

@@ -8,7 +8,7 @@ import { enlaceWhatsApp } from "@/lib/config";
 import { completar, formatearPrecio } from "@/lib/formato";
 import { getDiccionario, idiomaActual } from "../../../diccionarios";
 import { CopiarTexto } from "../../../componentes/CopiarTexto";
-import { avisarPago } from "../acciones";
+import { avisarPago, iniciarCompra } from "../acciones";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -19,7 +19,7 @@ const ESTILO_ESTADO = {
   reembolsada: "bg-crema",
 } as const;
 
-export default async function DetalleCompra({ params }: PageProps<"/[lang]/compras/[id]">) {
+export default async function DetalleCompra({ params, searchParams }: PageProps<"/[lang]/compras/[id]">) {
   const idioma = await idiomaActual();
   const dic = await getDiccionario();
   const t = dic.compra;
@@ -32,6 +32,7 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
   // Cada clienta ve solo sus compras (la admin puede ver todas).
   if (!compra || (compra.usuarioId !== usuario.id && !(await esAdmin()))) notFound();
 
+  const { paypal } = await searchParams;
   const ajustes = await leerAjustes();
   const numero = completar(t.numero, { n: String(compra.id) });
   const mensaje = completar(t.mensajeWhatsApp, { n: String(compra.id), titulo: compra.titulo });
@@ -100,7 +101,33 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
 
       {compra.estado === "pendiente" && (
         <div className="mt-8 space-y-8">
-          {compra.metodo === "transferencia" ? (
+          {compra.metodo === "paypal" ? (
+            <section aria-labelledby="t-pagar">
+              <h2 id="t-pagar" className="text-2xl font-medium">
+                {t.paypal}
+              </h2>
+              {compra.avisoPagoEn ? (
+                <p className="mt-2 rounded-lg bg-menta/40 px-4 py-3">{compra.cobradoEn ? t.paypalCobrada : t.paypalEnProceso}</p>
+              ) : (
+                <>
+                  {paypal === "no" && <p className="mt-2 rounded-lg bg-rubor px-4 py-3">{t.paypalNo}</p>}
+                  {paypal === "error" && <p className="mt-2 rounded-lg bg-rubor px-4 py-3">{t.paypalError}</p>}
+                  <p className="mt-3">{t.pasosPaypal}</p>
+                  <form action={iniciarCompra} className="mt-4">
+                    <input type="hidden" name="slug" value={compra.slug} />
+                    <input type="hidden" name="idioma" value={idioma} />
+                    <input type="hidden" name="metodo" value="paypal" />
+                    <button
+                      type="submit"
+                      className="min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
+                    >
+                      {t.pagarPaypal}
+                    </button>
+                  </form>
+                </>
+              )}
+            </section>
+          ) : compra.metodo === "transferencia" ? (
             <section aria-labelledby="t-pagar">
               <h2 id="t-pagar" className="text-2xl font-medium">
                 {t.transferencia}
@@ -136,7 +163,7 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
             </section>
           )}
 
-          {compra.avisoPagoEn ? (
+          {compra.metodo === "paypal" ? null : compra.avisoPagoEn ? (
             <p className="rounded-lg bg-menta/40 px-4 py-3">{t.avisado}</p>
           ) : (
             <form action={avisarPago} className="rounded-lg bg-rubor px-4 py-5 sm:px-5">
@@ -164,7 +191,18 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
             </form>
           )}
 
-          {botonWhatsApp}
+          {compra.metodo !== "paypal" && botonWhatsApp}
+
+          {!compra.avisoPagoEn && (
+            <p>
+              <Link
+                href={`/${idioma}/comprar/${compra.slug}?cambiar=1`}
+                className="inline-flex min-h-11 items-center underline decoration-rosa decoration-2 underline-offset-4"
+              >
+                {t.cambiarMetodo}
+              </Link>
+            </p>
+          )}
         </div>
       )}
     </main>

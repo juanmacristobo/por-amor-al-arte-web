@@ -1,0 +1,1 @@
+ALTER TABLE `compras` ADD `cobrado_en` text;

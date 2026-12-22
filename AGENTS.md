@@ -60,6 +60,7 @@ Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigrav
 - Los importes se guardan en centavos, como enteros, y se calculan siempre en el servidor. Nunca se confía en un precio que manda el navegador.
 - No hay Mercado Pago. Los pagos son por PayPal o manuales (transferencia o efectivo).
 - Pago manual: la compra nace `pendiente` y **solo la admin** puede pasarla a `aprobada` desde el panel. Nada que haga la clienta ("Ya pagué") habilita contenido.
+- Pago por PayPal: también lo confirma la admin a mano, y solo se puede confirmar si la API de PayPal dice que se cobró.
 - Webhook de PayPal: validar la firma, ser idempotente (el ID del pago es único) y confirmar el estado consultando a la API, nunca con los parámetros de la URL de retorno.
 - Todo dato que llega del navegador se valida.
 - Las claves van en `.env` / `.dev.vars` (ignorados por git) y en los secretos de Cloudflare. `.env.example` tiene solo placeholders. Nunca commitear tokens ni credenciales.

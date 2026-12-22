@@ -136,6 +136,8 @@ export const compras = sqliteTable(
     notaClienta: text("nota_clienta"),
     // Cuándo la clienta tocó "Ya pagué" (null si todavía no avisó).
     avisoPagoEn: text("aviso_pago_en"),
+    // Cuándo PayPal confirmó que cobró (null en los pagos manuales).
+    cobradoEn: text("cobrado_en"),
     // Idioma en el que compró, para escribirle en ese idioma.
     idioma: text("idioma", { enum: ["es", "en", "it"] }).notNull().default("es"),
     aprobadaPor: text("aprobada_por"),

@@ -197,7 +197,17 @@
     "esperando": "Tu compra está esperando que confirme el pago.",
     "comprarPatron": "Comprar patrón",
     "verCurso": "Ir al curso",
-    "producto": "Compraste"
+    "producto": "Compraste",
+    "paypal": "PayPal",
+    "paypalAyuda": "En dólares, desde tu cuenta de PayPal. Es la opción si estás fuera de Argentina.",
+    "pagarPaypal": "Pagar con PayPal",
+    "pasosPaypal": "Pagás en la página de PayPal y después volvés acá. Cuando confirme el pago, te habilito el acceso.",
+    "paypalCobrada": "Recibí tu pago por PayPal. Te habilito el acceso apenas lo confirme, y lo vas a ver en esta página.",
+    "paypalEnProceso": "PayPal todavía está procesando tu pago. No hace falta que pagues de nuevo.",
+    "paypalNo": "El pago no se completó y no se te cobró nada. Podés probar de nuevo.",
+    "paypalError": "No pude comunicarme bien con PayPal. Esperá un minuto y tocá «Pagar con PayPal»: si ya habías pagado, no se te cobra de nuevo.",
+    "cambiarMetodo": "Cambiar la forma de pago",
+    "dudas": "¿Tenés dudas con el pago? Escribime por"
   },
   "emails": {
     "compraAsunto": "Tu compra está confirmada: {titulo}",

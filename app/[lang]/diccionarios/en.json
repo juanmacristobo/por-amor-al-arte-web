@@ -197,7 +197,17 @@
     "esperando": "Your order is waiting for me to confirm the payment.",
     "comprarPatron": "Buy pattern",
     "verCurso": "Go to the course",
-    "producto": "Item"
+    "producto": "Item",
+    "paypal": "PayPal",
+    "paypalAyuda": "In US dollars, from your PayPal account. Choose this if you're outside Argentina.",
+    "pagarPaypal": "Pay with PayPal",
+    "pasosPaypal": "You pay on PayPal's page and then come back here. Once I confirm the payment, I'll unlock your access.",
+    "paypalCobrada": "I received your PayPal payment. I'll unlock your access as soon as I confirm it, and you'll see it on this page.",
+    "paypalEnProceso": "PayPal is still processing your payment. You don't need to pay again.",
+    "paypalNo": "The payment wasn't completed and you haven't been charged. You can try again.",
+    "paypalError": "I couldn't reach PayPal properly. Wait a minute and tap “Pay with PayPal”: if you had already paid, you won't be charged again.",
+    "cambiarMetodo": "Change payment method",
+    "dudas": "Questions about paying? Message me on"
   },
   "emails": {
     "compraAsunto": "Your purchase is confirmed: {titulo}",

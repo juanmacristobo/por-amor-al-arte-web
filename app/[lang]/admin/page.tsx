@@ -2,6 +2,7 @@ import Link from "next/link";
 import { count, eq } from "drizzle-orm";
 import { compras, horarios, productos } from "@/db/esquema";
 import { asegurarAdmin } from "@/lib/admin";
+import { esperaConfirmacion } from "@/lib/compras";
 import { getDB } from "@/lib/db";
 import { estadoInstagram } from "@/lib/instagram";
 import { idiomaActual } from "../diccionarios";
@@ -15,7 +16,7 @@ export default async function InicioPanel() {
   const db = await getDB();
 
   const [[pendientes], [patrones], [cursos], [horariosActivos]] = await Promise.all([
-    db.select({ n: count() }).from(compras).where(eq(compras.estado, "pendiente")),
+    db.select({ n: count() }).from(compras).where(esperaConfirmacion),
     db.select({ n: count() }).from(productos).where(eq(productos.tipo, "patron")),
     db.select({ n: count() }).from(productos).where(eq(productos.tipo, "curso")),
     db.select({ n: count() }).from(horarios).where(eq(horarios.activo, true)),

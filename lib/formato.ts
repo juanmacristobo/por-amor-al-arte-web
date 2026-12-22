@@ -9,7 +9,9 @@ export function formatearPrecio(monto: number, moneda: "ARS" | "USD", idioma: Id
     style: "currency",
     currency: moneda,
     currencyDisplay: "code",
-    maximumFractionDigits: 0,
+    // Sin decimales, salvo que el precio tenga centavos: 9,50 no se puede mostrar como 10.
+    minimumFractionDigits: monto % 1 ? 2 : 0,
+    maximumFractionDigits: monto % 1 ? 2 : 0,
   }).format(monto);
 }
 

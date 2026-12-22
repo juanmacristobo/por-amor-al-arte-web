@@ -216,7 +216,12 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 ### Etapa 11: PayPal
 - Precios en dólares con PayPal Orders y webhook (firma validada e idempotente; el estado se confirma consultando a PayPal).
 - Las compras por PayPal aparecen en el panel "Pagos" junto con las manuales.
-- **Decisión pendiente, se define al arrancar esta etapa:** si la compra se aprueba sola cuando PayPal confirma el cobro, o si también la aprueba la mamá a mano.
+- **Decisión de Juanma (2026-12-22): la mamá confirma a mano también los pagos de PayPal.** El servidor verifica el cobro con la API y la compra aparece en "Pagos" como cobrada; el acceso se habilita recién cuando ella toca "Confirmar pago".
+- Código hecho (2026-12-22), apagado hasta cargar las claves de PayPal. Falta probarlo con el modo de prueba (sandbox).
+  - `lib/paypal.ts` hace todo. Aprobar en PayPal no mueve plata: se cobra cuando el servidor captura la orden, en `app/api/paypal/vuelta` o en `app/api/paypal/webhook`.
+  - `compras.cobrado_en`: cuándo PayPal confirmó el cobro. Sin eso, una compra de PayPal no se puede confirmar desde el panel.
+  - Un pago de PayPal no se rechaza desde el panel: se devuelve en PayPal y la compra pasa sola a reembolsada (y pierde el acceso).
+  - Variables: `PAYPAL_MODO` (`sandbox` o `live`), `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID`. En `sandbox` solo ven PayPal las cuentas con `publicMetadata.role = "prueba"` en Clerk, porque la plata es de mentira.
 
 ### Etapa 12: legales y lanzamiento
 - Términos y condiciones, política de privacidad, botón de arrepentimiento (Resolución 424/2020) y aviso de cookies si hace falta.

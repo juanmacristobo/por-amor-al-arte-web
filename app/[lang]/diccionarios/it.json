@@ -197,7 +197,17 @@
     "esperando": "Il tuo ordine aspetta che confermi il pagamento.",
     "comprarPatron": "Acquista lo schema",
     "verCurso": "Vai al corso",
-    "producto": "Acquisto"
+    "producto": "Acquisto",
+    "paypal": "PayPal",
+    "paypalAyuda": "In dollari, dal tuo conto PayPal. È l'opzione giusta se sei fuori dall'Argentina.",
+    "pagarPaypal": "Paga con PayPal",
+    "pasosPaypal": "Paghi sulla pagina di PayPal e poi torni qui. Quando confermo il pagamento, ti sblocco l'accesso.",
+    "paypalCobrada": "Ho ricevuto il tuo pagamento PayPal. Ti sblocco l'accesso appena lo confermo e lo vedrai in questa pagina.",
+    "paypalEnProceso": "PayPal sta ancora elaborando il pagamento. Non serve pagare di nuovo.",
+    "paypalNo": "Il pagamento non è stato completato e non ti è stato addebitato nulla. Puoi riprovare.",
+    "paypalError": "Non sono riuscita a comunicare bene con PayPal. Aspetta un minuto e tocca «Paga con PayPal»: se avevi già pagato, non ti verrà addebitato di nuovo.",
+    "cambiarMetodo": "Cambia metodo di pagamento",
+    "dudas": "Hai dubbi sul pagamento? Scrivimi su"
   },
   "emails": {
     "compraAsunto": "Il tuo acquisto è confermato: {titulo}",

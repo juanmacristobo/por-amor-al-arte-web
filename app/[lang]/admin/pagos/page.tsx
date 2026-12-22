@@ -30,7 +30,13 @@ export default async function PaginaPagos() {
             {pendientes.map((c) => (
               <li key={c.id} className="rounded-lg border-2 border-rosa bg-white px-4 py-4 sm:px-5">
                 <Datos compra={c} />
-                {c.avisoPagoEn ? (
+                {c.metodo === "paypal" ? (
+                  <p className={`mt-3 rounded-md px-3 py-2 ${c.cobradoEn ? "bg-menta/40" : "bg-crema"}`}>
+                    {c.cobradoEn
+                      ? `PayPal confirmó el cobro el ${formatearFecha(c.cobradoEn)}. Si no querés aceptarla, devolvé la plata desde PayPal y la compra se marca sola como reembolsada.`
+                      : "PayPal todavía está procesando este pago. Fijate en tu cuenta de PayPal si te pide aceptarlo. Cuando se cobre, vas a poder confirmarlo acá."}
+                  </p>
+                ) : c.avisoPagoEn ? (
                   <p className="mt-3 rounded-md bg-menta/40 px-3 py-2">
                     Avisó que pagó el {formatearFecha(c.avisoPagoEn)}
                     {c.notaClienta ? (
@@ -45,21 +51,25 @@ export default async function PaginaPagos() {
                   <p className="mt-3 text-chocolate-suave">Todavía no avisó que pagó.</p>
                 )}
                 <div className="mt-4 flex flex-wrap gap-3">
-                  <form action={confirmarPago}>
-                    <input type="hidden" name="id" value={c.id} />
-                    <button
-                      type="submit"
-                      className="min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
-                    >
-                      Confirmar pago
-                    </button>
-                  </form>
-                  <form action={rechazarPago}>
-                    <input type="hidden" name="id" value={c.id} />
-                    <BotonConfirmar pregunta={`¿Rechazar la compra n.º ${c.id} de ${c.email}? La clienta no va a tener acceso.`}>
-                      Rechazar
-                    </BotonConfirmar>
-                  </form>
+                  {(c.metodo !== "paypal" || c.cobradoEn) && (
+                    <form action={confirmarPago}>
+                      <input type="hidden" name="id" value={c.id} />
+                      <button
+                        type="submit"
+                        className="min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
+                      >
+                        Confirmar pago
+                      </button>
+                    </form>
+                  )}
+                  {c.metodo !== "paypal" && (
+                    <form action={rechazarPago}>
+                      <input type="hidden" name="id" value={c.id} />
+                      <BotonConfirmar pregunta={`¿Rechazar la compra n.º ${c.id} de ${c.email}? La clienta no va a tener acceso.`}>
+                        Rechazar
+                      </BotonConfirmar>
+                    </form>
+                  )}
                 </div>
               </li>
             ))}
@@ -80,7 +90,7 @@ export default async function PaginaPagos() {
                   <span className={c.estado === "aprobada" ? "font-medium" : "font-medium text-red-800"}>{ESTADO[c.estado]}</span>
                   {c.aprobadaEn ? ` el ${formatearFecha(c.aprobadaEn)}` : ""}
                 </p>
-                {c.estado === "rechazada" && (
+                {c.estado === "rechazada" && c.metodo !== "paypal" && (
                   <form action={confirmarPago} className="mt-2">
                     <input type="hidden" name="id" value={c.id} />
                     <BotonConfirmar pregunta={`¿Confirmar igual el pago de la compra n.º ${c.id}?`}>Confirmar igual</BotonConfirmar>
