@@ -43,6 +43,13 @@
       "when": 1797978327596,
       "tag": "0005_uso_compras",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797979253781,
+      "tag": "0006_quitar_paypal_api",
+      "breakpoints": true
     }
   ]
 }

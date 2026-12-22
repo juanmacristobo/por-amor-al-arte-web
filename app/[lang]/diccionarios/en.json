@@ -199,15 +199,13 @@
     "verCurso": "Go to the course",
     "producto": "Item",
     "paypal": "PayPal",
-    "paypalAyuda": "In US dollars, from your PayPal account. Choose this if you're outside Argentina.",
-    "pagarPaypal": "Pay with PayPal",
-    "pasosPaypal": "You pay on PayPal's page and then come back here. Once I confirm the payment, I'll unlock your access.",
-    "paypalCobrada": "I received your PayPal payment. I'll unlock your access as soon as I confirm it, and you'll see it on this page.",
-    "paypalEnProceso": "PayPal is still processing your payment. You don't need to pay again.",
-    "paypalNo": "The payment wasn't completed and you haven't been charged. You can try again.",
-    "paypalError": "I couldn't reach PayPal properly. Wait a minute and tap “Pay with PayPal”: if you had already paid, you won't be charged again.",
+    "paypalAyuda": "From your PayPal account, in US dollars. Choose this if you're outside Argentina.",
+    "pasosPaypal": "Go to your PayPal account and send the total in US dollars to this account. In the note, write “Order no. {n}”. Once I receive it, I'll unlock your access.",
     "cambiarMetodo": "Change payment method",
-    "dudas": "Questions about paying? Message me on"
+    "dudas": "Questions about paying? Message me on",
+    "paypalCuenta": "My PayPal account",
+    "avisarAyudaPaypal": "Tell me the name or email on your PayPal account, so I can find your payment quickly. Optional.",
+    "abrirPaypal": "Open PayPal"
   },
   "emails": {
     "compraAsunto": "Your purchase is confirmed: {titulo}",

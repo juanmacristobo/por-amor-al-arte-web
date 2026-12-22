@@ -6,9 +6,9 @@ import { guardarAjustesAccion, type EstadoAjustes } from "./acciones";
 const campo =
   "mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate";
 
-type Valores = { whatsapp: string; alias: string; titular: string; cbu: string };
+type Valores = { whatsapp: string; alias: string; titular: string; cbu: string; paypal: string };
 
-export function FormAjustes({ whatsapp, alias, titular, cbu }: Valores) {
+export function FormAjustes({ whatsapp, alias, titular, cbu, paypal }: Valores) {
   const [estado, accion, guardando] = useActionState<EstadoAjustes, FormData>(guardarAjustesAccion, null);
 
   return (
@@ -57,6 +57,28 @@ export function FormAjustes({ whatsapp, alias, titular, cbu }: Valores) {
           </label>
           <input id="cbu" name="cbu" inputMode="numeric" defaultValue={cbu} className={campo} />
         </div>
+      </fieldset>
+
+      <fieldset className="border-t-2 border-crema pt-6">
+        <legend className="pt-6 text-2xl font-semibold">PayPal</legend>
+        <label htmlFor="paypal" className="mt-4 block font-medium">
+          Email de tu cuenta o link paypal.me
+        </label>
+        <p id="ayuda-paypal" className="mt-1 text-chocolate-suave">
+          Lo ve la clienta cuando elige pagar en dólares, y te manda la plata ahí. Si lo dejás vacío, el sitio no ofrece
+          PayPal.
+        </p>
+        <input
+          id="paypal"
+          name="paypal"
+          inputMode="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          defaultValue={paypal}
+          aria-describedby="ayuda-paypal"
+          className={campo}
+        />
       </fieldset>
 
       <div className="flex flex-wrap items-center gap-4">

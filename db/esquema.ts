@@ -131,13 +131,9 @@ export const compras = sqliteTable(
       .default("pendiente"),
     montoCentavos: integer("monto_centavos").notNull(),
     moneda: text("moneda", { enum: ["ARS", "USD"] }).notNull(),
-    // Id de la orden de PayPal: único, para no procesar dos veces el mismo aviso.
-    idExterno: text("id_externo"),
     notaClienta: text("nota_clienta"),
     // Cuándo la clienta tocó "Ya pagué" (null si todavía no avisó).
     avisoPagoEn: text("aviso_pago_en"),
-    // Cuándo PayPal confirmó que cobró (null en los pagos manuales).
-    cobradoEn: text("cobrado_en"),
     // La primera vez que abrió y que descargó lo que compró: prueba de entrega ante un reclamo.
     vistoEn: text("visto_en"),
     descargadoEn: text("descargado_en"),
@@ -148,7 +144,6 @@ export const compras = sqliteTable(
     creadoEn: creadoEn(),
   },
   (t) => [
-    uniqueIndex("compras_id_externo_unico").on(t.idExterno),
     index("compras_usuario").on(t.usuarioId),
     index("compras_estado").on(t.estado),
   ],

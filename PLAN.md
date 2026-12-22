@@ -17,7 +17,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Quién carga | La mamá, desde Safari en iPhone y iPad. El panel tiene que ser simple y cómodo con el dedo. |
 | Dispositivos | Celular primero, pero todo (sitio público y panel) tiene que verse y funcionar bien en celular, tablet y PC. |
 | Login | Clerk, sin contraseña: código o link por email, y Google. |
-| Pagos | **Sin Mercado Pago** (descartado el 2026-12-18). Dos caminos: PayPal (dólares) y pago manual por transferencia o efectivo (pesos). En el pago manual se muestran los datos de la cuenta y la compra queda pendiente hasta que la mamá confirme en su panel que le llegó la plata; recién ahí se habilita el contenido. |
+| Pagos | **Sin Mercado Pago** (descartado el 2026-12-18). Todos los pagos son manuales: PayPal (dólares), transferencia o efectivo (pesos). Se muestran los datos de la cuenta y la compra queda pendiente hasta que la mamá confirme en su panel que le llegó la plata; recién ahí se habilita el contenido. |
 | Compra | Directa: un producto por compra, sin carrito (se puede sumar después). |
 | Patrones | Se ven en la página (visor de PDF) con botón para descargar. El PDF lleva marca de agua con el email de la compradora. Puede haber patrones gratis. |
 | Material extra del patrón | Bloques opcionales en la página del patrón: video de YouTube, link o texto. La mamá elige si lo pone ahí o dentro del PDF. |
@@ -44,7 +44,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Login y roles | Clerk | Ya lo usaste. El rol admin va en `publicMetadata.role`. |
 | Idiomas | Rutas `/es`, `/en`, `/it` con diccionarios JSON (el patrón oficial de Next, sin librería) | Una dependencia menos. |
 | PDF | `pdfjs-dist` (visor) y `pdf-lib` (marca de agua) | En iPhone, Safari muestra mal los PDF dentro de la página; pdf.js los dibuja bien. |
-| Pagos | PayPal Orders por su API REST con `fetch`, y pago manual (transferencia o efectivo) aprobado desde el panel | Sin SDK, para no engordar el Worker. |
+| Pagos | Todos manuales: transferencia, efectivo o PayPal (envío a la cuenta de la mamá), confirmados desde el panel | Sin integraciones ni claves. |
 | Emails | Resend (envío) + Cloudflare Email Routing (recibir en `silvi@poramoralartebb.com` y reenviar al Gmail) | Gratis en este volumen. |
 | Traducción | DeepL API Free | 500.000 caracteres por mes gratis. |
 | Tareas programadas | Cloudflare Cron Triggers | Refrescar los posteos de Instagram. |
@@ -134,7 +134,7 @@ Texto alineado a la izquierda. Centrado solo el hero.
 - **PdfPatron**: producto, idioma, clave en R2.
 - **BloqueExtra**: producto, orden, tipo (`video` | `link` | `texto`), contenido por idioma.
 - **Modulo** y **Clase** (cursos): orden, título por idioma, ID del video de YouTube, material adjunto.
-- **Compra**: usuario de Clerk, producto, método (`paypal` | `transferencia` | `efectivo` | `gratis`), estado (`pendiente` | `aprobada` | `rechazada` | `reembolsada`), monto en centavos, moneda, ID externo único de PayPal (para no procesar dos veces el mismo aviso), nota de la clienta (por ejemplo, a nombre de quién transfirió), aprobada por y fecha de aprobación.
+- **Compra**: usuario de Clerk, producto, método (`paypal` | `transferencia` | `efectivo` | `gratis`), estado (`pendiente` | `aprobada` | `rechazada` | `reembolsada`), monto en centavos, moneda, nota de la clienta (por ejemplo, a nombre de quién transfirió), aprobada por y fecha de aprobación.
 - **Horario**: lugar (`oveja_reina` | `zona_terrada`), día, hora, hay cupo, nota, activo.
 - **Suscriptor**: email, idioma, confirmado, token para darse de baja.
 - **Ajuste**: clave y valor (token de Instagram y su vencimiento, caché de posteos, alias y CBU para transferencias, número de WhatsApp).
@@ -214,25 +214,20 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
   - Ojo con el tamaño: el Worker pesa 2,5 MB comprimido (2026-12-22) y el plan gratis permite 3 MB. Revisarlo con `npx wrangler deploy --dry-run` antes de sumar librerías.
 
 ### Etapa 11: PayPal
-- Precios en dólares con PayPal Orders y webhook (firma validada e idempotente; el estado se confirma consultando a PayPal).
-- Las compras por PayPal aparecen en el panel "Pagos" junto con las manuales.
-- **Decisión de Juanma (2026-12-22): la mamá confirma a mano también los pagos de PayPal.** El servidor verifica el cobro con la API y la compra aparece en "Pagos" como cobrada; el acceso se habilita recién cuando ella toca "Confirmar pago".
-- **Hecha y probada en modo de prueba (sandbox) el 2026-12-22:** compra, confirmación desde el panel y devolución avisada por webhook. Para cobrar de verdad falta la cuenta PayPal Business de la mamá: cambiar las cuatro claves y pasar `PAYPAL_MODO` a `live`.
-  - `lib/paypal.ts` hace todo. Aprobar en PayPal no mueve plata: se cobra cuando el servidor captura la orden, en `app/api/paypal/vuelta` o en `app/api/paypal/webhook`.
-  - `compras.cobrado_en`: cuándo PayPal confirmó el cobro. Sin eso, una compra de PayPal no se puede confirmar desde el panel.
-  - `compras.visto_en` y `compras.descargado_en`: primera vez que la clienta abrió y descargó lo que compró. Se ven en el historial de "Pagos" y sirven como prueba de entrega ante un reclamo. Mencionarlo en la política de privacidad (Etapa 12).
-  - Un pago de PayPal no se rechaza desde el panel: se devuelve en PayPal y la compra pasa sola a reembolsada (y pierde el acceso).
-  - Variables: `PAYPAL_MODO` (`sandbox` o `live`), `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID`. En `sandbox` solo ven PayPal las cuentas con `publicMetadata.role = "prueba"` en Clerk, porque la plata es de mentira.
+- **Decisión de Juanma (2026-12-22): PayPal se usa como un alias.** La clienta manda los dólares a mano a la cuenta Personal de la mamá y ella controla todo desde "Pagos". Se había hecho una integración con la API (requiere cuenta Business) y se borró; quedó en el historial de git, en los commits `f491e40` a `edb088f`.
+- La cuenta (email o link paypal.me) se carga en Panel → Ajustes → PayPal. Vacía = el sitio no ofrece PayPal.
+- "Pagos": cada estado tiene su color (por confirmar, confirmado, reembolsado, rechazado). "Marcar como reembolsado" quita el acceso, y se puede deshacer. No mueve plata: la devolución la hace ella por su cuenta. Se busca por email o número de compra.
+- `compras.visto_en` y `compras.descargado_en`: primera vez que la clienta abrió y descargó lo que compró. Se ven en "Pagos" y sirven como prueba de entrega ante un reclamo. Mencionarlo en la política de privacidad (Etapa 12).
 
 ### Etapa 12: legales y lanzamiento
 - Términos y condiciones, política de privacidad, botón de arrepentimiento (Resolución 424/2020) y aviso de cookies si hace falta.
-- Pasar PayPal a producción, revisar los textos y hacer una compra real de prueba por cada método.
+- Cargar la cuenta de PayPal en Ajustes, revisar los textos y hacer una compra real de prueba por cada método.
 
 ## 6. Tareas fuera del código (en paralelo)
 
 - [x] **Dominio:** elegido `poramoralartebb.com` (sin registros DNS al 2026-12-18; confirmar que siga libre al comprarlo en la Etapa 9).
 - [ ] **Fiscal:** consultar con un contador cómo cobrar siendo jubilada (por ejemplo, si le conviene el monotributo). Las transferencias que recibe una cuenta también son visibles para ARCA.
-- [ ] **PayPal:** cuenta a nombre de la mamá, y verificar cómo retirar la plata desde Argentina antes de la Etapa 11 (históricamente no se puede retirar directo a un banco argentino).
+- [ ] **PayPal:** cuenta a nombre de la mamá: usa la Personal que ya tiene. Falta verificar cómo retira la plata; según Wise, ahora se puede a cualquier banco argentino, en pesos.
 - [ ] **Cuentas:** Cloudflare y Clerk (una app nueva) para la Etapa 0; DeepL y Resend más adelante.
 - [ ] **Contenido:** texto "Acerca de mí" y primeros patrones en PDF (nombre y WhatsApp ya están).
 

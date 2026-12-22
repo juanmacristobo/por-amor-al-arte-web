@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, inArray, isNotNull, ne, or } from "drizzle-orm";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { compras, productos, textosProducto } from "@/db/esquema";
 import { getDB } from "./db";
 import type { Idioma } from "./idiomas";
@@ -60,24 +60,21 @@ export async function comprasDe(usuarioId: string, idioma: Idioma): Promise<Comp
   return conProducto(lista, idioma);
 }
 
-/**
- * Las que esperan a la admin. Una de PayPal recién cuenta cuando la clienta pagó:
- * antes es solo alguien que fue a PayPal y no terminó.
- */
-export const esperaConfirmacion = and(
-  eq(compras.estado, "pendiente"),
-  or(ne(compras.metodo, "paypal"), isNotNull(compras.avisoPagoEn)),
-);
-
-/** Para el panel: las pendientes y las últimas 50 ya resueltas. */
-export async function comprasPanel() {
+/** Para el panel: las que esperan confirmación y las últimas 50 resueltas, o las que coincidan con la búsqueda. */
+export async function comprasPanel(buscar = "") {
   const db = await getDB();
+  const numero = /^\d+$/.test(buscar) ? Number(buscar) : null;
+  const coincide = !buscar
+    ? undefined
+    : numero !== null
+      ? eq(compras.id, numero)
+      : sql`instr(lower(${compras.email}), ${buscar.toLowerCase()}) > 0`;
   const [pendientes, resueltas] = await Promise.all([
-    db.select().from(compras).where(esperaConfirmacion).orderBy(desc(compras.id)),
+    db.select().from(compras).where(eq(compras.estado, "pendiente")).orderBy(desc(compras.id)),
     db
       .select()
       .from(compras)
-      .where(inArray(compras.estado, ["aprobada", "rechazada", "reembolsada"]))
+      .where(and(inArray(compras.estado, ["aprobada", "rechazada", "reembolsada"]), coincide))
       .orderBy(desc(compras.id))
       .limit(50),
   ]);
@@ -91,6 +88,7 @@ export function formatearFecha(iso: string | null, idioma: Idioma = "es") {
   return new Intl.DateTimeFormat(locale, {
     dateStyle: "short",
     timeStyle: "short",
+    hour12: idioma === "en",
     timeZone: "America/Argentina/Buenos_Aires",
   }).format(new Date(iso.endsWith("Z") ? iso : `${iso}Z`));
 }

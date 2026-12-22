@@ -58,9 +58,8 @@ Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigrav
 - El rol admin vive en `publicMetadata.role = "admin"` de Clerk y **se verifica en cada Server Action y route handler**, no solo en el proxy ni escondiendo botones.
 - Una clienta solo ve sus propias compras. Los PDFs pagos y las clases de los cursos se sirven solo después de verificar la compra en el servidor. Nunca se expone una URL pública de R2 para un PDF pago.
 - Los importes se guardan en centavos, como enteros, y se calculan siempre en el servidor. Nunca se confía en un precio que manda el navegador.
-- No hay Mercado Pago. Los pagos son por PayPal o manuales (transferencia o efectivo).
-- Pago manual: la compra nace `pendiente` y **solo la admin** puede pasarla a `aprobada` desde el panel. Nada que haga la clienta ("Ya pagué") habilita contenido.
-- Pago por PayPal: también lo confirma la admin a mano, y solo se puede confirmar si la API de PayPal dice que se cobró.
-- Webhook de PayPal: validar la firma, ser idempotente (el ID del pago es único) y confirmar el estado consultando a la API, nunca con los parámetros de la URL de retorno.
+- No hay Mercado Pago. Todos los pagos son manuales: transferencia, efectivo o PayPal (la clienta le manda los dólares a la cuenta de la mamá). El sitio no se conecta con PayPal.
+- La compra nace `pendiente` y **solo la admin** puede pasarla a `aprobada` desde el panel. Nada que haga la clienta ("Ya pagué") habilita contenido.
+- Si la admin devuelve la plata, marca la compra como `reembolsada` y el acceso se corta en el momento.
 - Todo dato que llega del navegador se valida.
 - Las claves van en `.env` / `.dev.vars` (ignorados por git) y en los secretos de Cloudflare. `.env.example` tiene solo placeholders. Nunca commitear tokens ni credenciales.

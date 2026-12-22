@@ -11,7 +11,6 @@ import { compraPendiente, urlProducto } from "@/lib/compras";
 import { enlaceWhatsApp } from "@/lib/config";
 import { getDB } from "@/lib/db";
 import { formatearPrecio } from "@/lib/formato";
-import { ofrecePaypal } from "@/lib/paypal";
 import { getDiccionario, idiomaActual } from "../../../diccionarios";
 import { iniciarCompra } from "../../compras/acciones";
 
@@ -43,9 +42,9 @@ export default async function Comprar({ params, searchParams }: PageProps<"/[lan
     const cambia = (await searchParams).cambiar === "1" && !pendiente?.avisoPagoEn;
     if (pendiente && !cambia) redirect(`/${idioma}/compras/${pendiente.id}`);
   }
-  const { whatsapp } = await leerAjustes();
+  const { whatsapp, paypal } = await leerAjustes();
   const ars = formatearPrecio(producto.precioArsCentavos / 100, "ARS", idioma);
-  const usd = producto.precioUsdCentavos && ofrecePaypal(usuario) ? formatearPrecio(producto.precioUsdCentavos / 100, "USD", idioma) : null;
+  const usd = producto.precioUsdCentavos && paypal ? formatearPrecio(producto.precioUsdCentavos / 100, "USD", idioma) : null;
   const metodos = [
     { id: "transferencia", precio: ars },
     { id: "efectivo", precio: ars },

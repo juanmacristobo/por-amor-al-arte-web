@@ -2,14 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { and, eq, isNull, ne } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { compras, productos } from "@/db/esquema";
 import { accesoA } from "@/lib/acceso";
 import { usuarioActual } from "@/lib/admin";
-import { compraPendiente, leerCompra, urlProducto } from "@/lib/compras";
+import { leerAjustes } from "@/lib/ajustes";
+import { compraPendiente, urlProducto } from "@/lib/compras";
 import { getDB } from "@/lib/db";
 import { esIdioma, IDIOMA_BASE } from "@/lib/idiomas";
-import { crearOrden, ofrecePaypal, sincronizarOrden } from "@/lib/paypal";
 
 // Todo se decide en el servidor: el monto sale de la base, nunca del formulario.
 
@@ -34,36 +34,28 @@ export async function iniciarCompra(datos: FormData) {
   const acceso = await accesoA(producto);
   if (acceso.puede) redirect(urlProducto(producto.tipo, producto.slug, idioma));
 
+  // PayPal es en dólares; transferencia y efectivo, en pesos.
   const paypal = metodo === "paypal";
-  if (paypal && (!producto.precioUsdCentavos || !ofrecePaypal(usuario))) redirect(`/${idioma}/comprar/${slug}`);
+  const moneda = paypal ? "USD" : "ARS";
+  const precio = paypal ? producto.precioUsdCentavos : producto.precioArsCentavos;
+  if (!precio || (paypal && !(await leerAjustes()).paypal)) redirect(`/${idioma}/comprar/${slug}`);
 
   // Si ya tenía una compra esperando el pago, se reusa en vez de crear otra.
   const pendiente = await compraPendiente(usuario.id, producto.id);
   let id: number;
   if (pendiente) {
     id = pendiente.id;
-    const pagina = `/${idioma}/compras/${id}`;
-    // Ya avisó que pagó (o PayPal ya cobró): no se cambia nada hasta que se resuelva.
-    if (pendiente.avisoPagoEn) redirect(pagina);
-    // Por si pagó en PayPal y cerró la pestaña antes de volver: primero se averigua eso.
-    if (pendiente.idExterno) {
-      const { resultado } = await sincronizarOrden(pendiente.idExterno);
-      revalidatePath("/", "layout");
-      if (resultado === "error") redirect(`${pagina}?paypal=error`);
-      if (resultado !== "sin-pagar") redirect(pagina);
-    }
-    if (!paypal) {
-      await db
-        .update(compras)
-        .set({
-          metodo,
-          idioma,
-          moneda: "ARS",
-          // Si venía de PayPal estaba en dólares. Si ya era en pesos, se respeta el precio que vio.
-          montoCentavos: pendiente.moneda === "ARS" ? pendiente.montoCentavos : producto.precioArsCentavos,
-        })
-        .where(and(eq(compras.id, id), eq(compras.estado, "pendiente"), isNull(compras.avisoPagoEn)));
-    }
+    // Si ya avisó que pagó, no se cambia nada hasta que la admin lo resuelva.
+    await db
+      .update(compras)
+      .set({
+        metodo,
+        idioma,
+        moneda,
+        // Si no cambia de moneda, se respeta el precio que ya vio.
+        montoCentavos: pendiente.moneda === moneda ? pendiente.montoCentavos : precio,
+      })
+      .where(and(eq(compras.id, id), eq(compras.estado, "pendiente"), isNull(compras.avisoPagoEn)));
   } else {
     const [nueva] = await db
       .insert(compras)
@@ -73,21 +65,16 @@ export async function iniciarCompra(datos: FormData) {
         productoId: producto.id,
         metodo,
         estado: "pendiente",
-        montoCentavos: paypal ? producto.precioUsdCentavos! : producto.precioArsCentavos,
-        moneda: paypal ? "USD" : "ARS",
+        montoCentavos: precio,
+        moneda,
         idioma,
       })
       .returning({ id: compras.id });
     id = nueva.id;
   }
 
-  let destino = `/${idioma}/compras/${id}`;
-  if (paypal) {
-    const compra = await leerCompra(id, idioma);
-    destino = (await crearOrden(id, producto.precioUsdCentavos!, compra?.titulo ?? "", idioma)) ?? `${destino}?paypal=error`;
-  }
   revalidatePath("/", "layout");
-  redirect(destino);
+  redirect(`/${idioma}/compras/${id}`);
 }
 
 export async function avisarPago(datos: FormData) {
@@ -97,10 +84,10 @@ export async function avisarPago(datos: FormData) {
   if (!usuario || !Number.isInteger(id)) return;
 
   const db = await getDB();
-  // Solo la dueña de la compra, y solo mientras está pendiente. En PayPal avisa PayPal.
+  // Solo la dueña de la compra, y solo mientras está pendiente.
   await db
     .update(compras)
     .set({ notaClienta: nota || null, avisoPagoEn: new Date().toISOString() })
-    .where(and(eq(compras.id, id), eq(compras.usuarioId, usuario.id), eq(compras.estado, "pendiente"), ne(compras.metodo, "paypal")));
+    .where(and(eq(compras.id, id), eq(compras.usuarioId, usuario.id), eq(compras.estado, "pendiente")));
   revalidatePath("/", "layout");
 }

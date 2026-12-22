@@ -13,6 +13,8 @@ export const AJUSTES_POR_DEFECTO = {
   alias: "",
   titular: "",
   cbu: "",
+  // Email o link paypal.me para cobrar en dólares. Vacío = no se ofrece PayPal.
+  paypal: "",
 } as const;
 
 export type ClaveAjuste = keyof typeof AJUSTES_POR_DEFECTO;

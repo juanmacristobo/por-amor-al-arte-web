@@ -199,15 +199,13 @@
     "verCurso": "Vai al corso",
     "producto": "Acquisto",
     "paypal": "PayPal",
-    "paypalAyuda": "In dollari, dal tuo conto PayPal. È l'opzione giusta se sei fuori dall'Argentina.",
-    "pagarPaypal": "Paga con PayPal",
-    "pasosPaypal": "Paghi sulla pagina di PayPal e poi torni qui. Quando confermo il pagamento, ti sblocco l'accesso.",
-    "paypalCobrada": "Ho ricevuto il tuo pagamento PayPal. Ti sblocco l'accesso appena lo confermo e lo vedrai in questa pagina.",
-    "paypalEnProceso": "PayPal sta ancora elaborando il pagamento. Non serve pagare di nuovo.",
-    "paypalNo": "Il pagamento non è stato completato e non ti è stato addebitato nulla. Puoi riprovare.",
-    "paypalError": "Non sono riuscita a comunicare bene con PayPal. Aspetta un minuto e tocca «Paga con PayPal»: se avevi già pagato, non ti verrà addebitato di nuovo.",
+    "paypalAyuda": "Dal tuo conto PayPal, in dollari. È l'opzione giusta se sei fuori dall'Argentina.",
+    "pasosPaypal": "Entra nel tuo conto PayPal e invia il totale in dollari a questo conto. Nella nota scrivi «Ordine n. {n}». Appena lo ricevo, ti sblocco l'accesso.",
     "cambiarMetodo": "Cambia metodo di pagamento",
-    "dudas": "Hai dubbi sul pagamento? Scrivimi su"
+    "dudas": "Hai dubbi sul pagamento? Scrivimi su",
+    "paypalCuenta": "Il mio conto PayPal",
+    "avisarAyudaPaypal": "Dimmi il nome o l'email del tuo conto PayPal, così trovo subito il pagamento. Facoltativo.",
+    "abrirPaypal": "Apri PayPal"
   },
   "emails": {
     "compraAsunto": "Il tuo acquisto è confermato: {titulo}",

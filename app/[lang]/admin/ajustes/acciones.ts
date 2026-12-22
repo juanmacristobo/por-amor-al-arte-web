@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { exigirAdmin, SinPermiso } from "@/lib/admin";
 import { guardarAjustes } from "@/lib/ajustes";
 import { normalizarWhatsApp } from "@/lib/config";
+import { normalizarPaypal } from "@/lib/paypal";
 
 export type EstadoAjustes = { ok: boolean; mensaje: string } | null;
 
@@ -32,7 +33,12 @@ export async function guardarAjustesAccion(_previo: EstadoAjustes, datos: FormDa
     return { ok: false, mensaje: "El CBU tiene que tener 22 números. Si no querés mostrarlo, dejalo vacío." };
   }
 
-  await guardarAjustes({ whatsapp, alias, titular, cbu });
+  const paypal = normalizarPaypal(String(datos.get("paypal") ?? ""));
+  if (paypal === null) {
+    return { ok: false, mensaje: "Revisá PayPal: tiene que ser el email de tu cuenta o tu link paypal.me. Si no lo querés usar, dejalo vacío." };
+  }
+
+  await guardarAjustes({ whatsapp, alias, titular, cbu, paypal });
   revalidatePath("/", "layout");
   return { ok: true, mensaje: "Ajustes guardados." };
 }

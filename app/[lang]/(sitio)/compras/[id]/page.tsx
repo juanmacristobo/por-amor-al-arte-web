@@ -6,9 +6,10 @@ import { leerAjustes } from "@/lib/ajustes";
 import { leerCompra, urlProducto } from "@/lib/compras";
 import { enlaceWhatsApp } from "@/lib/config";
 import { completar, formatearPrecio } from "@/lib/formato";
+import { enlacePaypal } from "@/lib/paypal";
 import { getDiccionario, idiomaActual } from "../../../diccionarios";
 import { CopiarTexto } from "../../../componentes/CopiarTexto";
-import { avisarPago, iniciarCompra } from "../acciones";
+import { avisarPago } from "../acciones";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -19,7 +20,7 @@ const ESTILO_ESTADO = {
   reembolsada: "bg-crema",
 } as const;
 
-export default async function DetalleCompra({ params, searchParams }: PageProps<"/[lang]/compras/[id]">) {
+export default async function DetalleCompra({ params }: PageProps<"/[lang]/compras/[id]">) {
   const idioma = await idiomaActual();
   const dic = await getDiccionario();
   const t = dic.compra;
@@ -32,8 +33,8 @@ export default async function DetalleCompra({ params, searchParams }: PageProps<
   // Cada clienta ve solo sus compras (la admin puede ver todas).
   if (!compra || (compra.usuarioId !== usuario.id && !(await esAdmin()))) notFound();
 
-  const { paypal } = await searchParams;
   const ajustes = await leerAjustes();
+  const enlace = enlacePaypal(ajustes.paypal, compra.montoCentavos);
   const numero = completar(t.numero, { n: String(compra.id) });
   const mensaje = completar(t.mensajeWhatsApp, { n: String(compra.id), titulo: compra.titulo });
   const urlVer = urlProducto(compra.tipo, compra.slug, idioma);
@@ -106,25 +107,29 @@ export default async function DetalleCompra({ params, searchParams }: PageProps<
               <h2 id="t-pagar" className="text-2xl font-medium">
                 {t.paypal}
               </h2>
-              {compra.avisoPagoEn ? (
-                <p className="mt-2 rounded-lg bg-menta/40 px-4 py-3">{compra.cobradoEn ? t.paypalCobrada : t.paypalEnProceso}</p>
-              ) : (
+              {ajustes.paypal ? (
                 <>
-                  {paypal === "no" && <p className="mt-2 rounded-lg bg-rubor px-4 py-3">{t.paypalNo}</p>}
-                  {paypal === "error" && <p className="mt-2 rounded-lg bg-rubor px-4 py-3">{t.paypalError}</p>}
-                  <p className="mt-3">{t.pasosPaypal}</p>
-                  <form action={iniciarCompra} className="mt-4">
-                    <input type="hidden" name="slug" value={compra.slug} />
-                    <input type="hidden" name="idioma" value={idioma} />
-                    <input type="hidden" name="metodo" value="paypal" />
-                    <button
-                      type="submit"
-                      className="min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
+                  <p className="mt-2">{completar(t.pasosPaypal, { n: compra.id })}</p>
+                  <div className="mt-4 flex items-center justify-between gap-3 rounded-lg border-2 border-crema bg-white px-4 py-3">
+                    <span className="min-w-0">
+                      <span className="block text-chocolate-suave">{t.paypalCuenta}</span>
+                      <span className="block text-xl break-all select-all">{ajustes.paypal.replace("https://", "")}</span>
+                    </span>
+                    <CopiarTexto texto={ajustes.paypal} etiqueta={t.copiar} copiado={t.copiado} />
+                  </div>
+                  {enlace && !compra.avisoPagoEn && (
+                    <a
+                      href={enlace}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
                     >
-                      {t.pagarPaypal}
-                    </button>
-                  </form>
+                      {t.abrirPaypal}
+                    </a>
+                  )}
                 </>
+              ) : (
+                <p className="mt-2 rounded-lg bg-rubor px-4 py-3">{t.sinDatos}</p>
               )}
             </section>
           ) : compra.metodo === "transferencia" ? (
@@ -163,7 +168,7 @@ export default async function DetalleCompra({ params, searchParams }: PageProps<
             </section>
           )}
 
-          {compra.metodo === "paypal" ? null : compra.avisoPagoEn ? (
+          {compra.avisoPagoEn ? (
             <p className="rounded-lg bg-menta/40 px-4 py-3">{t.avisado}</p>
           ) : (
             <form action={avisarPago} className="rounded-lg bg-rubor px-4 py-5 sm:px-5">
@@ -173,7 +178,7 @@ export default async function DetalleCompra({ params, searchParams }: PageProps<
                 {t.notaEtiqueta}
               </label>
               <p id="ayuda-nota" className="text-chocolate-suave">
-                {t.avisarAyuda}
+                {compra.metodo === "paypal" ? t.avisarAyudaPaypal : t.avisarAyuda}
               </p>
               <input
                 id="nota"
@@ -191,7 +196,7 @@ export default async function DetalleCompra({ params, searchParams }: PageProps<
             </form>
           )}
 
-          {compra.metodo !== "paypal" && botonWhatsApp}
+          {botonWhatsApp}
 
           {!compra.avisoPagoEn && (
             <p>
