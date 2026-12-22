@@ -217,7 +217,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - Precios en dólares con PayPal Orders y webhook (firma validada e idempotente; el estado se confirma consultando a PayPal).
 - Las compras por PayPal aparecen en el panel "Pagos" junto con las manuales.
 - **Decisión de Juanma (2026-12-22): la mamá confirma a mano también los pagos de PayPal.** El servidor verifica el cobro con la API y la compra aparece en "Pagos" como cobrada; el acceso se habilita recién cuando ella toca "Confirmar pago".
-- Código hecho (2026-12-22), apagado hasta cargar las claves de PayPal. Falta probarlo con el modo de prueba (sandbox).
+- **Hecha y probada en modo de prueba (sandbox) el 2026-12-22:** compra, confirmación desde el panel y devolución avisada por webhook. Para cobrar de verdad falta la cuenta PayPal Business de la mamá: cambiar las cuatro claves y pasar `PAYPAL_MODO` a `live`.
   - `lib/paypal.ts` hace todo. Aprobar en PayPal no mueve plata: se cobra cuando el servidor captura la orden, en `app/api/paypal/vuelta` o en `app/api/paypal/webhook`.
   - `compras.cobrado_en`: cuándo PayPal confirmó el cobro. Sin eso, una compra de PayPal no se puede confirmar desde el panel.
   - Un pago de PayPal no se rechaza desde el panel: se devuelve en PayPal y la compra pasa sola a reembolsada (y pierde el acceso).
