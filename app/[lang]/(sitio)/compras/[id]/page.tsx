@@ -10,6 +10,7 @@ import { enlacePaypal } from "@/lib/paypal";
 import { getDiccionario, idiomaActual } from "../../../diccionarios";
 import { CopiarTexto } from "../../../componentes/CopiarTexto";
 import { avisarPago } from "../acciones";
+import { AvisoAntesDeAbrir } from "./AvisoAntesDeAbrir";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -85,12 +86,14 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
         <div className="mt-8">
           <p>{t.listoTexto}</p>
           {!compra.vistoEn && !compra.descargadoEn && (
-            <p className="mt-3 rounded-lg bg-rubor px-4 py-3">
-              {t.antesDeAbrir}{" "}
-              <Link href={`/${idioma}/arrepentimiento?compra=${compra.id}`} className="underline decoration-rosa decoration-2 underline-offset-4">
-                {t.arrepentirme}
-              </Link>
-            </p>
+            <AvisoAntesDeAbrir compraId={compra.id}>
+              <p className="mt-3 rounded-lg bg-rubor px-4 py-3">
+                {t.antesDeAbrir}{" "}
+                <Link href={`/${idioma}/arrepentimiento?compra=${compra.id}`} className="underline decoration-rosa decoration-2 underline-offset-4">
+                  {t.arrepentirme}
+                </Link>
+              </p>
+            </AvisoAntesDeAbrir>
           )}
           <Link
             href={urlVer}
