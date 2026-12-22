@@ -143,7 +143,9 @@
     "confirmadaTexto": "Ti scrivo quando c'è qualcosa di nuovo.",
     "linkVencido": "Questo link non funziona",
     "linkVencidoTexto": "Potrebbe essere incompleto, o forse hai già annullato l'iscrizione. Lascia di nuovo la tua email dalla pagina iniziale.",
-    "irInicio": "Vai alla pagina iniziale"
+    "irInicio": "Vai alla pagina iniziale",
+    "datos": "Uso la tua email solo per inviarti le novità.",
+    "datosLink": "Informativa sulla privacy"
   },
   "pie": {
     "lugar": "Bahía Blanca, Argentina",
@@ -205,7 +207,12 @@
     "dudas": "Hai dubbi sul pagamento? Scrivimi su",
     "avisarAyudaPaypal": "Dimmi il nome o l'email del tuo conto PayPal, così trovo subito il pagamento. Facoltativo.",
     "abrirPaypal": "Paga {monto} con PayPal",
-    "copiarLink": "Copia link"
+    "copiarLink": "Copia link",
+    "acepto": "Ho letto e accetto i",
+    "aceptoLink": "termini e condizioni",
+    "aceptoDevolucion": "Voglio l'accesso appena il pagamento è confermato e capisco che, una volta aperto o scaricato ciò che ho comprato, non c'è rimborso per ripensamento.",
+    "antesDeAbrir": "Se ci hai ripensato, chiedi il rimborso prima di aprirlo: una volta aperto, non è più possibile.",
+    "arrepentirme": "Chiedi il rimborso"
   },
   "emails": {
     "compraAsunto": "Il tuo acquisto è confermato: {titulo}",
@@ -223,5 +230,36 @@
     "novedadBoton": "Visita il sito",
     "novedadPie": "Por Amor al Arte, Bahía Blanca, Argentina. Ricevi questa email perché hai chiesto di ricevere le novità dal sito.",
     "novedadBaja": "Non voglio più ricevere queste email"
+  },
+  "legales": {
+    "etiqueta": "Informazioni legali",
+    "terminos": "Termini e condizioni",
+    "privacidad": "Informativa sulla privacy",
+    "actualizado": "Ultimo aggiornamento: {fecha}.",
+    "quienVende": "Chi vende",
+    "responsable": "Responsabile dei dati",
+    "nombre": "Nome",
+    "cuit": "Codice fiscale (CUIT/CUIL)",
+    "domicilio": "Indirizzo",
+    "ciudad": "Bahía Blanca, Argentina",
+    "horario": "Orari"
+  },
+  "arrepentimiento": {
+    "titulo": "Annullare un acquisto",
+    "texto": "Se ci hai ripensato, chiedi qui il rimborso. Hai 10 giorni di calendario, purché tu non abbia aperto né scaricato ciò che hai comprato.",
+    "falla": "Se il problema è che qualcosa non funziona, scrivimi su WhatsApp: si risolve anche se l'hai già aperto.",
+    "verPolitica": "Leggi le regole sui rimborsi",
+    "email": "L'email con cui hai comprato",
+    "numero": "Numero d'ordine (facoltativo)",
+    "numeroAyuda": "Lo trovi in «I miei acquisti». Se non lo sai, lascialo vuoto.",
+    "enviar": "Chiedi il rimborso",
+    "enviando": "Invio…",
+    "listo": "Ho ricevuto la tua richiesta",
+    "codigo": "Il tuo codice è:",
+    "listoTexto": "Conservalo. Ti rispondo via email entro 24 ore.",
+    "errorEmail": "Controlla l'email, sembra che manchi qualcosa.",
+    "errorNumero": "Il numero d'ordine contiene solo cifre. Se non lo sai, lascialo vuoto.",
+    "error": "Non è stato possibile inviarla. Scrivimi su WhatsApp e lo risolviamo.",
+    "datos": "Uso questi dati solo per gestire la tua richiesta."
   }
 }

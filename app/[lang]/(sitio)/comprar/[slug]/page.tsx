@@ -95,6 +95,17 @@ export default async function Comprar({ params, searchParams }: PageProps<"/[lan
               ))}
             </div>
           </fieldset>
+          <label className="mt-6 flex cursor-pointer gap-4 rounded-lg bg-rubor px-4 py-4">
+            <input type="checkbox" name="acepto" value="si" required className="mt-1 size-6 shrink-0 accent-chocolate" />
+            <span>
+              {t.acepto}{" "}
+              <Link href={`/${idioma}/terminos`} target="_blank" className="underline decoration-rosa decoration-2 underline-offset-4">
+                {t.aceptoLink}
+              </Link>
+              {". "}
+              {t.aceptoDevolucion}
+            </span>
+          </label>
           <button
             type="submit"
             className="mt-6 min-h-12 w-full rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave sm:w-auto"

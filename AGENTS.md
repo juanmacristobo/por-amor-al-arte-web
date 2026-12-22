@@ -60,6 +60,7 @@ Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigrav
 - Los importes se guardan en centavos, como enteros, y se calculan siempre en el servidor. Nunca se confía en un precio que manda el navegador.
 - No hay Mercado Pago. Todos los pagos son manuales: transferencia, efectivo o PayPal (la clienta le manda los dólares a la cuenta de la mamá). El sitio no se conecta con PayPal.
 - La compra nace `pendiente` y **solo la admin** puede pasarla a `aprobada` desde el panel. Nada que haga la clienta ("Ya pagué") habilita contenido.
+- No hay reembolsos por arrepentimiento si la clienta ya abrió o descargó lo que compró. Si no lo abrió y pasaron 10 días o menos, o si hay una falla, corresponde devolver (ver Etapa 12 en `PLAN.md`).
 - Si la admin devuelve la plata, marca la compra como `reembolsada` y el acceso se corta en el momento.
 - Todo dato que llega del navegador se valida.
 - Las claves van en `.env` / `.dev.vars` (ignorados por git) y en los secretos de Cloudflare. `.env.example` tiene solo placeholders. Nunca commitear tokens ni credenciales.

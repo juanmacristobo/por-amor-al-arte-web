@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { suscribirse, type EstadoAlta } from "../(sitio)/novedades/acciones";
 
-type Textos = Record<"etiqueta" | "placeholder" | "boton" | "pronto" | "enviando" | "listo" | "errorEmail" | "error", string>;
+type Textos = Record<"etiqueta" | "placeholder" | "boton" | "pronto" | "enviando" | "listo" | "errorEmail" | "error" | "datos" | "datosLink", string>;
 
 export function FormNewsletter({ idioma, activo, textos: t }: { idioma: string; activo: boolean; textos: Textos }) {
   const [estado, accion, enviando] = useActionState<EstadoAlta, FormData>(suscribirse, null);
@@ -59,6 +60,14 @@ export function FormNewsletter({ idioma, activo, textos: t }: { idioma: string; 
       >
         {mensaje}
       </p>
+      {activo && estado?.resultado !== "ok" && (
+        <p className="mt-2 max-w-xl text-base text-chocolate-suave">
+          {t.datos}{" "}
+          <Link href={`/${idioma}/privacidad`} className="underline underline-offset-4">
+            {t.datosLink}
+          </Link>
+        </p>
+      )}
     </form>
   );
 }

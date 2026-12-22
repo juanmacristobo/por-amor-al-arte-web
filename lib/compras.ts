@@ -26,7 +26,7 @@ export async function compraPendiente(usuarioId: string, productoId: number): Pr
 }
 
 // Le suma a cada compra el título (en el idioma pedido o en español) y el slug del producto.
-async function conProducto(lista: Compra[], idioma: Idioma): Promise<CompraConProducto[]> {
+export async function conProducto(lista: Compra[], idioma: Idioma): Promise<CompraConProducto[]> {
   if (lista.length === 0) return [];
   const db = await getDB();
   const ids = [...new Set(lista.map((c) => c.productoId))];

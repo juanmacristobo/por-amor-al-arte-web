@@ -84,6 +84,14 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
       {compra.estado === "aprobada" && (
         <div className="mt-8">
           <p>{t.listoTexto}</p>
+          {!compra.vistoEn && !compra.descargadoEn && (
+            <p className="mt-3 rounded-lg bg-rubor px-4 py-3">
+              {t.antesDeAbrir}{" "}
+              <Link href={`/${idioma}/arrepentimiento?compra=${compra.id}`} className="underline decoration-rosa decoration-2 underline-offset-4">
+                {t.arrepentirme}
+              </Link>
+            </p>
+          )}
           <Link
             href={urlVer}
             className="mt-4 inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"

@@ -15,6 +15,13 @@ export const AJUSTES_POR_DEFECTO = {
   cbu: "",
   // Link paypal.me para cobrar en dólares. Vacío = no se ofrece PayPal.
   paypal: "",
+  // Quién vende, para los términos y la privacidad. Lo que esté vacío no se muestra
+  // (el domicilio, si está vacío, muestra solo la ciudad: nunca la dirección de la casa).
+  legalNombre: "",
+  legalCuit: "",
+  legalDomicilio: "",
+  legalEmail: "",
+  legalHorario: "",
 } as const;
 
 export type ClaveAjuste = keyof typeof AJUSTES_POR_DEFECTO;

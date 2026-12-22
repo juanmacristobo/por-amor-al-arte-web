@@ -139,6 +139,8 @@ export const compras = sqliteTable(
     descargadoEn: text("descargado_en"),
     // Idioma en el que compró, para escribirle en ese idioma.
     idioma: text("idioma", { enum: ["es", "en", "it"] }).notNull().default("es"),
+    // Versión de los términos que aceptó al comprar (null en las compras anteriores a los términos).
+    terminosVersion: text("terminos_version"),
     aprobadaPor: text("aprobada_por"),
     aprobadaEn: text("aprobada_en"),
     creadoEn: creadoEn(),
@@ -147,6 +149,24 @@ export const compras = sqliteTable(
     index("compras_usuario").on(t.usuarioId),
     index("compras_estado").on(t.estado),
   ],
+);
+
+// ---------- Botón de arrepentimiento ----------
+// Pedidos hechos sin cuenta: el email y el número son lo que escribió la persona, sin verificar.
+
+export const arrepentimientos = sqliteTable(
+  "arrepentimientos",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    codigo: text("codigo").notNull(),
+    email: text("email").notNull(),
+    numeroCompra: integer("numero_compra"),
+    idioma: text("idioma", { enum: ["es", "en", "it"] }).notNull().default("es"),
+    resueltoPor: text("resuelto_por"),
+    resueltoEn: text("resuelto_en"),
+    creadoEn: creadoEn(),
+  },
+  (t) => [uniqueIndex("arrepentimientos_codigo_unico").on(t.codigo), index("arrepentimientos_email").on(t.email)],
 );
 
 // ---------- Clases presenciales ----------

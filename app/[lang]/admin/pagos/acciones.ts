@@ -1,8 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { and, eq, inArray } from "drizzle-orm";
-import { compras } from "@/db/esquema";
+import { and, eq, inArray, isNull } from "drizzle-orm";
+import { arrepentimientos, compras } from "@/db/esquema";
 import { exigirAdmin } from "@/lib/admin";
 import { getDB } from "@/lib/db";
 import { avisarCompraAprobada } from "@/lib/emails";
@@ -55,5 +55,18 @@ export async function marcarReembolsada(datos: FormData) {
 export async function devolverAcceso(datos: FormData) {
   await exigirAdmin();
   await cambiarEstado(datos, ["reembolsada"], { estado: "aprobada" });
+  revalidatePath("/", "layout");
+}
+
+/** Saca de la lista un pedido de arrepentimiento ya respondido. No cambia ninguna compra. */
+export async function resolverArrepentimiento(datos: FormData) {
+  const admin = await exigirAdmin();
+  const id = Number(datos.get("id"));
+  if (!Number.isInteger(id)) return;
+  const db = await getDB();
+  await db
+    .update(arrepentimientos)
+    .set({ resueltoPor: admin.email, resueltoEn: new Date().toISOString() })
+    .where(and(eq(arrepentimientos.id, id), isNull(arrepentimientos.resueltoEn)));
   revalidatePath("/", "layout");
 }

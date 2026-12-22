@@ -143,7 +143,9 @@
     "confirmadaTexto": "Te escribo cuando haya algo nuevo.",
     "linkVencido": "Este link no funciona",
     "linkVencidoTexto": "Puede que esté incompleto o que ya te hayas dado de baja. Dejá tu email de nuevo desde el inicio.",
-    "irInicio": "Ir al inicio"
+    "irInicio": "Ir al inicio",
+    "datos": "Uso tu email solo para mandarte novedades.",
+    "datosLink": "Política de privacidad"
   },
   "pie": {
     "lugar": "Bahía Blanca, Argentina",
@@ -205,7 +207,12 @@
     "dudas": "¿Tenés dudas con el pago? Escribime por",
     "avisarAyudaPaypal": "Contame el nombre o el email de tu cuenta de PayPal, así encuentro tu pago rápido. Es opcional.",
     "abrirPaypal": "Pagar {monto} con PayPal",
-    "copiarLink": "Copiar link"
+    "copiarLink": "Copiar link",
+    "acepto": "Leí y acepto los",
+    "aceptoLink": "términos y condiciones",
+    "aceptoDevolucion": "Quiero el acceso apenas se confirme el pago y entiendo que, una vez que abra o descargue lo que compré, no hay devolución por arrepentimiento.",
+    "antesDeAbrir": "Si te arrepentiste, pedí la devolución antes de abrirlo: una vez abierto, ya no se puede.",
+    "arrepentirme": "Pedir la devolución"
   },
   "emails": {
     "compraAsunto": "Tu compra está confirmada: {titulo}",
@@ -223,5 +230,36 @@
     "novedadBoton": "Visitar el sitio",
     "novedadPie": "Por Amor al Arte, Bahía Blanca, Argentina. Te llega este email porque te suscribiste a las novedades en el sitio.",
     "novedadBaja": "No quiero recibir más estos emails"
+  },
+  "legales": {
+    "etiqueta": "Información legal",
+    "terminos": "Términos y condiciones",
+    "privacidad": "Política de privacidad",
+    "actualizado": "Última actualización: {fecha}.",
+    "quienVende": "Quién vende",
+    "responsable": "Responsable de los datos",
+    "nombre": "Nombre",
+    "cuit": "CUIT o CUIL",
+    "domicilio": "Domicilio",
+    "ciudad": "Bahía Blanca, Argentina",
+    "horario": "Atención"
+  },
+  "arrepentimiento": {
+    "titulo": "Botón de arrepentimiento",
+    "texto": "Si te arrepentiste de una compra, pedí acá la devolución. Tenés 10 días corridos, siempre que no hayas abierto ni descargado lo que compraste.",
+    "falla": "Si el problema es que algo no funciona, escribime por WhatsApp: eso se soluciona aunque ya lo hayas abierto.",
+    "verPolitica": "Ver la política de devoluciones",
+    "email": "El email con el que compraste",
+    "numero": "Número de compra (opcional)",
+    "numeroAyuda": "Está en «Mis compras». Si no lo sabés, dejalo vacío.",
+    "enviar": "Pedir la devolución",
+    "enviando": "Enviando…",
+    "listo": "Recibí tu pedido",
+    "codigo": "Tu código es:",
+    "listoTexto": "Guardalo. Te respondo por email dentro de las 24 horas.",
+    "errorEmail": "Revisá el email, parece que le falta algo.",
+    "errorNumero": "El número de compra lleva solo números. Si no lo sabés, dejalo vacío.",
+    "error": "No se pudo enviar. Escribime por WhatsApp y lo resolvemos.",
+    "datos": "Uso estos datos solo para atender tu pedido."
   }
 }

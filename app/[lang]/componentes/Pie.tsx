@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { FACEBOOK_URL, INSTAGRAM_URL } from "@/lib/config";
 import type { Idioma } from "@/lib/idiomas";
 import type { Diccionario } from "../diccionarios";
@@ -34,6 +35,36 @@ export function Pie({ idioma, dic }: { idioma: Idioma; dic: Diccionario }) {
 
         <SelectorIdioma actual={idioma} etiqueta={dic.nav.idioma} />
       </div>
+
+      <nav
+        aria-label={dic.legales.etiqueta}
+        className="mx-auto mt-8 flex max-w-6xl flex-col gap-4 px-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6"
+      >
+        {/* El nombre y que se destaque del resto los pide la Disposición 954/2025: no cambiarlos. */}
+        <Link
+          href={`/${idioma}/arrepentimiento`}
+          className="inline-flex min-h-12 items-center self-start rounded-full border-2 border-chocolate px-5 font-medium hover:bg-chocolate hover:text-hilo"
+        >
+          <span>
+            <span lang="es">BOTÓN DE ARREPENTIMIENTO</span>
+            {idioma !== "es" && ` (${dic.arrepentimiento.titulo})`}
+          </span>
+        </Link>
+        <ul className="flex flex-col sm:-mx-3 sm:flex-row sm:flex-wrap sm:gap-x-2">
+          {[
+            { href: `/${idioma}/terminos`, texto: dic.legales.terminos },
+            { href: `/${idioma}/privacidad`, texto: dic.legales.privacidad },
+            // Nombre exacto que pide la Resolución 271/2020.
+            { href: `/${idioma}/terminos`, texto: "Contratos de adhesión - Ley N° 24.240 de Defensa del Consumidor", lang: "es" },
+          ].map((l) => (
+            <li key={l.texto}>
+              <Link href={l.href} lang={l.lang} className="inline-flex min-h-11 items-center underline decoration-rosa decoration-2 underline-offset-4 sm:px-3">
+                {l.texto}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </footer>
   );
 }

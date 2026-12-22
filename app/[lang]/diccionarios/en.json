@@ -143,7 +143,9 @@
     "confirmadaTexto": "I'll write to you when there's something new.",
     "linkVencido": "This link doesn't work",
     "linkVencidoTexto": "It may be incomplete, or you may have already unsubscribed. Leave your email again on the home page.",
-    "irInicio": "Go to the home page"
+    "irInicio": "Go to the home page",
+    "datos": "I only use your email to send you news.",
+    "datosLink": "Privacy policy"
   },
   "pie": {
     "lugar": "Bahía Blanca, Argentina",
@@ -205,7 +207,12 @@
     "dudas": "Questions about paying? Message me on",
     "avisarAyudaPaypal": "Tell me the name or email on your PayPal account, so I can find your payment quickly. Optional.",
     "abrirPaypal": "Pay {monto} with PayPal",
-    "copiarLink": "Copy link"
+    "copiarLink": "Copy link",
+    "acepto": "I have read and accept the",
+    "aceptoLink": "terms and conditions",
+    "aceptoDevolucion": "I want access as soon as the payment is confirmed and I understand that, once I open or download what I bought, I can't get a refund for changing my mind.",
+    "antesDeAbrir": "If you changed your mind, ask for your refund before opening it: once opened, it's no longer possible.",
+    "arrepentirme": "Ask for a refund"
   },
   "emails": {
     "compraAsunto": "Your purchase is confirmed: {titulo}",
@@ -223,5 +230,36 @@
     "novedadBoton": "Visit the site",
     "novedadPie": "Por Amor al Arte, Bahía Blanca, Argentina. You're getting this email because you subscribed to news on the site.",
     "novedadBaja": "I don't want to get these emails anymore"
+  },
+  "legales": {
+    "etiqueta": "Legal information",
+    "terminos": "Terms and conditions",
+    "privacidad": "Privacy policy",
+    "actualizado": "Last updated: {fecha}.",
+    "quienVende": "Who is selling",
+    "responsable": "Who is responsible for the data",
+    "nombre": "Name",
+    "cuit": "Tax ID (CUIT/CUIL)",
+    "domicilio": "Address",
+    "ciudad": "Bahía Blanca, Argentina",
+    "horario": "Hours"
+  },
+  "arrepentimiento": {
+    "titulo": "Cancel a purchase",
+    "texto": "If you changed your mind about a purchase, ask for your refund here. You have 10 calendar days, as long as you haven't opened or downloaded what you bought.",
+    "falla": "If the problem is that something doesn't work, write to me on WhatsApp: that gets solved even if you have already opened it.",
+    "verPolitica": "See the refund policy",
+    "email": "The email you bought with",
+    "numero": "Order number (optional)",
+    "numeroAyuda": "It's under “My purchases”. If you don't know it, leave it empty.",
+    "enviar": "Ask for a refund",
+    "enviando": "Sending…",
+    "listo": "I got your request",
+    "codigo": "Your code is:",
+    "listoTexto": "Keep it. I'll reply by email within 24 hours.",
+    "errorEmail": "Check the email, something seems to be missing.",
+    "errorNumero": "The order number only has digits. If you don't know it, leave it empty.",
+    "error": "It couldn't be sent. Write to me on WhatsApp and we'll sort it out.",
+    "datos": "I only use this data to handle your request."
   }
 }

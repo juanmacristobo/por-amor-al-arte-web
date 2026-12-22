@@ -2,6 +2,7 @@ import Link from "next/link";
 import { count, eq } from "drizzle-orm";
 import { compras, horarios, productos } from "@/db/esquema";
 import { asegurarAdmin } from "@/lib/admin";
+import { contarArrepentimientos } from "@/lib/arrepentimientos";
 import { getDB } from "@/lib/db";
 import { estadoInstagram } from "@/lib/instagram";
 import { idiomaActual } from "../diccionarios";
@@ -22,6 +23,7 @@ export default async function InicioPanel() {
   ]);
 
   const instagram = await estadoInstagram(db);
+  const arrepentidas = await contarArrepentimientos();
 
   const base = `/${idioma}/admin`;
   const resumen = [
@@ -50,6 +52,19 @@ export default async function InicioPanel() {
         </span>
         <span className="shrink-0 font-semibold underline underline-offset-4">Ver pagos</span>
       </Link>
+
+      {arrepentidas > 0 && (
+        <Link
+          href={`${base}/pagos#arrepentimientos`}
+          className="mt-3 flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border-2 border-red-500 bg-red-50 px-5 py-4"
+        >
+          <span className="text-lg font-medium">
+            {arrepentidas === 1 ? "Hay 1 pedido de arrepentimiento." : `Hay ${arrepentidas} pedidos de arrepentimiento.`} Respondé
+            dentro de las 24 horas.
+          </span>
+          <span className="shrink-0 font-semibold underline underline-offset-4">Ver pedidos</span>
+        </Link>
+      )}
 
       {instagram.necesitaAtencion && (
         <Link

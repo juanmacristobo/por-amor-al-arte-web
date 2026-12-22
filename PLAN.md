@@ -220,7 +220,13 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - `compras.visto_en` y `compras.descargado_en`: primera vez que la clienta abrió y descargó lo que compró. Se ven en "Pagos" y sirven como prueba de entrega ante un reclamo. Mencionarlo en la política de privacidad (Etapa 12).
 
 ### Etapa 12: legales y lanzamiento
-- Términos y condiciones, política de privacidad, botón de arrepentimiento (Resolución 424/2020) y aviso de cookies si hace falta.
+- **Hecho (2026-12-22), como borrador para que lo revise un profesional:** `/terminos`, `/privacidad` y `/arrepentimiento`, en los tres idiomas (textos en `lib/legales/`). Si cambian los términos, cambiar `VERSION_TERMINOS`: cada compra guarda la versión que aceptó.
+- **Devoluciones (decisión de Juanma y su mamá):** no hay reembolsos si el producto se entregó bien. Excepciones que exige la ley: se arrepiente dentro de los 10 días corridos y no lo abrió ni descargó, o el producto tiene una falla. La admin igual puede reembolsar cuando quiera.
+- Botón de arrepentimiento: lo rige la Disposición 954/2025 (reemplazó a la Resolución 424/2020) y la complementa la 3/2026. No puede pedir cuenta, da un código al instante y hay que responder en 24 horas. Los pedidos se ven en "Pagos", con lo que corresponde según la política.
+- Los términos se aceptan con una casilla al comprar: navegar no es aceptar (Disposición 377/2026).
+- Sin aviso de cookies: el sitio solo usa las de sesión.
+- **Falta, para consultar con un profesional:** nombre, CUIT/CUIL, email y horario de atención en Ajustes; qué domicilio publicar (la norma pide uno y la dirección de la casa no se publica); "Precio sin impuestos nacionales" (Resolución 4/2025); Data Fiscal (Formulario 960); inscripción de la base de datos en la AAIP (gratis, por TAD).
+- Claves de producción de Clerk (necesitan el dominio) y borrar los productos de prueba.
 - Cargar la cuenta de PayPal en Ajustes, revisar los textos y hacer una compra real de prueba por cada método.
 
 ## 6. Tareas fuera del código (en paralelo)

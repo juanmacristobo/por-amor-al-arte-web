@@ -10,6 +10,7 @@ import { leerAjustes } from "@/lib/ajustes";
 import { compraPendiente, urlProducto } from "@/lib/compras";
 import { getDB } from "@/lib/db";
 import { esIdioma, IDIOMA_BASE } from "@/lib/idiomas";
+import { VERSION_TERMINOS } from "@/lib/legales/tipos";
 
 // Todo se decide en el servidor: el monto sale de la base, nunca del formulario.
 
@@ -21,7 +22,8 @@ export async function iniciarCompra(datos: FormData) {
   const metodo = elegido === "efectivo" || elegido === "paypal" ? elegido : "transferencia";
 
   const usuario = await usuarioActual();
-  if (!usuario) redirect(`/${idioma}/comprar/${slug}`);
+  // Sin aceptar los términos no hay compra (la casilla es obligatoria también en el formulario).
+  if (!usuario || datos.get("acepto") !== "si") redirect(`/${idioma}/comprar/${encodeURIComponent(slug)}`);
 
   const db = await getDB();
   const [producto] = await db
@@ -52,6 +54,7 @@ export async function iniciarCompra(datos: FormData) {
         metodo,
         idioma,
         moneda,
+        terminosVersion: VERSION_TERMINOS,
         // Si no cambia de moneda, se respeta el precio que ya vio.
         montoCentavos: pendiente.moneda === moneda ? pendiente.montoCentavos : precio,
       })
@@ -68,6 +71,7 @@ export async function iniciarCompra(datos: FormData) {
         montoCentavos: precio,
         moneda,
         idioma,
+        terminosVersion: VERSION_TERMINOS,
       })
       .returning({ id: compras.id });
     id = nueva.id;

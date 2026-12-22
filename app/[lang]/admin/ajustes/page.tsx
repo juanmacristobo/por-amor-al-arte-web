@@ -17,7 +17,7 @@ export default async function PaginaAjustes() {
       <p className="mt-3 max-w-prose">
         Datos generales del sitio y los datos para cobrar.
       </p>
-      <FormAjustes whatsapp={ajustes.whatsapp} alias={ajustes.alias} titular={ajustes.titular} cbu={ajustes.cbu} paypal={ajustes.paypal} />
+      <FormAjustes ajustes={ajustes} />
 
       <div id="instagram" className="mt-10 scroll-mt-24 border-t-2 border-crema pt-6">
         <h2 className="text-2xl font-semibold">Instagram</h2>

@@ -1,14 +1,26 @@
 "use client";
 
 import { useActionState } from "react";
+import type { Ajustes } from "@/lib/ajustes";
 import { guardarAjustesAccion, type EstadoAjustes } from "./acciones";
 
 const campo =
   "mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate";
 
-type Valores = { whatsapp: string; alias: string; titular: string; cbu: string; paypal: string };
+const LEGALES = [
+  { id: "legalNombre", etiqueta: "Nombre y apellido", ayuda: "Quien vende, como figura en el DNI." },
+  { id: "legalCuit", etiqueta: "CUIT o CUIL", ayuda: "11 números." },
+  {
+    id: "legalDomicilio",
+    etiqueta: "Domicilio para reclamos",
+    ayuda: "Lo va a ver todo el mundo: no pongas la dirección de tu casa sin consultarlo antes. Vacío, se muestra solo «Bahía Blanca, Argentina».",
+  },
+  { id: "legalEmail", etiqueta: "Email para consultas", ayuda: "Lo va a ver todo el mundo." },
+  { id: "legalHorario", etiqueta: "Horario de atención", ayuda: "Por ejemplo: lunes a viernes de 9 a 17." },
+] as const;
 
-export function FormAjustes({ whatsapp, alias, titular, cbu, paypal }: Valores) {
+export function FormAjustes({ ajustes }: { ajustes: Ajustes }) {
+  const { whatsapp, alias, titular, cbu, paypal } = ajustes;
   const [estado, accion, guardando] = useActionState<EstadoAjustes, FormData>(guardarAjustesAccion, null);
 
   return (
@@ -79,6 +91,34 @@ export function FormAjustes({ whatsapp, alias, titular, cbu, paypal }: Valores) 
           aria-describedby="ayuda-paypal"
           className={campo}
         />
+      </fieldset>
+
+      <fieldset className="space-y-6 border-t-2 border-crema pt-6">
+        <legend className="pt-6 text-2xl font-semibold">Datos de quien vende</legend>
+        <p className="text-chocolate-suave">
+          Se muestran en los términos y en la política de privacidad. La ley pide que quien vende por internet se
+          identifique.
+        </p>
+        {LEGALES.map(({ id, etiqueta, ayuda }) => (
+          <div key={id}>
+            <label htmlFor={id} className="block font-medium">
+              {etiqueta}
+            </label>
+            <p id={`ayuda-${id}`} className="mt-1 text-chocolate-suave">
+              {ayuda}
+            </p>
+            <input
+              id={id}
+              name={id}
+              type={id === "legalEmail" ? "email" : "text"}
+              inputMode={id === "legalCuit" ? "numeric" : undefined}
+              autoComplete="off"
+              defaultValue={ajustes[id]}
+              aria-describedby={`ayuda-${id}`}
+              className={campo}
+            />
+          </div>
+        ))}
       </fieldset>
 
       <div className="flex flex-wrap items-center gap-4">

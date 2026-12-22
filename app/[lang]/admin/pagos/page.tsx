@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { asegurarAdmin } from "@/lib/admin";
+import { arrepentimientosPendientes } from "@/lib/arrepentimientos";
 import { comprasPanel, formatearFecha, type CompraConProducto } from "@/lib/compras";
 import { formatearPrecio } from "@/lib/formato";
 import { idiomaActual } from "../../diccionarios";
 import { BotonConfirmar } from "../BotonConfirmar";
+import { Arrepentimientos } from "./Arrepentimientos";
 import { confirmarPago, devolverAcceso, marcarReembolsada, rechazarPago } from "./acciones";
 
 const METODO = { transferencia: "Transferencia", efectivo: "Efectivo", paypal: "PayPal", gratis: "Gratis" } as const;
@@ -24,6 +26,7 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
   const pedido = (await searchParams).buscar;
   const buscar = (typeof pedido === "string" ? pedido : "").trim().slice(0, 120);
   const { pendientes, resueltas } = await comprasPanel(buscar);
+  const pedidos = await arrepentimientosPendientes();
   const url = `/${idioma}/admin/pagos`;
 
   return (
@@ -35,6 +38,8 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
           compró al instante. Si no llegó, «Rechazar».
         </p>
       </div>
+
+      <Arrepentimientos pedidos={pedidos} url={url} />
 
       <div>
         <h2 className="text-2xl font-semibold">Esperando tu confirmación</h2>
@@ -76,7 +81,9 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
       </div>
 
       <div>
-        <h2 className="text-2xl font-semibold">Historial</h2>
+        <h2 id="historial" className="scroll-mt-24 text-2xl font-semibold">
+          Historial
+        </h2>
         <p className="mt-2 max-w-prose">
           ¿Devolviste la plata de una compra? Buscala y tocá «Marcar como reembolsado» para quitarle el acceso.
         </p>

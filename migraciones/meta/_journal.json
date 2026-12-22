@@ -50,6 +50,13 @@
       "when": 1797979253781,
       "tag": "0006_quitar_paypal_api",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1797981344130,
+      "tag": "0007_legales",
+      "breakpoints": true
     }
   ]
 }
