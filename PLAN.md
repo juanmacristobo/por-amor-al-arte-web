@@ -206,7 +206,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 
 ### Etapa 10: Instagram
 - Conectar la cuenta con la app de Meta, guardar el token y refrescar los posteos con Cron, y avisar por email si falla.
-- Código hecho (2026-12-22). Falta crear la app en Meta y pegar el token en Panel → Ajustes → Instagram. Hasta entonces la home muestra 4 posteos fijos.
+- **Terminada (2026-12-22).** La cuenta @poramoralartebb está conectada y la home muestra sus 4 últimos posteos. El aviso por email empieza a funcionar con la Etapa 9 (Resend) y con el "Email para avisos" cargado en Ajustes.
   - `lib/instagram.ts` hace todo; `worker.ts` es la entrada del Worker (sitio de OpenNext + tarea programada, cada 6 horas, en `wrangler.jsonc`).
   - El token vive en la tabla `ajustes` para poder cambiarlo desde el panel. Es un token de "usuario del sistema" y no vence. Las fotos se copian a R2 (`instagram/`), porque las direcciones de Instagram vencen.
   - App de Meta: "Por Amor al Arte Web", con *API setup with Unified login* (el login con Instagram ya no existe para apps nuevas) y expiración *Never*. Permisos: solo `instagram_basic` y `instagram_manage_messages`, que Meta exige; el sitio solo lee posteos.
