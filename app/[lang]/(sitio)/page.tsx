@@ -173,7 +173,7 @@ export default async function Inicio() {
             className="object-cover object-[50%_65%]"
           />
         </div>
-        <div className="grid place-items-center bg-oliva-hondo px-4 py-14 text-hilo sm:px-10">
+        <div className="sobre-oscuro grid place-items-center bg-oliva-hondo px-4 py-14 text-hilo sm:px-10">
           <div className="w-full max-w-[36rem] text-center">
             <Encabezado id="t-clases" titulo={dic.clases.titulo} bajada={dic.clases.bajada} />
             {horarios.length === 0 ? (
@@ -195,7 +195,7 @@ export default async function Inicio() {
                         {dic.clases.lugares[h.lugar]}
                         <span
                           className={
-                            "ml-3 inline-block rounded-full px-2.5 text-base text-musgo " +
+                            "ml-3 inline-block rounded-full px-2.5 text-base text-musgo text-shadow-none " +
                             (h.hayCupo ? "bg-salvia" : "bg-arena")
                           }
                         >
@@ -220,7 +220,7 @@ export default async function Inicio() {
               href={enlaceWhatsApp(whatsapp, dic.clases.mensaje)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-hilo px-6 text-lg font-medium text-musgo hover:bg-rosa"
+              className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-hilo px-6 text-lg font-medium text-musgo text-shadow-none hover:bg-rosa"
             >
               <LogoRed red="whatsapp" className="size-5" />
               {dic.clases.consultar}

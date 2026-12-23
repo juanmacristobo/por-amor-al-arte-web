@@ -69,13 +69,24 @@ button {
 
 /*
   La letra manuscrita de los títulos. Es de trazo muy fino: el borde del mismo color
-  la engrosa apenas para que se lea bien sobre los fondos de color.
+  la engrosa apenas para que se lea bien sobre los fondos de color. La sombra es un halo
+  difuminado que la despega del fondo; va en "em" para que acompañe el tamaño de la letra.
 */
 .letra {
   font-family: var(--font-letra);
   font-weight: 400;
   line-height: 1.15;
   -webkit-text-stroke: 0.022em currentColor;
+  text-shadow: 0 0.03em 0.26em rgb(63 65 37 / 0.5);
+}
+
+/* El texto claro sobre un bloque oscuro: sombra corta hacia abajo. Se hereda, así que lo que
+   tenga fondo propio adentro del bloque (botones, etiquetas) lleva "text-shadow-none". */
+.sobre-oscuro {
+  text-shadow: 0 0.09em 0.12em rgb(0 0 0 / 0.45);
+}
+.sobre-oscuro .letra {
+  text-shadow: 0 0.04em 0.2em rgb(0 0 0 / 0.55);
 }
 
 /*
