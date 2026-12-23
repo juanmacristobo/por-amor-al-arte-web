@@ -263,5 +263,35 @@
     "error": "No se pudo enviar. Escribinos por WhatsApp.",
     "datos": "Usamos estos datos solo para gestionar tu solicitud.",
     "contacto": "Si necesitás comunicarte, escribí o llamá por WhatsApp:"
+  },
+  "errores": {
+    "noExiste": {
+      "titulo": "Esta página no existe",
+      "texto": "Puede que el link esté mal escrito o que sea de una página que ya no está."
+    },
+    "patron": {
+      "titulo": "Este patrón no está disponible",
+      "texto": "Puede que el link esté incompleto o que el patrón ya no esté publicado. Si lo compraste, escribime por WhatsApp."
+    },
+    "curso": {
+      "titulo": "Este curso no está disponible",
+      "texto": "Puede que el link esté incompleto o que el curso ya no esté publicado. Si lo compraste, escribime por WhatsApp."
+    },
+    "clase": {
+      "titulo": "Esta clase no está disponible",
+      "texto": "Puede que el link esté incompleto o que la clase haya cambiado. Entrá al curso y buscala en la lista de clases."
+    },
+    "producto": {
+      "titulo": "Esto no está a la venta",
+      "texto": "Puede que el link esté incompleto o que haya dejado de venderse."
+    },
+    "compra": {
+      "titulo": "No encontramos esa compra",
+      "texto": "Fijate que el número esté bien y que hayas entrado con la cuenta que usaste para comprar."
+    },
+    "sinSesion": {
+      "titulo": "Iniciá sesión para ver la compra",
+      "texto": "Entrá con la misma cuenta que usaste para comprar."
+    }
   }
 }

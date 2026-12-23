@@ -11,11 +11,14 @@ export default async function LayoutSitio({ children }: { children: React.ReactN
   const { whatsapp } = await leerAjustes();
 
   return (
-    <>
+    // En las páginas cortas el contenido se estira y el pie queda al fondo de la pantalla.
+    <div className="flex min-h-dvh flex-col">
       <Encabezado idioma={idioma} dic={dic} />
-      <div id="contenido">{children}</div>
+      <div id="contenido" className="flex-1">
+        {children}
+      </div>
       <Pie idioma={idioma} dic={dic} />
       <BotonWhatsApp numero={whatsapp} etiqueta={dic.whatsapp.etiqueta} mensaje={dic.whatsapp.mensaje} />
-    </>
+    </div>
   );
 }

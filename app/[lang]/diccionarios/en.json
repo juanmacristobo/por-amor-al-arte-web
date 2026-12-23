@@ -263,5 +263,35 @@
     "error": "It couldn't be sent. Write to us on WhatsApp.",
     "datos": "We only use this data to handle your request.",
     "contacto": "If you need to get in touch, write or call on WhatsApp:"
+  },
+  "errores": {
+    "noExiste": {
+      "titulo": "This page doesn't exist",
+      "texto": "The link may be mistyped, or it may be for a page that's no longer here."
+    },
+    "patron": {
+      "titulo": "This pattern isn't available",
+      "texto": "The link may be incomplete, or the pattern may no longer be published. If you bought it, message me on WhatsApp."
+    },
+    "curso": {
+      "titulo": "This course isn't available",
+      "texto": "The link may be incomplete, or the course may no longer be published. If you bought it, message me on WhatsApp."
+    },
+    "clase": {
+      "titulo": "This lesson isn't available",
+      "texto": "The link may be incomplete, or the lesson may have changed. Open the course and look for it in the list of lessons."
+    },
+    "producto": {
+      "titulo": "This isn't for sale",
+      "texto": "The link may be incomplete, or it may no longer be sold."
+    },
+    "compra": {
+      "titulo": "We couldn't find that purchase",
+      "texto": "Check that the number is right and that you're signed in with the account you used to buy."
+    },
+    "sinSesion": {
+      "titulo": "Sign in to see the purchase",
+      "texto": "Use the same account you used to buy."
+    }
   }
 }

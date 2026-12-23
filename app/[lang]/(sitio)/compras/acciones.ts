@@ -30,7 +30,8 @@ export async function iniciarCompra(datos: FormData) {
     .select()
     .from(productos)
     .where(and(eq(productos.slug, slug), eq(productos.estado, "publicado")));
-  if (!producto || producto.gratis || producto.precioArsCentavos === null) redirect(`/${idioma}`);
+  // La página de compra explica que ya no está a la venta.
+  if (!producto || producto.gratis || producto.precioArsCentavos === null) redirect(`/${idioma}/comprar/${encodeURIComponent(slug)}`);
 
   // Si ya lo tiene (o es la admin), no hay nada que comprar.
   const acceso = await accesoA(producto);

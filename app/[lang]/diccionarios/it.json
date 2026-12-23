@@ -263,5 +263,35 @@
     "error": "Non è stato possibile inviarla. Scrivici su WhatsApp.",
     "datos": "Usiamo questi dati solo per gestire la tua richiesta.",
     "contacto": "Se hai bisogno di contattarci, scrivi o chiama su WhatsApp:"
+  },
+  "errores": {
+    "noExiste": {
+      "titulo": "Questa pagina non esiste",
+      "texto": "Forse il link è scritto male o porta a una pagina che non c'è più."
+    },
+    "patron": {
+      "titulo": "Questo schema non è disponibile",
+      "texto": "Forse il link è incompleto o lo schema non è più pubblicato. Se l'hai comprato, scrivimi su WhatsApp."
+    },
+    "curso": {
+      "titulo": "Questo corso non è disponibile",
+      "texto": "Forse il link è incompleto o il corso non è più pubblicato. Se l'hai comprato, scrivimi su WhatsApp."
+    },
+    "clase": {
+      "titulo": "Questa lezione non è disponibile",
+      "texto": "Forse il link è incompleto o la lezione è cambiata. Apri il corso e cercala nell'elenco delle lezioni."
+    },
+    "producto": {
+      "titulo": "Questo articolo non è in vendita",
+      "texto": "Forse il link è incompleto o non è più in vendita."
+    },
+    "compra": {
+      "titulo": "Non abbiamo trovato questo acquisto",
+      "texto": "Controlla che il numero sia giusto e di aver effettuato l'accesso con l'account che hai usato per comprare."
+    },
+    "sinSesion": {
+      "titulo": "Accedi per vedere l'acquisto",
+      "texto": "Usa lo stesso account con cui hai comprato."
+    }
   }
 }

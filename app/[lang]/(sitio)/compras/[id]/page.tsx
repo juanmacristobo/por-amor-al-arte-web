@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
+import { SignInButton } from "@clerk/nextjs";
 import { esAdmin, usuarioActual } from "@/lib/admin";
 import { leerAjustes } from "@/lib/ajustes";
 import { leerCompra, urlProducto } from "@/lib/compras";
@@ -9,6 +10,7 @@ import { completar, formatearPrecio } from "@/lib/formato";
 import { enlacePaypal } from "@/lib/paypal";
 import { getDiccionario, idiomaActual } from "../../../diccionarios";
 import { CopiarTexto } from "../../../componentes/CopiarTexto";
+import { PantallaAviso, botonPrincipal } from "../../../componentes/PantallaAviso";
 import { avisarPago } from "../acciones";
 import { AvisoAntesDeAbrir } from "./AvisoAntesDeAbrir";
 
@@ -29,7 +31,16 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
   if (!Number.isInteger(id)) notFound();
 
   const usuario = await usuarioActual();
-  if (!usuario) redirect(`/${idioma}`);
+  // Sin sesión se pide entrar sea cual sea el número, sin decir si esa compra existe.
+  if (!usuario) {
+    return (
+      <PantallaAviso titulo={dic.errores.sinSesion.titulo} texto={dic.errores.sinSesion.texto}>
+        <SignInButton mode="modal" forceRedirectUrl={`/${idioma}/compras/${id}`}>
+          <button className={botonPrincipal}>{t.entrar}</button>
+        </SignInButton>
+      </PantallaAviso>
+    );
+  }
   const compra = await leerCompra(id, idioma);
   // Cada clienta ve solo sus compras (la admin puede ver todas).
   if (!compra || (compra.usuarioId !== usuario.id && !(await esAdmin()))) notFound();
@@ -56,7 +67,7 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
   );
 
   return (
-    <main className="mx-auto max-w-xl px-4 py-10 sm:px-6 sm:py-14">
+    <main className="mx-auto max-w-xl px-4 py-10 sm:px-6 sm:py-14 lg:py-6">
       <Link
         href={`/${idioma}/compras`}
         className="inline-flex min-h-11 items-center underline decoration-rosa decoration-2 underline-offset-4"
@@ -64,12 +75,12 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
         {t.misCompras}
       </Link>
 
-      <h1 className="mt-4 text-4xl font-medium">{numero}</h1>
-      <p className="mt-3">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 lg:mt-2">
+        <h1 className="text-4xl font-medium">{numero}</h1>
         <span className={`inline-block rounded-full px-3 py-1 font-medium ${ESTILO_ESTADO[compra.estado]}`}>
           {t.estados[compra.estado]}
         </span>
-      </p>
+      </div>
 
       <dl className="mt-6 divide-y divide-dashed divide-chocolate/30 border-y border-dashed border-chocolate/30">
         <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
