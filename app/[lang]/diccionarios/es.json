@@ -95,7 +95,7 @@
     "consultar": "Consultar por WhatsApp",
     "mensaje": "Hola María Silvina, quiero consultar por las clases presenciales.",
     "lugares": {
-      "oveja_reina": "En Oveja Reina",
+      "oveja_reina": "Oveja Reina - Corrientes 427",
       "zona_terrada": "Zona Terrada 2500"
     },
     "dias": {
@@ -107,6 +107,7 @@
       "sabado": "Sábado"
     },
     "mensajeClase": "Hola María Silvina, quiero consultar por la clase del {dia} a las {hora} en {lugar}.",
+    "mensajeClaseOveja": "Hola, quiero consultar por la clase de tejido de María Silvina del {dia} a las {hora} en {lugar}.",
     "consultarClase": "Consultar",
     "sinHorarios": "Por ahora no hay horarios publicados. Escribime por WhatsApp y te cuento cuándo arranca el próximo grupo.",
     "lugaresMensaje": {

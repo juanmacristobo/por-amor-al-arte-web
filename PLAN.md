@@ -24,7 +24,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Datos del patrón | Dificultad, materiales, aguja, medidas, categoría. Editables más adelante (no cerrar el modelo). |
 | Videos | YouTube "no listado". Se acepta que alguien con el link lo pueda compartir. |
 | Cursos | Solo grabados, organizados en módulos y clases. No hay clases en vivo. |
-| Clases presenciales | La mamá carga horarios y marca si hay cupo. Lugar: "Oveja Reina" o "Zona Terrada 2500" (nunca la dirección exacta). Para anotarse: botón a WhatsApp, sin reserva en la web. |
+| Clases presenciales | La mamá carga horarios y marca si hay cupo. Lugar: "Oveja Reina - Corrientes 427" o "Zona Terrada 2500" (nunca la dirección exacta de la casa). Para anotarse: botón a WhatsApp, sin reserva en la web; las de Oveja Reina van al número de ese lugar. |
 | Membresía | No, por ahora. |
 | Hosting | Cloudflare Workers con el adaptador OpenNext. No Vercel: el plan gratis no permite uso comercial. |
 | Dominio | **`poramoralartebb.com`** (igual al Instagram), para llegar también al público de afuera. Se compra en la Etapa 9. |

@@ -95,7 +95,7 @@
     "consultar": "Chiedi su WhatsApp",
     "mensaje": "Ciao María Silvina, vorrei informazioni sulle lezioni in presenza.",
     "lugares": {
-      "oveja_reina": "Da Oveja Reina",
+      "oveja_reina": "Oveja Reina - Corrientes 427",
       "zona_terrada": "Zona Terrada 2500"
     },
     "dias": {
@@ -107,6 +107,7 @@
       "sabado": "Sabato"
     },
     "mensajeClase": "Ciao María Silvina, vorrei informazioni sulla lezione del {dia} alle {hora} a {lugar}.",
+    "mensajeClaseOveja": "Ciao, vorrei informazioni sulla lezione di uncinetto e maglia di María Silvina del {dia} alle {hora} a {lugar}.",
     "consultarClase": "Chiedi",
     "sinHorarios": "Per ora non ci sono orari pubblicati. Scrivimi su WhatsApp e ti dico quando parte il prossimo gruppo.",
     "lugaresMensaje": {

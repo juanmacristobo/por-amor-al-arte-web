@@ -9,6 +9,9 @@ export const TIKTOK_URL = "https://www.tiktok.com/@poramoralartebb";
 // WhatsApp de María Silvina (+54 9 291 575-2738) en el formato de wa.me: sin "+" ni espacios.
 export const WHATSAPP_NUMERO = "5492915752738";
 
+// WhatsApp de Oveja Reina (+54 9 291 507-1892): ahí se consulta por las clases que se dan en ese lugar.
+export const WHATSAPP_OVEJA_REINA = "5492915071892";
+
 export function enlaceWhatsApp(numero: string, mensaje: string): string {
   return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
 }

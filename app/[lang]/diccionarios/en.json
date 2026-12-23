@@ -95,7 +95,7 @@
     "consultar": "Ask on WhatsApp",
     "mensaje": "Hi María Silvina, I'd like to ask about your in-person classes.",
     "lugares": {
-      "oveja_reina": "At Oveja Reina",
+      "oveja_reina": "Oveja Reina - Corrientes 427",
       "zona_terrada": "Terrada 2500 area"
     },
     "dias": {
@@ -107,6 +107,7 @@
       "sabado": "Saturday"
     },
     "mensajeClase": "Hi María Silvina, I'd like to ask about the {dia} class at {hora} at {lugar}.",
+    "mensajeClaseOveja": "Hi, I'd like to ask about María Silvina's crochet and knitting class on {dia} at {hora} at {lugar}.",
     "consultarClase": "Ask",
     "sinHorarios": "There are no classes scheduled right now. Message me on WhatsApp and I'll let you know when the next group starts.",
     "lugaresMensaje": {

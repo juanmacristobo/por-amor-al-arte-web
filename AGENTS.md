@@ -51,7 +51,7 @@ Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigrav
 - **Dispositivos:** se diseña primero para celular, pero el sitio público y el panel tienen que funcionar bien en celular, tablet y PC. Nada puede depender solo del tacto ni solo del mouse.
 - El panel tiene que poder usarse con el dedo: objetivos de toque de al menos 44 px, formularios en una columna e inputs con `font-size` de al menos 16 px (si no, Safari hace zoom). Respetá `env(safe-area-inset-*)`.
 - Los textos de interfaz salen de los diccionarios de idioma (`es`, `en`, `it`). El español es el idioma base: si falta una traducción de contenido, se muestra en español.
-- Los lugares de las clases presenciales son "Oveja Reina" o "Zona Terrada 2500". **Nunca se publica la dirección exacta de la casa.**
+- Los lugares de las clases presenciales son "Oveja Reina - Corrientes 427" (se consulta al WhatsApp de ese lugar, `WHATSAPP_OVEJA_REINA` en `lib/config.ts`) o "Zona Terrada 2500". **Nunca se publica la dirección exacta de la casa.**
 
 ## Seguridad y plata (no negociable)
 

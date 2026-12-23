@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { INSTAGRAM_URL, enlaceWhatsApp } from "@/lib/config";
+import { INSTAGRAM_URL, WHATSAPP_OVEJA_REINA, enlaceWhatsApp } from "@/lib/config";
 import { leerAjustes } from "@/lib/ajustes";
 import { POSTEOS_DEMO } from "@/lib/contenido-demo";
 import { listarCursosPublicos } from "@/lib/cursos";
@@ -37,14 +37,17 @@ export default async function Inicio() {
       ? guardados.map((p) => ({ url: p.url, foto: urlFoto(p.id), alt: p.texto }))
       : POSTEOS_DEMO.map((p) => ({ url: p.url, foto: p.foto, alt: p.alt[idioma] }));
 
-  // "Hola María Silvina, quiero consultar por la clase del martes a las 14:00 en Oveja Reina."
-  const mensajeClase = (h: Horario) => {
+  // "Hola María Silvina, quiero consultar por la clase del lunes a las 9:30 en la zona de Terrada 2500."
+  // Las clases en Oveja Reina se consultan al WhatsApp de ese lugar, y el mensaje aclara de quién son.
+  const enlaceClase = (h: Horario) => {
+    const enOveja = h.lugar === "oveja_reina";
     const dia = dic.clases.dias[h.dia];
-    return completar(dic.clases.mensajeClase, {
+    const mensaje = completar(enOveja ? dic.clases.mensajeClaseOveja : dic.clases.mensajeClase, {
       dia: idioma === "en" ? dia : dia.toLocaleLowerCase(idioma),
       hora: h.hora,
       lugar: dic.clases.lugaresMensaje[h.lugar],
     });
+    return enlaceWhatsApp(enOveja ? WHATSAPP_OVEJA_REINA : whatsapp, mensaje);
   };
 
   return (
@@ -191,11 +194,11 @@ export default async function Inicio() {
                       <p className="text-xl font-medium">
                         {dic.clases.dias[h.dia]} {h.hora}
                       </p>
-                      <p>
+                      <p className="flex flex-wrap items-center gap-x-3">
                         {dic.clases.lugares[h.lugar]}
                         <span
                           className={
-                            "ml-3 inline-block rounded-full px-2.5 text-base text-musgo text-shadow-none " +
+                            "rounded-full px-2.5 text-base text-musgo text-shadow-none " +
                             (h.hayCupo ? "bg-salvia" : "bg-arena")
                           }
                         >
@@ -204,7 +207,7 @@ export default async function Inicio() {
                       </p>
                     </div>
                     <a
-                      href={enlaceWhatsApp(whatsapp, mensajeClase(h))}
+                      href={enlaceClase(h)}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${dic.clases.consultarClase}: ${dic.clases.dias[h.dia]} ${h.hora}, ${dic.clases.lugares[h.lugar]}`}
