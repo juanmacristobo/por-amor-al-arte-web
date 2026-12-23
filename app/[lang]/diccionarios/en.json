@@ -14,11 +14,13 @@
     "entrar": "Sign in",
     "panel": "Admin",
     "idioma": "Language",
-    "misCompras": "My purchases"
+    "misCompras": "My purchases",
+    "comoComprar": "How to buy"
   },
   "hero": {
-    "titulo": "Crochet and knitting, explained stitch by stitch",
-    "texto": "I'm María Silvina and I teach knitting and crochet in Bahía Blanca, Argentina. Here you'll find my patterns, my recorded courses and my class schedule.",
+    "titulo": "Por Amor al Arte",
+    "frase": "is the space we created to crochet and knit calmly, by hand and from the heart.",
+    "texto": "You’ll learn from scratch, step by step: from a ball of yarn to something you love.",
     "verPatrones": "See patterns",
     "verCursos": "See courses",
     "altFoto": "Crochet granny squares in pink, mint, lilac and white"
@@ -112,44 +114,100 @@
     }
   },
   "sobreMi": {
-    "titulo": "About me",
-    "parrafos": [
-      "Placeholder text. This is where María Silvina introduces herself: how she started knitting, what she loves to teach and what her classes are like.",
-      "She'll write it herself and can change it from the admin panel at any time."
+    "titulo": "Hi! I’m Silvina",
+    "frase": "A teacher by profession, a maker by vocation",
+    "texto": "With me you’ll learn to crochet and knit with simple explanations, and discover the joy of making things for the love of it.",
+    "lista": [
+      "Crochet and knitting, step by step",
+      "In-person classes and online courses",
+      "Patterns to follow at your own pace",
+      "Custom-made pieces"
     ],
-    "altFoto": "María Silvina wearing a top she knitted"
+    "altFoto": "Silvina smiling at her table, with a ball of yarn, a crochet hook and a piece in progress"
+  },
+  "beneficios": {
+    "titulo": "The benefits of crafting together",
+    "lista": [
+      "Reduces stress and anxiety",
+      "Improves focus and memory",
+      "Helps fine motor skills",
+      "Sparks creativity",
+      "Boosts self-esteem",
+      "Creates bonds",
+      "Builds community"
+    ]
+  },
+  "comoComprar": {
+    "titulo": "How to buy",
+    "pasos": [
+      {
+        "titulo": "Choose",
+        "texto": "Open the pattern or course you like and tap “Buy”."
+      },
+      {
+        "titulo": "Sign in",
+        "texto": "That way your purchase is saved in your account."
+      },
+      {
+        "titulo": "Pay",
+        "texto": "With PayPal, or by bank transfer or cash in Argentina. I’ll show you the details on screen."
+      },
+      {
+        "titulo": "Let me know",
+        "texto": "Once I confirm your payment, I’ll unlock your purchase. You’ll find it in “My purchases”."
+      }
+    ],
+    "encargos": "In-person classes and custom-made pieces are arranged over WhatsApp.",
+    "escribir": "Message me on WhatsApp"
+  },
+  "preguntas": {
+    "titulo": "Frequently asked questions",
+    "lista": [
+      {
+        "pregunta": "Do I need to know how to crochet or knit?",
+        "respuesta": "No, you can learn from scratch. Each pattern shows its level: if you’re just starting, look for the beginner ones.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "How do I receive what I bought?",
+        "respuesta": "Nothing is shipped: patterns and courses are digital. You’ll find them in “My purchases”, signed in with the same account you used to buy. You can read the pattern on the page or download the PDF; courses are watched on the site.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "How long until I get access?",
+        "respuesta": "I confirm each payment by hand, as soon as it reaches me. If you send me the receipt on WhatsApp, I’ll find it sooner.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "How can I pay?",
+        "respuesta": "From outside Argentina, with PayPal, in US dollars. In Argentina, by bank transfer or cash, in pesos.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "How long does my access last?",
+        "respuesta": "It doesn’t expire. You can come back to your patterns and courses as many times as you need.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Can I return a purchase?",
+        "respuesta": "Yes, within 10 calendar days and as long as you haven’t opened or downloaded the product. If it is faulty, you can ask for a correction, an equivalent product or your money back, even if you have opened it.",
+        "verTerminos": true
+      },
+      {
+        "pregunta": "Where are the in-person classes?",
+        "respuesta": "In Bahía Blanca, Argentina, at Oveja Reina or near Terrada 2500. Message me on WhatsApp and I’ll tell you more.",
+        "verTerminos": false
+      }
+    ]
   },
   "instagram": {
     "titulo": "On Instagram",
     "seguir": "Follow @poramoralartebb",
     "verPosteo": "View on Instagram"
   },
-  "newsletter": {
-    "titulo": "News by email",
-    "texto": "I'll let you know when new patterns and courses come out.",
-    "etiqueta": "Your email",
-    "placeholder": "you@email.com",
-    "boton": "Subscribe",
-    "pronto": "You'll be able to subscribe very soon.",
-    "enviando": "Sending…",
-    "listo": "Almost there! I've sent you an email: open it and tap the button to confirm. If you can't find it, check your spam folder.",
-    "errorEmail": "Check your email address, something seems to be missing.",
-    "error": "We couldn't complete your subscription. Please try again later.",
-    "confirmarTitulo": "Confirm your subscription",
-    "confirmarTexto": "You'll get an email at {email} when there are new patterns or courses. You can unsubscribe anytime.",
-    "confirmarBoton": "Confirm subscription",
-    "confirmarError": "We couldn't confirm it. Please try again in a while.",
-    "confirmada": "You're subscribed!",
-    "confirmadaTexto": "I'll write to you when there's something new.",
-    "linkVencido": "This link doesn't work",
-    "linkVencidoTexto": "It may be incomplete, or you may have already unsubscribed. Leave your email again on the home page.",
-    "irInicio": "Go to the home page",
-    "datos": "I only use your email to send you news.",
-    "datosLink": "Privacy policy"
-  },
   "pie": {
-    "lugar": "Bahía Blanca, Argentina",
-    "redes": "Social"
+    "contacto": "Let’s keep in touch",
+    "lugar": "Bahía Blanca, Argentina"
   },
   "whatsapp": {
     "etiqueta": "Message on WhatsApp",
@@ -165,7 +223,7 @@
     "continuar": "Continue",
     "entrarParaComprar": "To buy, please sign in first. That way your purchase stays in your account.",
     "entrar": "Sign in",
-    "desdeAfuera": "Outside Argentina? PayPal is coming very soon. In the meantime, message me on WhatsApp.",
+    "desdeAfuera": "Outside Argentina? To arrange your payment, message me on",
     "yaLoTenes": "You already have access.",
     "verlo": "View the pattern",
     "numero": "Order no. {n}",
@@ -221,15 +279,7 @@
     "compraCurso": "I've confirmed your payment, so you now have access to “{titulo}”. Sign in with this same email and watch the classes whenever you like, as many times as you need.\n\nHappy crocheting!\nMaría Silvina",
     "botonPatron": "View the pattern",
     "botonCurso": "Start the course",
-    "compraPie": "Purchase no. {n}, for {email}. If you have any questions, just reply to this email.",
-    "altaAsunto": "Confirm your subscription to Por Amor al Arte",
-    "altaTitulo": "One more step",
-    "altaTexto": "Tap the button to confirm you'd like an email when new patterns and courses come out.",
-    "altaBoton": "Confirm subscription",
-    "altaPie": "If you didn't ask for this, you can ignore it: you won't get any more emails unless you confirm.",
-    "novedadBoton": "Visit the site",
-    "novedadPie": "Por Amor al Arte, Bahía Blanca, Argentina. You're getting this email because you subscribed to news on the site.",
-    "novedadBaja": "I don't want to get these emails anymore"
+    "compraPie": "Purchase no. {n}, for {email}. If you have any questions, just reply to this email."
   },
   "legales": {
     "etiqueta": "Legal information",

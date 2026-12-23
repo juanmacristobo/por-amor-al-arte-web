@@ -1,8 +1,10 @@
 import { asegurarAdmin } from "@/lib/admin";
 import { listarPatronesPanel, urlPortada } from "@/lib/patrones";
 import { idiomaActual } from "../../diccionarios";
+import { Desplegable } from "../Desplegable";
 import { ListaProductos } from "../ListaProductos";
 import { MedidorEspacio } from "../MedidorEspacio";
+import { vacio } from "../estilos";
 import { FormNuevoPatron } from "./Formularios";
 
 const pesos = (c: number | null) =>
@@ -14,22 +16,18 @@ export default async function PaginaPatrones() {
   const lista = await listarPatronesPanel();
 
   return (
-    <section className="space-y-8">
+    <section className="space-y-6">
       <div>
         <h1 className="text-3xl font-semibold">Patrones</h1>
-        <p className="mt-3 max-w-prose">
-          Creá un patrón con su nombre y después completá la foto, el PDF, la descripción y el precio. Mientras sea
-          borrador, nadie lo ve.
-        </p>
-      </div>
-
-      <div className="rounded-lg bg-rubor px-4 py-6 sm:px-6">
-        <h2 className="mb-4 text-2xl font-semibold">Nuevo patrón</h2>
-        <FormNuevoPatron idioma={idioma} />
+        <p className="mt-1 mb-5 text-musgo-suave">Mientras un patrón sea borrador, nadie lo ve.</p>
+        <Desplegable variante="accion" titulo="Nuevo patrón" abierto={lista.length === 0}>
+          <p className="mb-4">Empezá por el nombre. Después cargás la foto, el PDF, la descripción y el precio.</p>
+          <FormNuevoPatron idioma={idioma} />
+        </Desplegable>
       </div>
 
       {lista.length === 0 ? (
-        <p className="rounded-lg border-2 border-dashed border-chocolate/30 px-5 py-4">Todavía no hay patrones cargados.</p>
+        <p className={vacio}>Todavía no hay patrones cargados.</p>
       ) : (
         <ListaProductos
           items={lista.map((p) => ({

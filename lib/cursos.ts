@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { clases, modulos, productos, textosProducto } from "@/db/esquema";
 import { getDB } from "./db";
@@ -49,14 +50,15 @@ export async function leerCurso(id: number): Promise<CursoCompleto | null> {
   return producto ? completar(producto) : null;
 }
 
-export async function leerCursoPorSlug(slug: string): Promise<CursoCompleto | null> {
+// `cache`: los metadatos y la página lo piden en la misma visita, y se consulta una sola vez.
+export const leerCursoPorSlug = cache(async (slug: string): Promise<CursoCompleto | null> => {
   const db = await getDB();
   const [producto] = await db
     .select()
     .from(productos)
     .where(and(eq(productos.slug, slug), eq(productos.tipo, "curso")));
   return producto ? completar(producto) : null;
-}
+});
 
 /** Todas las clases del curso en orden, para la navegación anterior/siguiente. */
 export function clasesEnOrden(curso: CursoCompleto) {

@@ -1,20 +1,24 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 /*
-  Tokens de Por Amor al Arte (ver PLAN.md, sección 3).
-  Colores medidos del logo y de la portada de Facebook.
+  Colores de Por Amor al Arte (ver PLAN.md, sección 3). Salen de las dos paletas que
+  eligió Juanma: los verdes van en las letras y los rosados y arenas, en los fondos.
 */
 @theme inline {
-  --color-hilo: #fffdf9;      /* fondo general */
-  --color-crema: #f4e7d6;     /* rayas del logo; solo en bandas puntuales */
-  --color-rosa: #f19aa0;      /* marca: acciones y marco del hero */
-  --color-rosa-suave: #f8c9cc;
-  --color-chocolate: #561919; /* texto y botones principales */
-  --color-chocolate-suave: #7a4a45;
-  --color-menta: #9ecca8;     /* "Gratis", "Hay lugar" */
-  --color-rubor: #fceeee;     /* fondos suaves de formularios y avisos */
+  --color-hilo: #fffaf5;        /* fondo general */
+  --color-lino: #f1e7de;        /* fondo de secciones y del pie */
+  --color-rubor: #f2d5cf;       /* bloques rosados, avisos */
+  --color-rosa: #ffc6c1;        /* el rosa más vivo: hebras y "Gratis" */
+  --color-arena: #d9b9a0;       /* bloque de "Soy Silvina" */
+  --color-cuarzo: #c98f84;      /* subrayados y detalles; nunca texto */
+  --color-salvia: #d5d4b4;      /* "Hay lugar" y estados tranquilos */
+  --color-oliva: #9a966b;       /* bordes y dibujos; nunca texto */
+  --color-oliva-hondo: #5f5e3a; /* botones y bloques con letra clara */
+  --color-musgo: #3f4125;       /* texto y títulos */
+  --color-musgo-suave: #5a5936; /* texto secundario */
 
   --font-serif: var(--fuente-alegreya), Georgia, "Times New Roman", serif;
+  --font-letra: var(--fuente-letra), "Segoe Script", cursive;
 }
 
 :root {
@@ -34,7 +38,7 @@ html {
 
 body {
   background: var(--color-hilo);
-  color: var(--color-chocolate);
+  color: var(--color-musgo);
   font-family: var(--font-serif);
   font-size: 1.125rem; /* 18 px: Alegreya es una serif chica, necesita aire */
   line-height: 1.6;
@@ -43,12 +47,14 @@ body {
 }
 
 /* Las anclas no quedan tapadas por el encabezado fijo. */
-section[id] {
-  scroll-margin-top: 5.5rem;
+@layer base {
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-chocolate);
+  outline: 3px solid var(--color-oliva-hondo);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -62,26 +68,36 @@ button {
 }
 
 /*
+  La letra manuscrita de los títulos. Es de trazo muy fino: el borde del mismo color
+  la engrosa apenas para que se lea bien sobre los fondos de color.
+*/
+.letra {
+  font-family: var(--font-letra);
+  font-weight: 400;
+  line-height: 1.15;
+  -webkit-text-stroke: 0.022em currentColor;
+}
+
+/*
   La "puntada": la línea punteada del borde interno del logo.
-  Es el único separador del sitio. Puntos redondos hechos con un degradado,
-  así se ven iguales en todos los navegadores.
+  Puntos redondos hechos con un degradado, así se ven iguales en todos los navegadores.
 */
 .puntada {
   height: 8px;
-  background-image: radial-gradient(circle, var(--color-chocolate) 1.6px, transparent 2.1px);
+  background-image: radial-gradient(circle, var(--color-oliva) 1.6px, transparent 2.1px);
   background-size: 14px 8px;
   background-repeat: repeat-x;
   background-position: center;
-  opacity: 0.45;
 }
 
-/* Rayas verticales crema y blanco, como el fondo del logo. */
+/* Las rayas verticales del logo. */
 .rayas {
   background-image: repeating-linear-gradient(
     90deg,
-    var(--color-crema) 0 28px,
+    var(--color-rubor) 0 28px,
     var(--color-hilo) 28px 56px
   );
+  background-position: center;
 }
 
 /* Ocultar a la vista pero no a los lectores de pantalla. */

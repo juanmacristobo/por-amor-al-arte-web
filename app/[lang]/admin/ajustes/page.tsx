@@ -3,6 +3,8 @@ import { leerAjustes } from "@/lib/ajustes";
 import { formatearFecha } from "@/lib/compras";
 import { getDB } from "@/lib/db";
 import { estadoInstagram } from "@/lib/instagram";
+import { Desplegable } from "../Desplegable";
+import { ayuda } from "../estilos";
 import { FormAjustes } from "./FormAjustes";
 import { FormInstagram } from "./FormInstagram";
 
@@ -12,30 +14,32 @@ export default async function PaginaAjustes() {
   const instagram = await estadoInstagram(await getDB());
 
   return (
-    <section>
+    <section className="max-w-3xl">
       <h1 className="text-3xl font-semibold">Ajustes</h1>
-      <p className="mt-3 max-w-prose">
-        Datos generales del sitio y los datos para cobrar.
-      </p>
       <FormAjustes ajustes={ajustes} />
 
-      <div id="instagram" className="mt-10 scroll-mt-24 border-t-2 border-crema pt-6">
-        <h2 className="text-2xl font-semibold">Instagram</h2>
-        <p className="mt-3 max-w-prose text-chocolate-suave">
-          El inicio del sitio muestra tus últimos 4 posteos. Se actualizan solos cada 6 horas.
-        </p>
-        {instagram.conectado && (
-          <p className="mt-4 max-w-prose rounded-lg bg-rubor px-5 py-4">
-            <span className="font-medium">Conectada: @{instagram.usuario}.</span>
-            {instagram.actualizado && ` Última actualización: ${formatearFecha(instagram.actualizado)}.`}
-          </p>
-        )}
-        {instagram.error && (
-          <p className="mt-4 max-w-prose rounded-lg border-2 border-rosa bg-white px-5 py-4 font-medium">
-            La última actualización falló. {instagram.error}
-          </p>
-        )}
-        <FormInstagram conectado={instagram.conectado} emailAvisos={instagram.emailAvisos} />
+      <div className="mt-8">
+        <Desplegable
+          id="instagram"
+          titulo="Instagram"
+          resumen={instagram.error ? "No se actualiza" : instagram.conectado ? `@${instagram.usuario}` : "Sin conectar"}
+          falta={Boolean(instagram.error) || !instagram.conectado}
+          abierto={Boolean(instagram.error)}
+        >
+          <p className={ayuda}>El inicio del sitio muestra tus últimos 4 posteos. Se actualizan solos cada 6 horas.</p>
+          {instagram.conectado && (
+            <p className="mt-3">
+              <span className="font-medium">Conectada: @{instagram.usuario}.</span>
+              {instagram.actualizado && ` Última actualización: ${formatearFecha(instagram.actualizado)}.`}
+            </p>
+          )}
+          {instagram.error && (
+            <p className="mt-3 rounded-lg border-2 border-red-500 bg-red-50 px-4 py-3 font-medium">
+              La última actualización falló. {instagram.error}
+            </p>
+          )}
+          <FormInstagram conectado={instagram.conectado} emailAvisos={instagram.emailAvisos} />
+        </Desplegable>
       </div>
     </section>
   );

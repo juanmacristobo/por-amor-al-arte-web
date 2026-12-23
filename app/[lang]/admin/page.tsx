@@ -8,6 +8,8 @@ import { estadoInstagram } from "@/lib/instagram";
 import { idiomaActual } from "../diccionarios";
 import { MedidorEspacio } from "./MedidorEspacio";
 
+const aviso = "flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border-2 px-4 py-3 sm:px-5 ";
+
 // Inicio del panel: lo que necesita atención primero (pagos por confirmar)
 // y un resumen de lo cargado.
 export default async function InicioPanel() {
@@ -33,55 +35,54 @@ export default async function InicioPanel() {
   ];
 
   return (
-    <section>
+    <section className="max-w-3xl">
       <h1 className="text-3xl font-semibold">Hola, María Silvina</h1>
 
       <Link
         href={`${base}/pagos`}
-        className={
-          "mt-6 flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg px-5 py-4 " +
-          (pendientes.n > 0 ? "bg-rosa" : "bg-rubor")
-        }
+        className={"mt-5 " + aviso + (pendientes.n > 0 ? "border-amber-400 bg-amber-50" : "border-lino bg-white")}
       >
-        <span className="text-lg font-medium">
+        <span className={pendientes.n > 0 ? "text-lg font-semibold" : ""}>
           {pendientes.n === 0
-            ? "No hay pagos esperando tu confirmación."
+            ? "No hay pagos por confirmar."
             : pendientes.n === 1
-              ? "Hay 1 pago esperando tu confirmación."
-              : `Hay ${pendientes.n} pagos esperando tu confirmación.`}
+              ? "1 pago espera tu confirmación"
+              : `${pendientes.n} pagos esperan tu confirmación`}
         </span>
-        <span className="shrink-0 font-semibold underline underline-offset-4">Ver pagos</span>
+        <span className="shrink-0 font-medium underline underline-offset-4">Ver pagos</span>
       </Link>
 
       {arrepentidas > 0 && (
         <Link
           href={`${base}/pagos#arrepentimientos`}
-          className="mt-3 flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border-2 border-red-500 bg-red-50 px-5 py-4"
+          className={"mt-3 " + aviso + "border-red-500 bg-red-50"}
         >
-          <span className="text-lg font-medium">
-            {arrepentidas === 1 ? "Hay 1 pedido de arrepentimiento." : `Hay ${arrepentidas} pedidos de arrepentimiento.`} Respondé
-            dentro de las 24 horas.
+          <span>
+            <span className="block text-lg font-semibold">
+              {arrepentidas === 1 ? "1 pedido de arrepentimiento" : `${arrepentidas} pedidos de arrepentimiento`}
+            </span>
+            Respondé dentro de las 24 horas.
           </span>
-          <span className="shrink-0 font-semibold underline underline-offset-4">Ver pedidos</span>
+          <span className="shrink-0 font-medium underline underline-offset-4">Ver pedidos</span>
         </Link>
       )}
 
       {instagram.necesitaAtencion && (
         <Link
           href={`${base}/ajustes#instagram`}
-          className="mt-3 flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border-2 border-rosa bg-white px-5 py-4"
+          className={"mt-3 " + aviso + "border-rosa bg-white"}
         >
-          <span className="font-medium">Los posteos de Instagram dejaron de actualizarse.</span>
-          <span className="shrink-0 font-semibold underline underline-offset-4">Ver qué pasó</span>
+          <span className="font-semibold">Los posteos de Instagram dejaron de actualizarse</span>
+          <span className="shrink-0 font-medium underline underline-offset-4">Ver qué pasó</span>
         </Link>
       )}
 
-      <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+      <ul className="mt-8 divide-y-2 divide-lino border-y-2 border-lino">
         {resumen.map((r) => (
           <li key={r.texto}>
-            <Link href={r.href} className="block rounded-lg border-2 border-crema px-5 py-4 hover:border-rosa">
-              <span className="block text-4xl font-semibold tabular-nums">{r.n}</span>
-              <span className="mt-1 block">{r.texto}</span>
+            <Link href={r.href} className="flex min-h-14 items-center justify-between gap-4 px-2 py-2 hover:bg-rubor">
+              <span>{r.texto}</span>
+              <span className="text-xl font-semibold tabular-nums">{r.n}</span>
             </Link>
           </li>
         ))}

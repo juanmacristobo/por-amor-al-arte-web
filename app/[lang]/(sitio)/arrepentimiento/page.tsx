@@ -4,6 +4,7 @@ import { usuarioActual } from "@/lib/admin";
 import { leerAjustes } from "@/lib/ajustes";
 import { leerCompra } from "@/lib/compras";
 import { getDiccionario, idiomaActual } from "../../diccionarios";
+import { CabeceraPagina, enlace, enlaceSuelto } from "../../componentes/PaginaInterna";
 import { FormArrepentimiento } from "./FormArrepentimiento";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,31 +20,35 @@ export default async function PaginaArrepentimiento({ searchParams }: PageProps<
   const pedida = Number((await searchParams).compra);
   const encontrada = usuario && Number.isInteger(pedida) ? await leerCompra(pedida, idioma) : null;
   const compra = encontrada?.usuarioId === usuario?.id ? encontrada : null;
-  const link = "underline decoration-rosa decoration-2 underline-offset-4";
 
   return (
-    <main className="mx-auto max-w-xl px-4 py-10 sm:px-6 sm:py-14">
-      <h1 className="text-4xl font-medium">{t.titulo}</h1>
-      <p className="mt-3 text-xl">{t.texto}</p>
-      <p className="mt-3">
-        <Link href={`/${idioma}/terminos#devoluciones`} className={link}>
-          {t.verPolitica}
-        </Link>
-      </p>
-      <FormArrepentimiento
-        idioma={idioma}
-        email={compra?.email || (usuario?.primaryEmailAddress?.emailAddress ?? "")}
-        producto={compra?.titulo ?? ""}
-        numero={compra ? String(compra.id) : ""}
-        whatsapp={ajustes.whatsapp}
-        textos={t}
-      />
-      <p className="mt-6 text-chocolate-suave">
-        {t.datos}{" "}
-        <Link href={`/${idioma}/privacidad`} className={link}>
-          {dic.legales.privacidad}
-        </Link>
-      </p>
+    <main className="space-y-1.5 bg-white pb-1.5">
+      <CabeceraPagina titulo={t.titulo}>
+        <p className="mt-4 text-xl text-pretty">{t.texto}</p>
+        <p className="mt-2">
+          <Link href={`/${idioma}/terminos#devoluciones`} className={enlaceSuelto}>
+            {t.verPolitica}
+          </Link>
+        </p>
+      </CabeceraPagina>
+      <div className="bg-hilo px-4 py-8 sm:px-6 sm:py-10">
+        <div className="mx-auto max-w-xl">
+          <FormArrepentimiento
+            idioma={idioma}
+            email={compra?.email || (usuario?.primaryEmailAddress?.emailAddress ?? "")}
+            producto={compra?.titulo ?? ""}
+            numero={compra ? String(compra.id) : ""}
+            whatsapp={ajustes.whatsapp}
+            textos={t}
+          />
+          <p className="mt-6 text-musgo-suave">
+            {t.datos}{" "}
+            <Link href={`/${idioma}/privacidad`} className={`py-2.5 ${enlace}`}>
+              {dic.legales.privacidad}
+            </Link>
+          </p>
+        </div>
+      </div>
     </main>
   );
 }

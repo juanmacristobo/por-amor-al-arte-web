@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SignInButton } from "@clerk/nextjs";
 import { esAdmin, usuarioActual } from "@/lib/admin";
 import { leerAjustes } from "@/lib/ajustes";
 import { leerCompra, urlProducto } from "@/lib/compras";
@@ -10,17 +9,19 @@ import { completar, formatearPrecio } from "@/lib/formato";
 import { enlacePaypal } from "@/lib/paypal";
 import { getDiccionario, idiomaActual } from "../../../diccionarios";
 import { CopiarTexto } from "../../../componentes/CopiarTexto";
-import { PantallaAviso, botonPrincipal } from "../../../componentes/PantallaAviso";
+import { CabeceraPagina, Volver, enlace as estiloEnlace, enlaceSuelto } from "../../../componentes/PaginaInterna";
+import { PantallaAviso, botonPrincipal, botonSecundario } from "../../../componentes/PantallaAviso";
+import { BotonEntrar } from "../../../componentes/Sesion";
 import { avisarPago } from "../acciones";
 import { AvisoAntesDeAbrir } from "./AvisoAntesDeAbrir";
 
 export const metadata: Metadata = { robots: { index: false } };
 
 const ESTILO_ESTADO = {
-  pendiente: "bg-crema",
-  aprobada: "bg-menta/60",
-  rechazada: "bg-rosa-suave",
-  reembolsada: "bg-crema",
+  pendiente: "bg-arena",
+  aprobada: "bg-salvia",
+  rechazada: "bg-rosa",
+  reembolsada: "bg-hilo",
 } as const;
 
 export default async function DetalleCompra({ params }: PageProps<"/[lang]/compras/[id]">) {
@@ -35,9 +36,9 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
   if (!usuario) {
     return (
       <PantallaAviso titulo={dic.errores.sinSesion.titulo} texto={dic.errores.sinSesion.texto}>
-        <SignInButton mode="modal" forceRedirectUrl={`/${idioma}/compras/${id}`}>
-          <button className={botonPrincipal}>{t.entrar}</button>
-        </SignInButton>
+        <BotonEntrar volverA={`/${idioma}/compras/${id}`} className={botonPrincipal}>
+          {t.entrar}
+        </BotonEntrar>
       </PantallaAviso>
     );
   }
@@ -60,174 +61,163 @@ export default async function DetalleCompra({ params }: PageProps<"/[lang]/compr
       href={enlaceWhatsApp(ajustes.whatsapp, mensaje)}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-6 text-lg font-medium hover:bg-chocolate hover:text-hilo"
+      className={`text-center ${botonSecundario}`}
     >
       {t.mandarComprobante}
     </a>
   );
 
   return (
-    <main className="mx-auto max-w-xl px-4 py-10 sm:px-6 sm:py-14 lg:py-6">
-      <Link
-        href={`/${idioma}/compras`}
-        className="inline-flex min-h-11 items-center underline decoration-rosa decoration-2 underline-offset-4"
-      >
-        {t.misCompras}
-      </Link>
-
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 lg:mt-2">
-        <h1 className="text-4xl font-medium">{numero}</h1>
-        <span className={`inline-block rounded-full px-3 py-1 font-medium ${ESTILO_ESTADO[compra.estado]}`}>
+    <main className="space-y-1.5 bg-white pb-1.5">
+      <Volver href={`/${idioma}/compras`}>{t.misCompras}</Volver>
+      <CabeceraPagina titulo={numero}>
+        <p className={`mt-3 inline-block rounded-full px-4 py-1 font-medium ${ESTILO_ESTADO[compra.estado]}`}>
           {t.estados[compra.estado]}
-        </span>
-      </div>
+        </p>
+      </CabeceraPagina>
+      <div className="bg-hilo px-4 py-8 sm:px-6">
+        <div className="mx-auto max-w-xl">
+          <dl className="divide-y divide-arena border-y border-arena">
+            <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
+              <dt className="text-musgo-suave">{t.producto}</dt>
+              <dd>{compra.titulo}</dd>
+            </div>
+            <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
+              <dt className="text-musgo-suave">{t.monto}</dt>
+              <dd className="text-2xl">{formatearPrecio(compra.montoCentavos / 100, compra.moneda, idioma)}</dd>
+            </div>
+          </dl>
 
-      <dl className="mt-6 divide-y divide-dashed divide-chocolate/30 border-y border-dashed border-chocolate/30">
-        <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
-          <dt className="text-chocolate-suave">{t.producto}</dt>
-          <dd>{compra.titulo}</dd>
-        </div>
-        <div className="grid grid-cols-[6rem_1fr] gap-4 py-3">
-          <dt className="text-chocolate-suave">{t.monto}</dt>
-          <dd className="text-2xl">{formatearPrecio(compra.montoCentavos / 100, compra.moneda, idioma)}</dd>
-        </div>
-      </dl>
-
-      {compra.estado === "aprobada" && (
-        <div className="mt-8">
-          <p>{t.listoTexto}</p>
-          {!compra.vistoEn && !compra.descargadoEn && (
-            <AvisoAntesDeAbrir compraId={compra.id}>
-              <p className="mt-3 rounded-lg bg-rubor px-4 py-3">
-                {t.antesDeAbrir}{" "}
-                <Link href={`/${idioma}/arrepentimiento?compra=${compra.id}`} className="underline decoration-rosa decoration-2 underline-offset-4">
-                  {t.arrepentirme}
-                </Link>
-              </p>
-            </AvisoAntesDeAbrir>
-          )}
-          <Link
-            href={urlVer}
-            className="mt-4 inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
-          >
-            {compra.tipo === "curso" ? t.verCurso : t.verlo}
-          </Link>
-        </div>
-      )}
-
-      {compra.estado === "rechazada" && (
-        <div className="mt-8 space-y-4">
-          <p>{t.rechazadaTexto}</p>
-          {botonWhatsApp}
-        </div>
-      )}
-
-      {compra.estado === "pendiente" && (
-        <div className="mt-8 space-y-8">
-          {compra.metodo === "paypal" ? (
-            <section aria-labelledby="t-pagar">
-              <h2 id="t-pagar" className="text-2xl font-medium">
-                {t.paypal}
-              </h2>
-              {enlace ? (
-                <>
-                  {!compra.avisoPagoEn && <p className="mt-2">{t.pasosPaypal}</p>}
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <a
-                      href={enlace}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-6 text-lg font-medium ${
-                        compra.avisoPagoEn ? "hover:bg-rubor" : "bg-chocolate text-hilo hover:bg-chocolate-suave"
-                      }`}
-                    >
-                      {completar(t.abrirPaypal, { monto: formatearPrecio(compra.montoCentavos / 100, compra.moneda, idioma) })}
-                    </a>
-                    <CopiarTexto texto={enlace} etiqueta={t.copiarLink} copiado={t.copiado} />
-                  </div>
-                </>
-              ) : (
-                <p className="mt-2 rounded-lg bg-rubor px-4 py-3">{t.sinDatos}</p>
+          {compra.estado === "aprobada" && (
+            <div className="mt-8">
+              <p>{t.listoTexto}</p>
+              {!compra.vistoEn && !compra.descargadoEn && (
+                <AvisoAntesDeAbrir compraId={compra.id}>
+                  <p className="mt-3 bg-rubor px-5 py-4">
+                    {t.antesDeAbrir}{" "}
+                    <Link href={`/${idioma}/arrepentimiento?compra=${compra.id}`} className={`py-2.5 ${estiloEnlace}`}>
+                      {t.arrepentirme}
+                    </Link>
+                  </p>
+                </AvisoAntesDeAbrir>
               )}
-            </section>
-          ) : compra.metodo === "transferencia" ? (
-            <section aria-labelledby="t-pagar">
-              <h2 id="t-pagar" className="text-2xl font-medium">
-                {t.transferencia}
-              </h2>
-              {datosTransferencia.length > 0 ? (
-                <>
-                  <p className="mt-2">{t.pasosTransferencia}</p>
-                  <ul className="mt-4 space-y-3">
-                    {datosTransferencia.map((d) => (
-                      <li
-                        key={d.etiqueta}
-                        className="flex items-center justify-between gap-3 rounded-lg border-2 border-crema bg-white px-4 py-3"
-                      >
-                        <span className="min-w-0">
-                          <span className="block text-chocolate-suave">{d.etiqueta}</span>
-                          <span className="block text-xl break-all select-all">{d.valor}</span>
-                        </span>
-                        {!d.sinCopiar && <CopiarTexto texto={d.valor} etiqueta={t.copiar} copiado={t.copiado} />}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
-                <p className="mt-2 rounded-lg bg-rubor px-4 py-3">{t.sinDatos}</p>
-              )}
-            </section>
-          ) : (
-            <section aria-labelledby="t-pagar">
-              <h2 id="t-pagar" className="text-2xl font-medium">
-                {t.efectivo}
-              </h2>
-              <p className="mt-2">{t.pasosEfectivo}</p>
-            </section>
-          )}
-
-          {compra.avisoPagoEn ? (
-            <p className="rounded-lg bg-menta/40 px-4 py-3">{t.avisado}</p>
-          ) : (
-            <form action={avisarPago} className="rounded-lg bg-rubor px-4 py-5 sm:px-5">
-              <input type="hidden" name="id" value={compra.id} />
-              <h2 className="text-xl font-medium">{t.avisar}</h2>
-              <label htmlFor="nota" className="mt-3 block">
-                {t.notaEtiqueta}
-              </label>
-              <p id="ayuda-nota" className="text-chocolate-suave">
-                {compra.metodo === "paypal" ? t.avisarAyudaPaypal : t.avisarAyuda}
-              </p>
-              <input
-                id="nota"
-                name="nota"
-                maxLength={300}
-                aria-describedby="ayuda-nota"
-                className="mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate"
-              />
-              <button
-                type="submit"
-                className="mt-4 min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
-              >
-                {t.avisar}
-              </button>
-            </form>
-          )}
-
-          {botonWhatsApp}
-
-          {!compra.avisoPagoEn && (
-            <p>
-              <Link
-                href={`/${idioma}/comprar/${compra.slug}?cambiar=1`}
-                className="inline-flex min-h-11 items-center underline decoration-rosa decoration-2 underline-offset-4"
-              >
-                {t.cambiarMetodo}
+              <Link href={urlVer} className={`mt-5 ${botonPrincipal}`}>
+                {compra.tipo === "curso" ? t.verCurso : t.verlo}
               </Link>
-            </p>
+            </div>
+          )}
+
+          {compra.estado === "rechazada" && (
+            <div className="mt-8 space-y-4">
+              <p>{t.rechazadaTexto}</p>
+              {botonWhatsApp}
+            </div>
+          )}
+
+          {compra.estado === "pendiente" && (
+            <div className="mt-8 space-y-8">
+              {compra.metodo === "paypal" ? (
+                <section aria-labelledby="t-pagar">
+                  <h2 id="t-pagar" className="text-2xl font-medium">
+                    {t.paypal}
+                  </h2>
+                  {enlace ? (
+                    <>
+                      {!compra.avisoPagoEn && <p className="mt-2">{t.pasosPaypal}</p>}
+                      <div className="mt-4 flex flex-wrap items-center gap-3">
+                        <a
+                          href={enlace}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={compra.avisoPagoEn ? botonSecundario : botonPrincipal}
+                        >
+                          {completar(t.abrirPaypal, { monto: formatearPrecio(compra.montoCentavos / 100, compra.moneda, idioma) })}
+                        </a>
+                        <CopiarTexto texto={enlace} etiqueta={t.copiarLink} copiado={t.copiado} />
+                      </div>
+                    </>
+                  ) : (
+                    <p className="mt-2 bg-rubor px-5 py-4">{t.sinDatos}</p>
+                  )}
+                </section>
+              ) : compra.metodo === "transferencia" ? (
+                <section aria-labelledby="t-pagar">
+                  <h2 id="t-pagar" className="text-2xl font-medium">
+                    {t.transferencia}
+                  </h2>
+                  {datosTransferencia.length > 0 ? (
+                    <>
+                      <p className="mt-2">{t.pasosTransferencia}</p>
+                      <ul className="mt-4 divide-y divide-arena border-2 border-arena bg-white">
+                        {datosTransferencia.map((d) => (
+                          <li
+                            key={d.etiqueta}
+                            className="flex items-center justify-between gap-3 px-4 py-3"
+                          >
+                            <span className="min-w-0">
+                              <span className="block text-musgo-suave">{d.etiqueta}</span>
+                              {/* Cifras de altura pareja: con las antiguas, los ceros del CBU parecen letras "o". */}
+                              <span className="block text-xl break-all select-all [font-feature-settings:'kern','lnum','tnum']">{d.valor}</span>
+                            </span>
+                            {!d.sinCopiar && <CopiarTexto texto={d.valor} etiqueta={t.copiar} copiado={t.copiado} />}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    <p className="mt-2 bg-rubor px-5 py-4">{t.sinDatos}</p>
+                  )}
+                </section>
+              ) : (
+                <section aria-labelledby="t-pagar">
+                  <h2 id="t-pagar" className="text-2xl font-medium">
+                    {t.efectivo}
+                  </h2>
+                  <p className="mt-2">{t.pasosEfectivo}</p>
+                </section>
+              )}
+
+              {compra.avisoPagoEn ? (
+                <p className="bg-salvia px-5 py-4">{t.avisado}</p>
+              ) : (
+                <form action={avisarPago} className="bg-rubor px-5 py-5">
+                  <input type="hidden" name="id" value={compra.id} />
+                  <h2 className="text-xl font-medium">{t.avisar}</h2>
+                  <label htmlFor="nota" className="mt-3 block">
+                    {t.notaEtiqueta}
+                  </label>
+                  <p id="ayuda-nota" className="text-musgo-suave">
+                    {compra.metodo === "paypal" ? t.avisarAyudaPaypal : t.avisarAyuda}
+                  </p>
+                  <input
+                    id="nota"
+                    name="nota"
+                    maxLength={300}
+                    aria-describedby="ayuda-nota"
+                    className="mt-2 min-h-12 w-full rounded-md border-2 border-oliva bg-white px-4 text-base focus:border-musgo"
+                  />
+                  <button type="submit" className={`mt-4 ${botonPrincipal}`}>
+                    {t.avisar}
+                  </button>
+                </form>
+              )}
+
+              {botonWhatsApp}
+
+              {!compra.avisoPagoEn && (
+                <p>
+                  <Link
+                    href={`/${idioma}/comprar/${compra.slug}?cambiar=1`}
+                    className={enlaceSuelto}
+                  >
+                    {t.cambiarMetodo}
+                  </Link>
+                </p>
+              )}
+            </div>
           )}
         </div>
-      )}
+      </div>
     </main>
   );
 }

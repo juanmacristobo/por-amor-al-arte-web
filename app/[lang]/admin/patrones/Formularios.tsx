@@ -2,20 +2,15 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { agregarBloque, cambiarEstado, crearPatron, guardarPatron, type Estado } from "./acciones";
+import { Desplegable } from "../Desplegable";
+import { areaTexto, ayuda, barraGuardar, botonPrincipal, botonSecundario, campo } from "../estilos";
 import { cambiarEstadoCurso, crearCurso, guardarCurso } from "../cursos/acciones";
 
 // Los mismos formularios sirven para patrones y para cursos (prop `curso`).
 
-export const campo =
-  "mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate";
-export const areaTexto =
-  "mt-2 min-h-32 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 py-3 text-base focus:border-chocolate";
-export const botonPrincipal =
-  "min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave disabled:opacity-60";
-
 export function Mensaje({ estado }: { estado: Estado }) {
   return (
-    <p role="status" className={estado?.ok === false ? "font-medium text-red-800" : "font-medium"}>
+    <p role="status" className={"font-medium " + (estado?.ok === false ? "text-red-800" : "text-green-800")}>
       {estado?.mensaje}
     </p>
   );
@@ -100,29 +95,23 @@ export function FormPatron({ valores, curso = false }: { valores: ValoresPatron;
 
       {textosIdioma("es", true)}
 
-      <details className="rounded-lg border-2 border-crema bg-white px-4 py-3">
-        <summary className="flex min-h-11 cursor-pointer items-center font-medium">
-          Inglés e italiano (opcional)
-        </summary>
-        <p className="mt-2 text-chocolate-suave">
-          Si no los completás, en esos idiomas se muestra el texto en español. Más adelante va a haber un botón para
-          traducir solo.
-        </p>
+      <Desplegable variante="sutil" titulo="Inglés e italiano (opcional)">
+        <p className={ayuda}>Si los dejás vacíos, se muestra el texto en español.</p>
         <div className="mt-4 space-y-6">
           {textosIdioma("en", false)}
           {textosIdioma("it", false)}
         </div>
-      </details>
+      </Desplegable>
 
-      <fieldset className="grid gap-5 sm:grid-cols-2">
-        <legend className="mb-3 text-xl font-semibold">Precio</legend>
-        <label className="flex min-h-12 cursor-pointer items-center gap-3 sm:col-span-2">
+      <fieldset className="grid grid-cols-2 gap-x-3 gap-y-4 border-t-2 border-lino pt-4 sm:gap-x-5">
+        <legend className="float-left col-span-2 text-lg font-semibold">Precio</legend>
+        <label className="col-span-2 flex min-h-11 cursor-pointer items-center gap-3">
           <input
             type="checkbox"
             name="gratis"
             checked={gratis}
             onChange={(e) => setGratis(e.target.checked)}
-            className="size-6 accent-chocolate"
+            className="size-6 accent-musgo"
           />
           <span className="font-medium">Es gratis</span>
         </label>
@@ -130,13 +119,13 @@ export function FormPatron({ valores, curso = false }: { valores: ValoresPatron;
           <>
             <div>
               <label htmlFor="precio_ars" className="block font-medium">
-                Precio en pesos
+                En pesos
               </label>
               <input id="precio_ars" name="precio_ars" inputMode="decimal" placeholder="9500" defaultValue={valores.precioArs} className={campo} />
             </div>
             <div>
               <label htmlFor="precio_usd" className="block font-medium">
-                Precio en dólares
+                En dólares
               </label>
               <input id="precio_usd" name="precio_usd" inputMode="decimal" placeholder="10" defaultValue={valores.precioUsd} className={campo} />
             </div>
@@ -150,8 +139,8 @@ export function FormPatron({ valores, curso = false }: { valores: ValoresPatron;
         )}
       </fieldset>
 
-      <fieldset className="grid gap-5 sm:grid-cols-2">
-        <legend className="mb-3 text-xl font-semibold">Datos del {curso ? "curso" : "patrón"}</legend>
+      <fieldset className="grid grid-cols-2 gap-x-3 gap-y-4 border-t-2 border-lino pt-4 sm:gap-x-5">
+        <legend className="float-left col-span-2 text-lg font-semibold">Datos del {curso ? "curso" : "patrón"}</legend>
         <div>
           <label htmlFor="dificultad" className="block font-medium">
             Dificultad
@@ -171,37 +160,34 @@ export function FormPatron({ valores, curso = false }: { valores: ValoresPatron;
         </div>
         {!curso && (
           <>
-        <div>
-          <label htmlFor="aguja" className="block font-medium">
-            Aguja
-          </label>
-          <input id="aguja" name="aguja" maxLength={100} placeholder="4 mm" defaultValue={valores.aguja} className={campo} />
-        </div>
-        <div>
-          <label htmlFor="medidas" className="block font-medium">
-            Medidas
-          </label>
-          <input id="medidas" name="medidas" maxLength={300} placeholder="30 x 25 cm" defaultValue={valores.medidas} className={campo} />
-        </div>
-        <div className="sm:col-span-2">
-          <label htmlFor="materiales" className="block font-medium">
-            Materiales
-          </label>
-          <textarea id="materiales" name="materiales" maxLength={1000} defaultValue={valores.materiales} className={areaTexto} />
-        </div>
+            <div>
+              <label htmlFor="aguja" className="block font-medium">
+                Aguja
+              </label>
+              <input id="aguja" name="aguja" maxLength={100} placeholder="4 mm" defaultValue={valores.aguja} className={campo} />
+            </div>
+            <div>
+              <label htmlFor="medidas" className="block font-medium">
+                Medidas
+              </label>
+              <input id="medidas" name="medidas" maxLength={300} placeholder="30 x 25 cm" defaultValue={valores.medidas} className={campo} />
+            </div>
+            <div className="col-span-2">
+              <label htmlFor="materiales" className="block font-medium">
+                Materiales
+              </label>
+              <textarea id="materiales" name="materiales" maxLength={1000} defaultValue={valores.materiales} className={areaTexto} />
+            </div>
           </>
         )}
       </fieldset>
 
-      <details className="rounded-lg border-2 border-crema bg-white px-4 py-3">
-        <summary className="flex min-h-11 cursor-pointer items-center font-medium">Dirección de la página (avanzado)</summary>
-        <p className="mt-2 text-chocolate-suave">
-          Es la parte final del link del {curso ? "curso" : "patrón"}. Se arma sola con el nombre; cambiala solo si hace falta.
-        </p>
+      <Desplegable variante="sutil" titulo="Dirección de la página (avanzado)">
+        <p className={ayuda}>Es el final del link. Se arma sola con el nombre: cambiala solo si hace falta.</p>
         <input id="slug" name="slug" aria-label="Dirección de la página" maxLength={80} defaultValue={valores.slug} className={campo} />
-      </details>
+      </Desplegable>
 
-      <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-4 border-t border-crema bg-hilo/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:mx-0 sm:rounded-lg">
+      <div className={`${barraGuardar} -mb-4 rounded-b-lg bg-white`}>
         <button type="submit" disabled={guardando} className={botonPrincipal}>
           {guardando ? "Guardando…" : "Guardar cambios"}
         </button>
@@ -216,14 +202,14 @@ export function FormPatron({ valores, curso = false }: { valores: ValoresPatron;
 export function BotonPublicar({ id, publicado, curso = false }: { id: number; publicado: boolean; curso?: boolean }) {
   const [estado, accion, guardando] = useActionState<Estado, FormData>(curso ? cambiarEstadoCurso : cambiarEstado, null);
   return (
-    <form action={accion} className="space-y-2">
+    <form action={accion} className="[&>p:not(:empty)]:mt-2">
       <input type="hidden" name="id" value={id} />
       <button
         type="submit"
         disabled={guardando}
         className={
           publicado
-            ? "min-h-12 rounded-full border-2 border-chocolate bg-white px-6 font-medium hover:bg-rubor disabled:opacity-60"
+            ? botonSecundario
             : botonPrincipal
         }
       >
@@ -260,7 +246,7 @@ export function FormBloque({ id }: { id: number }) {
           {tipos.map((t) => (
             <label
               key={t.valor}
-              className="flex min-h-12 flex-1 cursor-pointer items-center gap-3 rounded-lg border-2 border-chocolate/40 bg-white px-4 has-checked:border-chocolate has-checked:bg-rubor"
+              className="flex min-h-12 flex-1 cursor-pointer items-center gap-3 rounded-lg border-2 border-oliva-hondo/40 bg-white px-4 has-checked:border-oliva-hondo has-checked:bg-rubor"
             >
               <input
                 type="radio"
@@ -268,7 +254,7 @@ export function FormBloque({ id }: { id: number }) {
                 value={t.valor}
                 checked={tipo === t.valor}
                 onChange={() => setTipo(t.valor)}
-                className="size-5 accent-chocolate"
+                className="size-5 accent-musgo"
               />
               {t.texto}
             </label>
@@ -287,7 +273,7 @@ export function FormBloque({ id }: { id: number }) {
 
       <div>
         <label htmlFor="b_titulo_es" className="block font-medium">
-          Título {tipo === "link" ? "" : <span className="font-normal text-chocolate-suave">(opcional)</span>}
+          Título {tipo === "link" ? "" : <span className="font-normal text-musgo-suave">(opcional)</span>}
         </label>
         <input id="b_titulo_es" name="titulo_es" maxLength={150} required={tipo === "link"} className={campo} />
       </div>

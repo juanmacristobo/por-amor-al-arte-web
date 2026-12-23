@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { botonSecundario } from "../estilos";
 
 type Props = {
   productoId: number;
@@ -90,7 +91,7 @@ export function SubirArchivo({ productoId, tipo, idioma, claseId, texto }: Props
         type="button"
         disabled={estado.subiendo}
         onClick={() => entrada.current?.click()}
-        className="min-h-12 rounded-full border-2 border-chocolate bg-white px-5 font-medium hover:bg-rubor disabled:opacity-60"
+        className={botonSecundario}
       >
         {estado.subiendo ? "Subiendo…" : texto}
       </button>

@@ -17,7 +17,17 @@ export function textoDuracion(dic: Diccionario, cantidad: number, minutos: numbe
 }
 
 // Tarjeta horizontal: la foto a la izquierda y el detalle al lado, para diferenciarse de los patrones.
-export function TarjetaCurso({ curso, idioma, dic }: { curso: CursoEnLista; idioma: Idioma; dic: Diccionario }) {
+type Props = {
+  curso: CursoEnLista;
+  idioma: Idioma;
+  dic: Diccionario;
+  /** Para las que se ven sin bajar: la foto se pide primero, en vez de esperar a que haga falta. */
+  prioridad?: boolean;
+  /** Nivel del título: h3 adentro de una sección con título propio, h2 directo abajo del h1. */
+  Titulo?: "h2" | "h3";
+};
+
+export function TarjetaCurso({ curso, idioma, dic, prioridad = false, Titulo = "h3" }: Props) {
   return (
     <Link
       href={`/${idioma}/cursos/${curso.slug}`}
@@ -26,24 +36,30 @@ export function TarjetaCurso({ curso, idioma, dic }: { curso: CursoEnLista; idio
       <div className="relative">
         {curso.portada ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={curso.portada} alt="" loading="lazy" className="aspect-[3/4] w-full rounded-md object-cover group-hover:opacity-90" />
+          <img
+            src={curso.portada}
+            alt=""
+            loading={prioridad ? "eager" : "lazy"}
+            fetchPriority={prioridad ? "high" : undefined}
+            className="aspect-[3/4] w-full object-cover group-hover:opacity-90"
+          />
         ) : (
-          <div className="aspect-[3/4] w-full rounded-md bg-crema" />
+          <div className="aspect-[3/4] w-full bg-lino" />
         )}
         {curso.gratis && <Banderin texto={dic.patrones.gratis} />}
       </div>
       <div>
-        <h3 className="text-2xl leading-tight font-medium group-hover:underline group-hover:decoration-rosa group-hover:decoration-2 group-hover:underline-offset-4">
+        <Titulo className="text-2xl leading-tight font-medium group-hover:underline group-hover:decoration-cuarzo group-hover:decoration-2 group-hover:underline-offset-4">
           {curso.titulo}
-        </h3>
-        {curso.resumen && <p className="mt-2 line-clamp-3 text-chocolate-suave">{curso.resumen}</p>}
+        </Titulo>
+        {curso.resumen && <p className="mt-2 line-clamp-3 text-musgo-suave">{curso.resumen}</p>}
         {curso.cantidadClases > 0 && (
           <p className="mt-3 text-base">{textoDuracion(dic, curso.cantidadClases, curso.minutos)}</p>
         )}
         {!curso.gratis && curso.precioArsCentavos !== null && curso.precioUsdCentavos !== null && (
           <p className="mt-1 text-base">
             {formatearPrecio(curso.precioArsCentavos / 100, "ARS", idioma)}
-            <span className="text-chocolate-suave"> / {formatearPrecio(curso.precioUsdCentavos / 100, "USD", idioma)}</span>
+            <span className="text-musgo-suave"> / {formatearPrecio(curso.precioUsdCentavos / 100, "USD", idioma)}</span>
           </p>
         )}
       </div>

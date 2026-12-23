@@ -5,6 +5,7 @@ import { comprasPanel, formatearFecha, type CompraConProducto } from "@/lib/comp
 import { formatearPrecio } from "@/lib/formato";
 import { idiomaActual } from "../../diccionarios";
 import { BotonConfirmar } from "../BotonConfirmar";
+import { ayuda, botonPrincipal, botonSecundario, campo, vacio } from "../estilos";
 import { Arrepentimientos } from "./Arrepentimientos";
 import { confirmarPago, devolverAcceso, marcarReembolsada, rechazarPago } from "./acciones";
 
@@ -12,13 +13,11 @@ const METODO = { transferencia: "Transferencia", efectivo: "Efectivo", paypal: "
 
 // Cada estado tiene su color, y siempre va con la palabra: no hay que adivinar por el color.
 const ESTADO = {
-  pendiente: { texto: "Por confirmar", acceso: "Sin acceso todavía", tarjeta: "border-amber-400 bg-amber-50", etiqueta: "bg-amber-300 text-chocolate" },
+  pendiente: { texto: "Por confirmar", acceso: "Sin acceso todavía", tarjeta: "border-amber-400 bg-amber-50", etiqueta: "bg-amber-300 text-musgo" },
   aprobada: { texto: "Confirmado", acceso: "Tiene acceso", tarjeta: "border-green-600 bg-green-50", etiqueta: "bg-green-700 text-white" },
   reembolsada: { texto: "Reembolsado", acceso: "Ya no tiene acceso", tarjeta: "border-violet-500 bg-violet-50", etiqueta: "bg-violet-700 text-white" },
   rechazada: { texto: "Rechazado", acceso: "Sin acceso", tarjeta: "border-red-500 bg-red-50", etiqueta: "bg-red-700 text-white" },
 } as const;
-
-const botonPrincipal = "min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave";
 
 export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/admin/pagos">) {
   await asegurarAdmin();
@@ -30,12 +29,11 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
   const url = `/${idioma}/admin/pagos`;
 
   return (
-    <section className="space-y-10">
+    <section className="max-w-3xl space-y-8">
       <div>
         <h1 className="text-3xl font-semibold">Pagos</h1>
-        <p className="mt-3 max-w-prose">
-          Cuando te llegue la plata de una compra, tocá «Confirmar pago» y la clienta va a tener acceso a lo que
-          compró al instante. Si no llegó, «Rechazar».
+        <p className="mt-1 text-musgo-suave">
+          Cuando te llegue la plata, tocá «Confirmar pago» y la clienta recibe el acceso al instante.
         </p>
       </div>
 
@@ -44,21 +42,21 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
       <div>
         <h2 className="text-2xl font-semibold">Esperando tu confirmación</h2>
         {pendientes.length === 0 ? (
-          <p className="mt-4 rounded-lg bg-rubor px-5 py-4">No hay pagos por confirmar.</p>
+          <p className={`mt-3 ${vacio}`}>No hay pagos por confirmar.</p>
         ) : (
-          <ul className="mt-4 space-y-4">
+          <ul className="mt-3 space-y-3">
             {pendientes.map((c) => (
               <Tarjeta key={c.id} compra={c}>
-                <p className={c.avisoPagoEn ? "font-medium" : "text-chocolate-suave"}>
+                <p className={c.avisoPagoEn ? "font-medium break-words" : ""}>
                   {c.avisoPagoEn
                     ? `Avisó que pagó el ${formatearFecha(c.avisoPagoEn)}${c.notaClienta ? `: «${c.notaClienta}»` : "."}`
                     : "Todavía no avisó que pagó."}
                 </p>
-                <p className="text-chocolate-suave">
+                <p className={ayuda}>
                   {c.metodo === "efectivo"
-                    ? `Confirmala cuando te haya pagado ${monto(c)}.`
-                    : `Antes de confirmar, fijate en tu ${c.metodo === "paypal" ? "PayPal" : "cuenta"} que hayan llegado ${monto(c)}.`}
-                  {c.metodo === "paypal" && " PayPal descuenta su comisión, así que te va a quedar un poco menos."}
+                    ? "Confirmala cuando te haya pagado."
+                    : `Antes de confirmar, fijate que la plata haya llegado a tu ${c.metodo === "paypal" ? "PayPal" : "cuenta"}.`}
+                  {c.metodo === "paypal" && " Te va a quedar un poco menos, por la comisión."}
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
                   <form action={confirmarPago}>
@@ -84,13 +82,13 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
         <h2 id="historial" className="scroll-mt-24 text-2xl font-semibold">
           Historial
         </h2>
-        <p className="mt-2 max-w-prose">
-          ¿Devolviste la plata de una compra? Buscala y tocá «Marcar como reembolsado» para quitarle el acceso.
+        <p className="mt-1 text-musgo-suave">
+          ¿Devolviste la plata? Buscá la compra y tocá «Marcar como reembolsado» para quitarle el acceso.
         </p>
-        <form action={url} className="mt-4 flex max-w-xl flex-wrap items-end gap-3">
-          <div className="min-w-0 flex-1 basis-64">
+        <form action={url} className="mt-3 flex max-w-xl flex-wrap items-end gap-2">
+          <div className="min-w-0 flex-1">
             <label htmlFor="buscar" className="block font-medium">
-              Buscar por email o número de compra
+              Email o número de compra
             </label>
             <input
               id="buscar"
@@ -99,10 +97,10 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
               autoCapitalize="none"
               autoCorrect="off"
               defaultValue={buscar}
-              className="mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate"
+              className={campo}
             />
           </div>
-          <button type="submit" className="min-h-12 rounded-full border-2 border-chocolate px-6 text-lg font-medium hover:bg-rubor">
+          <button type="submit" className={botonSecundario}>
             Buscar
           </button>
           {buscar && (
@@ -113,15 +111,15 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
         </form>
 
         {resueltas.length === 0 ? (
-          <p className="mt-4 text-chocolate-suave">
+          <p className="mt-4 text-musgo-suave">
             {buscar ? `No encontré compras resueltas de «${buscar}».` : "Todavía no hay pagos confirmados ni rechazados."}
           </p>
         ) : (
-          <ul className="mt-5 space-y-4">
+          <ul className="mt-4 space-y-3">
             {resueltas.map((c) => (
               <Tarjeta key={c.id} compra={c}>
                 {c.estado !== "rechazada" && (
-                  <p className="text-chocolate-suave">
+                  <p className={ayuda}>
                     {c.aprobadaEn && `Confirmaste el pago el ${formatearFecha(c.aprobadaEn)}. `}
                     {uso(c)}
                   </p>
@@ -179,20 +177,18 @@ function Tarjeta({ compra: c, children }: { compra: CompraConProducto; children:
   return (
     <li className={`rounded-lg border-2 px-4 py-4 sm:px-5 ${e.tarjeta}`}>
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className={`rounded-full px-4 py-1 text-lg font-semibold ${e.etiqueta}`}>{e.texto}</span>
+        <span className={`rounded-full px-3 py-0.5 font-semibold ${e.etiqueta}`}>{e.texto}</span>
         <span className="font-medium">{e.acceso}</span>
       </p>
-      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <div className="min-w-0">
-          <p className="text-lg font-semibold">{c.titulo || "Producto borrado"}</p>
-          <p className="break-all">{c.email}</p>
-          <p className="text-chocolate-suave">
-            Compra n.º {c.id}, {METODO[c.metodo]}, {formatearFecha(c.creadoEn)}
-          </p>
-        </div>
-        <p className="text-2xl font-semibold tabular-nums">{monto(c)}</p>
+      <div className="mt-2.5 flex items-start justify-between gap-x-4">
+        <p className="min-w-0 text-lg font-semibold break-words">{c.titulo || "Producto borrado"}</p>
+        <p className="shrink-0 text-xl font-semibold tabular-nums">{monto(c)}</p>
       </div>
-      <div className="mt-3 space-y-1">{children}</div>
+      <p className="break-all">{c.email}</p>
+      <p className={ayuda}>
+        Compra n.º {c.id}, {METODO[c.metodo]}, {formatearFecha(c.creadoEn)}
+      </p>
+      <div className="mt-2 space-y-1">{children}</div>
     </li>
   );
 }

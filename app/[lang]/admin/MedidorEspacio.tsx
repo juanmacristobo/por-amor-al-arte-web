@@ -1,6 +1,6 @@
 import { ESPACIO_GRATIS, UMBRAL_AVISO, UMBRAL_FRENO, espacioUsado, formatearBytes } from "@/lib/archivos";
 
-// Barra con el espacio usado en R2. Avisa en rosa desde 8 GB y frena a los 9,5 GB.
+// Una línea con el espacio usado en R2: solo llama la atención cuando hace falta. Avisa en rosa desde 8 GB y frena a los 9,5 GB.
 export async function MedidorEspacio() {
   const usado = await espacioUsado();
   const porcentaje = Math.min(100, (usado / ESPACIO_GRATIS) * 100);
@@ -8,8 +8,8 @@ export async function MedidorEspacio() {
   const aviso = usado >= UMBRAL_AVISO;
 
   return (
-    <div className={"rounded-lg px-5 py-4 " + (aviso ? "bg-rosa" : "bg-white border-2 border-crema")}>
-      <p className="font-medium">
+    <div className={aviso ? "rounded-lg bg-rosa px-4 py-4 sm:px-5" : "text-base text-musgo-suave"}>
+      <p className={aviso ? "font-medium" : ""}>
         Archivos: usás {formatearBytes(usado)} de {formatearBytes(ESPACIO_GRATIS)} gratis.
       </p>
       <div
@@ -18,9 +18,9 @@ export async function MedidorEspacio() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(porcentaje)}
-        className="mt-3 h-3 overflow-hidden rounded-full bg-crema"
+        className="mt-2 h-2 max-w-md overflow-hidden rounded-full bg-lino"
       >
-        <div className="h-full rounded-full bg-chocolate" style={{ width: `${Math.max(porcentaje, 1)}%` }} />
+        <div className="h-full rounded-full bg-oliva-hondo" style={{ width: `${Math.max(porcentaje, 1)}%` }} />
       </div>
       {frenado ? (
         <p className="mt-3 font-medium">

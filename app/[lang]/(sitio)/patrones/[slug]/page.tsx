@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SignInButton } from "@clerk/nextjs";
 import { accesoA } from "@/lib/acceso";
 import { usuarioActual } from "@/lib/admin";
 import { compraPendiente } from "@/lib/compras";
@@ -11,6 +10,9 @@ import { crearSlug, leerPatronPorSlug, pdfParaIdioma, urlPortada, type BloqueExt
 import { getDiccionario, idiomaActual } from "../../../diccionarios";
 import { VisorPdf } from "../../../componentes/VisorPdf";
 import { BotonDescargar } from "../../../componentes/BotonDescargar";
+import { Volver, enlaceSuelto } from "../../../componentes/PaginaInterna";
+import { botonPrincipal } from "../../../componentes/PantallaAviso";
+import { BotonEntrar } from "../../../componentes/Sesion";
 import { Banderin } from "../../../componentes/TarjetaPatron";
 
 type Props = PageProps<"/[lang]/patrones/[slug]">;
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const patron = await leerPatronPorSlug((await params).slug);
   if (!patron || patron.estado !== "publicado") return { title: dic.sitio.titulo };
   const texto = textoEn(patron, idioma);
-  return { title: `${texto?.titulo} | ${dic.sitio.titulo}`, description: texto?.descripcion.slice(0, 160) };
+  return { title: `${texto?.titulo} | ${dic.sitio.titulo}`, description: texto?.descripcion.slice(0, 160) || dic.patrones.bajada };
 }
 
 export default async function PaginaPatron({ params }: Props) {
@@ -56,34 +58,32 @@ export default async function PaginaPatron({ params }: Props) {
   ].filter((f) => f.valor);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <Link
-        href={`/${idioma}/patrones`}
-        className="inline-flex min-h-11 items-center underline decoration-rosa decoration-2 underline-offset-4"
-      >
-        {t.volver}
-      </Link>
+    <main className="space-y-1.5 bg-white pb-1.5">
+      <Volver href={`/${idioma}/patrones`}>{t.volver}</Volver>
 
-      {patron.estado !== "publicado" && <p className="mt-4 rounded-lg bg-crema px-4 py-3 font-medium">{t.borrador}</p>}
+      {patron.estado !== "publicado" && <p className="bg-arena px-4 py-3 text-center font-medium">{t.borrador}</p>}
 
-      <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-12">
-        <div className="relative">
-          {portada ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={portada} alt="" className="aspect-[4/5] w-full rounded-md object-cover" />
-          ) : (
-            <div className="aspect-[4/5] w-full rounded-md bg-crema" />
-          )}
-          {patron.gratis && <Banderin texto={t.gratis} />}
+      {/* La foto hasta el borde y el detalle al lado. En PC la foto acompaña si el texto es más largo. */}
+      <div className="grid gap-1.5 md:grid-cols-[42fr_58fr]">
+        <div className="bg-lino">
+          <div className="relative md:sticky md:top-[4.5rem]">
+            {portada ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={portada} alt="" fetchPriority="high" className="aspect-[4/5] w-full object-cover md:max-h-[calc(100dvh-4.5rem)]" />
+            ) : (
+              <div className="aspect-[4/5] w-full bg-arena md:max-h-[calc(100dvh-4.5rem)]" />
+            )}
+            {patron.gratis && <Banderin texto={t.gratis} />}
+          </div>
         </div>
 
-        <div>
-          <h1 className="text-4xl leading-tight font-medium text-balance sm:text-5xl">{texto?.titulo}</h1>
+        <div className="bg-hilo px-4 py-8 sm:px-6 md:flex md:flex-col md:justify-center md:p-8 lg:px-14 lg:py-12">
+          <h1 className="text-4xl leading-tight font-medium text-balance sm:max-md:text-5xl lg:text-5xl">{texto?.titulo}</h1>
 
           {!patron.gratis && patron.precioArsCentavos !== null && patron.precioUsdCentavos !== null && (
             <p className="mt-3 text-2xl">
               {formatearPrecio(patron.precioArsCentavos / 100, "ARS", idioma)}
-              <span className="text-chocolate-suave"> / {formatearPrecio(patron.precioUsdCentavos / 100, "USD", idioma)}</span>
+              <span className="text-musgo-suave"> / {formatearPrecio(patron.precioUsdCentavos / 100, "USD", idioma)}</span>
             </p>
           )}
 
@@ -98,10 +98,10 @@ export default async function PaginaPatron({ params }: Props) {
           )}
 
           {filasDatos.length > 0 && (
-            <dl className="mt-6 max-w-[38rem] divide-y divide-dashed divide-chocolate/30 border-y border-dashed border-chocolate/30">
+            <dl className="mt-6 max-w-[38rem] divide-y divide-arena border-y border-arena">
               {filasDatos.map((f) => (
-                <div key={f.etiqueta} className="grid grid-cols-[8rem_1fr] gap-4 py-2.5">
-                  <dt className="text-chocolate-suave">{f.etiqueta}</dt>
+                <div key={f.etiqueta} className="grid grid-cols-[7rem_1fr] gap-4 py-2.5">
+                  <dt className="text-musgo-suave">{f.etiqueta}</dt>
                   <dd className="whitespace-pre-line">{f.valor}</dd>
                 </div>
               ))}
@@ -119,32 +119,22 @@ export default async function PaginaPatron({ params }: Props) {
                   textos={{ descargar: t.descargar, preparando: t.preparando, error: t.errorDescarga }}
                 />
               ) : (
-                <p className="rounded-lg bg-rubor px-4 py-3">{t.sinPdf}</p>
+                <p className="max-w-[38rem] bg-rubor px-5 py-4">{t.sinPdf}</p>
               )
             ) : acceso.motivo === "sin-sesion" && patron.gratis ? (
-              <div className="max-w-[34rem] rounded-lg bg-rubor px-5 py-5">
+              <div className="max-w-[38rem] bg-rubor px-5 py-5">
                 <p>{t.entrarParaVer}</p>
-                <SignInButton mode="modal">
-                  <button className="mt-4 min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave">
-                    {t.entrar}
-                  </button>
-                </SignInButton>
+                <BotonEntrar className={`mt-4 ${botonPrincipal}`}>{t.entrar}</BotonEntrar>
               </div>
             ) : pendiente ? (
-              <div className="max-w-[34rem] rounded-lg bg-crema px-5 py-5">
+              <div className="max-w-[38rem] bg-lino px-5 py-5">
                 <p>{dic.compra.esperando}</p>
-                <Link
-                  href={`/${idioma}/compras/${pendiente.id}`}
-                  className="mt-4 inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
-                >
+                <Link href={`/${idioma}/compras/${pendiente.id}`} className={`mt-4 ${botonPrincipal}`}>
                   {dic.compra.verCompra}
                 </Link>
               </div>
             ) : (
-              <Link
-                href={`/${idioma}/comprar/${patron.slug}`}
-                className="inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
-              >
+              <Link href={`/${idioma}/comprar/${patron.slug}`} className={botonPrincipal}>
                 {dic.compra.comprarPatron}
               </Link>
             )}
@@ -153,18 +143,19 @@ export default async function PaginaPatron({ params }: Props) {
       </div>
 
       {acceso.puede && urlPdf && (
-        <section aria-label={texto?.titulo} className="mx-auto mt-12 max-w-3xl">
-          <div className="puntada mb-8" aria-hidden="true" />
-          <VisorPdf url={urlPdf} marca={marca} textos={t.visor} />
+        <section aria-label={texto?.titulo} className="bg-lino px-4 py-6 sm:px-6 sm:py-10">
+          <div className="mx-auto max-w-3xl">
+            <VisorPdf url={urlPdf} marca={marca} textos={t.visor} />
+          </div>
         </section>
       )}
 
       {acceso.puede && patron.bloques.length > 0 && (
-        <section aria-labelledby="t-extra" className="mx-auto mt-12 max-w-3xl">
-          <h2 id="t-extra" className="text-3xl font-medium">
+        <section aria-labelledby="t-extra" className="bg-hilo px-4 py-10 sm:px-6 sm:py-14">
+          <h2 id="t-extra" className="letra text-center text-5xl text-balance">
             {t.materialExtra}
           </h2>
-          <div className="mt-6 space-y-8">
+          <div className="mx-auto mt-8 max-w-3xl space-y-8">
             {patron.bloques.map((b) => (
               <Bloque key={b.id} bloque={b} idioma={idioma} />
             ))}
@@ -190,7 +181,7 @@ function Bloque({ bloque, idioma }: { bloque: BloqueExtra; idioma: Idioma }) {
           loading="lazy"
           allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
           allowFullScreen
-          className="aspect-video w-full rounded-md bg-crema"
+          className="aspect-video w-full bg-arena"
         />
       </figure>
     );
@@ -202,7 +193,7 @@ function Bloque({ bloque, idioma }: { bloque: BloqueExtra; idioma: Idioma }) {
           href={bloque.valor}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xl underline decoration-rosa decoration-2 underline-offset-4 hover:decoration-chocolate"
+          className={`text-xl wrap-anywhere ${enlaceSuelto}`}
         >
           {titulo || bloque.valor}
         </a>

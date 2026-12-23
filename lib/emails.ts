@@ -11,11 +11,11 @@ import { resend, type Respuesta } from "./resend";
 // dentro de cada etiqueta y con medidas fijas.
 
 /** Convierte texto común en HTML seguro. Las llaves se escapan para que Resend no las tome como variables. */
-export const escapar = (t: string) =>
+const escapar = (t: string) =>
   t.replace(/[&<>"'{}]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** Texto de varias líneas a párrafos, con los links clickeables. */
-export function aParrafos(textoPlano: string): string {
+function aParrafos(textoPlano: string): string {
   return textoPlano
     .replace(/\r\n/g, "\n")
     .split(/\n{2,}/)
@@ -25,7 +25,7 @@ export function aParrafos(textoPlano: string): string {
         .trim()
         .split(/(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)])/g)
         .map((parte, i) =>
-          i % 2 ? `<a href="${escapar(parte)}" style="color:#561919">${escapar(parte)}</a>` : escapar(parte).replace(/\n/g, "<br>"),
+          i % 2 ? `<a href="${escapar(parte)}" style="color:#3f4125">${escapar(parte)}</a>` : escapar(parte).replace(/\n/g, "<br>"),
         )
         .join("");
       return `<p style="margin:0 0 16px">${html}</p>`;
@@ -43,23 +43,23 @@ type Plantilla = {
   pie: string;
 };
 
-export function plantilla({ idioma, titulo, cuerpo, boton, pie }: Plantilla): string {
+function plantilla({ idioma, titulo, cuerpo, boton, pie }: Plantilla): string {
   return `<!doctype html>
 <html lang="${idioma}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapar(titulo)}</title></head>
-<body style="margin:0;padding:0;background:#fceeee">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fceeee"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fffdf9;border:2px solid #f19aa0;border-radius:8px">
-<tr><td style="padding:28px 28px 8px;font-family:Georgia,'Times New Roman',serif;color:#561919;font-size:18px;line-height:1.5">
+<body style="margin:0;padding:0;background:#f1e7de">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1e7de"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fffaf5;border:2px solid #c98f84;border-radius:8px">
+<tr><td style="padding:28px 28px 8px;font-family:Georgia,'Times New Roman',serif;color:#3f4125;font-size:18px;line-height:1.5">
 <img src="${SITIO_URL}/marca/logo.jpg" width="72" height="72" alt="Por Amor al Arte" style="display:block;border-radius:36px;margin:0 0 20px">
 <h1 style="margin:0 0 16px;font-size:26px;line-height:1.25;font-weight:normal">${escapar(titulo)}</h1>
 ${cuerpo}
 ${
   boton
-    ? `<p style="margin:24px 0"><a href="${escapar(boton.url)}" style="display:inline-block;background:#561919;color:#fffdf9;text-decoration:none;padding:13px 26px;border-radius:26px">${escapar(boton.texto)}</a></p>`
+    ? `<p style="margin:24px 0"><a href="${escapar(boton.url)}" style="display:inline-block;background:#5f5e3a;color:#fffaf5;text-decoration:none;padding:13px 26px;border-radius:26px">${escapar(boton.texto)}</a></p>`
     : ""
 }
 </td></tr>
-<tr><td style="padding:16px 28px 24px;border-top:2px dotted #f19aa0;font-family:Georgia,'Times New Roman',serif;color:#7a4a45;font-size:15px;line-height:1.5">${pie}</td></tr>
+<tr><td style="padding:16px 28px 24px;border-top:2px dotted #c98f84;font-family:Georgia,'Times New Roman',serif;color:#5a5936;font-size:15px;line-height:1.5">${pie}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -67,7 +67,7 @@ ${
 
 type Envio = { para: string; asunto: string; html: string; /** Evita mandar dos veces el mismo email en 24 h. */ clave?: string };
 
-export function enviarEmail({ para, asunto, html, clave }: Envio): Promise<Respuesta> {
+function enviarEmail({ para, asunto, html, clave }: Envio): Promise<Respuesta> {
   return resend(
     "POST",
     "/emails",

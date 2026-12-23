@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { and, asc, desc, eq, inArray, ne } from "drizzle-orm";
 import { bloquesExtra, pdfsPatron, productos, textosProducto } from "@/db/esquema";
 import { getDB } from "./db";
@@ -134,14 +135,15 @@ export async function listarPatronesPublicos(idioma: Idioma, limite?: number): P
   }));
 }
 
-export async function leerPatronPorSlug(slug: string): Promise<PatronCompleto | null> {
+// `cache`: los metadatos y la página lo piden en la misma visita, y se consulta una sola vez.
+export const leerPatronPorSlug = cache(async (slug: string): Promise<PatronCompleto | null> => {
   const db = await getDB();
   const [fila] = await db
     .select({ id: productos.id })
     .from(productos)
     .where(and(eq(productos.slug, slug), eq(productos.tipo, "patron")));
   return fila ? leerPatron(fila.id) : null;
-}
+});
 
 /** El PDF en el idioma pedido; si no hay, el de español; si no, cualquiera. */
 export function pdfParaIdioma(patron: PatronCompleto, idioma: Idioma): PdfPatron | null {

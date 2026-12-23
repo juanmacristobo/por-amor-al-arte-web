@@ -4,7 +4,7 @@ export function Proximamente({ titulo, texto, etapa }: { titulo: string; texto: 
     <section>
       <h1 className="text-3xl font-semibold">{titulo}</h1>
       <p className="mt-3 max-w-prose">{texto}</p>
-      <p className="mt-6 inline-block rounded-lg bg-crema px-4 py-3 text-chocolate-suave">
+      <p className="mt-6 inline-block rounded-lg bg-lino px-4 py-3 text-musgo-suave">
         Esta sección llega en la Etapa {etapa}.
       </p>
     </section>

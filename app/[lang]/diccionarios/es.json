@@ -14,11 +14,13 @@
     "entrar": "Entrar",
     "panel": "Panel",
     "idioma": "Idioma",
-    "misCompras": "Mis compras"
+    "misCompras": "Mis compras",
+    "comoComprar": "Cómo comprar"
   },
   "hero": {
-    "titulo": "Crochet y tricot, explicados punto por punto",
-    "texto": "Soy María Silvina y enseño a tejer en Bahía Blanca. Acá encontrás mis patrones, mis cursos grabados y los horarios de mis clases.",
+    "titulo": "Por Amor al Arte",
+    "frase": "creamos este espacio para tejer con calma, con las manos y con el corazón.",
+    "texto": "Vas a aprender desde cero, paso a paso: de un ovillo a un objeto que ames.",
     "verPatrones": "Ver patrones",
     "verCursos": "Ver cursos",
     "altFoto": "Cuadraditos granny tejidos al crochet en rosa, menta, lila y blanco"
@@ -112,44 +114,100 @@
     }
   },
   "sobreMi": {
-    "titulo": "Sobre mí",
-    "parrafos": [
-      "Texto provisorio. Acá va la presentación de María Silvina: cómo empezó a tejer, qué le gusta enseñar y cómo son sus clases.",
-      "Lo va a escribir ella, y lo va a poder cambiar desde el panel cuando quiera."
+    "titulo": "¡Hola! Soy Silvina",
+    "frase": "Docente de profesión, tejedora por vocación",
+    "texto": "Conmigo vas a aprender a tejer crochet y tricot con explicaciones simples, y a descubrir el placer de tejer por amor al arte.",
+    "lista": [
+      "Crochet y tricot, paso a paso",
+      "Clases presenciales y cursos online",
+      "Patrones para tejer a tu ritmo",
+      "Tejidos por encargo"
     ],
-    "altFoto": "María Silvina con una remera que tejió ella"
+    "altFoto": "Silvina sonríe frente a su mesa, con un ovillo, una aguja de crochet y un tejido empezado"
+  },
+  "beneficios": {
+    "titulo": "Beneficios de tejer en grupo",
+    "lista": [
+      "Reduce el estrés y la ansiedad",
+      "Mejora la concentración y la memoria",
+      "Favorece la motricidad fina",
+      "Estimula la creatividad",
+      "Aumenta la autoestima",
+      "Crea vínculos",
+      "Construye comunidad"
+    ]
+  },
+  "comoComprar": {
+    "titulo": "Cómo comprar",
+    "pasos": [
+      {
+        "titulo": "Elegí",
+        "texto": "Entrá al patrón o al curso que te guste y tocá «Comprar»."
+      },
+      {
+        "titulo": "Iniciá sesión",
+        "texto": "Así tu compra queda guardada en tu cuenta."
+      },
+      {
+        "titulo": "Pagá",
+        "texto": "Por transferencia, en efectivo o con PayPal. Te muestro los datos en la pantalla."
+      },
+      {
+        "titulo": "Avisame",
+        "texto": "Cuando confirmo tu pago, te habilito el acceso. Lo encontrás en «Mis compras»."
+      }
+    ],
+    "encargos": "Las clases presenciales y los tejidos por encargo los coordinamos por WhatsApp.",
+    "escribir": "Escribime por WhatsApp"
+  },
+  "preguntas": {
+    "titulo": "Preguntas frecuentes",
+    "lista": [
+      {
+        "pregunta": "¿Necesito saber tejer para empezar?",
+        "respuesta": "No, podés aprender desde cero. Cada patrón te dice su nivel: si recién empezás, buscá los de nivel inicial.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "¿Cómo recibo lo que compré?",
+        "respuesta": "No hay envíos: los patrones y los cursos son digitales. Los encontrás en «Mis compras», entrando con la misma cuenta con la que compraste. El patrón lo ves en la página o lo descargás en PDF; el curso lo mirás desde el sitio.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "¿Cuánto tarda en habilitarse?",
+        "respuesta": "Confirmo cada pago a mano, apenas me llega. Si me mandás el comprobante por WhatsApp, lo encuentro más rápido.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "¿Qué formas de pago hay?",
+        "respuesta": "Transferencia bancaria o efectivo, en pesos. Si estás fuera de Argentina podés pagar con PayPal, en dólares.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "¿Por cuánto tiempo tengo acceso?",
+        "respuesta": "No vence. Podés volver a ver tus patrones y tus cursos todas las veces que necesites.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "¿Puedo devolver una compra?",
+        "respuesta": "Sí, dentro de los 10 días corridos y siempre que no hayas abierto ni descargado el producto. Si tiene una falla, podés pedir que lo corrija, un producto equivalente o la devolución de la plata, aunque lo hayas abierto.",
+        "verTerminos": true
+      },
+      {
+        "pregunta": "¿Dónde son las clases presenciales?",
+        "respuesta": "En Bahía Blanca, en Oveja Reina o en la zona de Terrada 2500. Escribime por WhatsApp y te cuento los detalles.",
+        "verTerminos": false
+      }
+    ]
   },
   "instagram": {
     "titulo": "En Instagram",
     "seguir": "Seguir a @poramoralartebb",
     "verPosteo": "Ver en Instagram"
   },
-  "newsletter": {
-    "titulo": "Novedades por email",
-    "texto": "Te aviso cuando salen patrones y cursos nuevos.",
-    "etiqueta": "Tu email",
-    "placeholder": "tu@email.com",
-    "boton": "Suscribirme",
-    "pronto": "Muy pronto vas a poder suscribirte.",
-    "enviando": "Enviando…",
-    "listo": "¡Casi listo! Te mandé un email: abrilo y tocá el botón para confirmar. Si no lo ves, mirá en spam.",
-    "errorEmail": "Revisá el email, parece que le falta algo.",
-    "error": "No se pudo completar la suscripción. Probá de nuevo más tarde.",
-    "confirmarTitulo": "Confirmá tu suscripción",
-    "confirmarTexto": "Vas a recibir un email en {email} cuando haya patrones o cursos nuevos. Te podés dar de baja cuando quieras.",
-    "confirmarBoton": "Confirmar suscripción",
-    "confirmarError": "No se pudo confirmar. Probá de nuevo en un rato.",
-    "confirmada": "¡Listo! Tu suscripción está confirmada",
-    "confirmadaTexto": "Te escribo cuando haya algo nuevo.",
-    "linkVencido": "Este link no funciona",
-    "linkVencidoTexto": "Puede que esté incompleto o que ya te hayas dado de baja. Dejá tu email de nuevo desde el inicio.",
-    "irInicio": "Ir al inicio",
-    "datos": "Uso tu email solo para mandarte novedades.",
-    "datosLink": "Política de privacidad"
-  },
   "pie": {
-    "lugar": "Bahía Blanca, Argentina",
-    "redes": "Redes"
+    "contacto": "Sigamos en contacto",
+    "lugar": "Bahía Blanca, Argentina"
   },
   "whatsapp": {
     "etiqueta": "Escribir por WhatsApp",
@@ -165,7 +223,7 @@
     "continuar": "Continuar",
     "entrarParaComprar": "Para comprar, primero iniciá sesión. Así tu compra queda guardada en tu cuenta.",
     "entrar": "Iniciar sesión",
-    "desdeAfuera": "¿Estás fuera de Argentina? Muy pronto vas a poder pagar con PayPal. Mientras tanto, escribime por WhatsApp.",
+    "desdeAfuera": "¿Estás fuera de Argentina? Para coordinar el pago, escribime por",
     "yaLoTenes": "Ya tenés acceso.",
     "verlo": "Ver el patrón",
     "numero": "Compra n.º {n}",
@@ -221,15 +279,7 @@
     "compraCurso": "Ya confirmé tu pago, así que tenés acceso a «{titulo}». Entrá con este mismo email y mirá las clases cuando quieras, todas las veces que necesites.\n\nQue lo disfrutes tejiendo.\nMaría Silvina",
     "botonPatron": "Ver el patrón",
     "botonCurso": "Empezar el curso",
-    "compraPie": "Compra n.º {n}, a nombre de {email}. Si tenés alguna duda, respondé este email.",
-    "altaAsunto": "Confirmá tu suscripción a Por Amor al Arte",
-    "altaTitulo": "Falta un paso",
-    "altaTexto": "Tocá el botón para confirmar que querés recibir un email cuando haya patrones y cursos nuevos.",
-    "altaBoton": "Confirmar suscripción",
-    "altaPie": "Si no pediste esto, no hagas nada: sin confirmar no te va a llegar ningún otro email.",
-    "novedadBoton": "Visitar el sitio",
-    "novedadPie": "Por Amor al Arte, Bahía Blanca, Argentina. Te llega este email porque te suscribiste a las novedades en el sitio.",
-    "novedadBaja": "No quiero recibir más estos emails"
+    "compraPie": "Compra n.º {n}, a nombre de {email}. Si tenés alguna duda, respondé este email."
   },
   "legales": {
     "etiqueta": "Información legal",

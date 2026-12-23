@@ -1,18 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Alegreya } from "next/font/google";
-import { ClerkProvider } from "@clerk/nextjs";
+import { Alegreya, Oooh_Baby } from "next/font/google";
 import { IDIOMAS } from "@/lib/idiomas";
+import { ClerkEnElPanel } from "./componentes/Sesion";
 import { getDiccionario, idiomaActual } from "./diccionarios";
 import "../globals.css";
 
-// Layout raíz: solo <html>, <body> y Clerk. El sitio público y el panel
+// Layout raíz: solo <html>, <body> y, en el panel, Clerk. El sitio público y el panel
 // tienen cada uno su propio layout: app/[lang]/(sitio) y app/[lang]/admin.
 
-// Alegreya: serif de origen caligráfico, con tono hecho a mano (ver PLAN.md).
-// Queda abierto cambiarla más adelante.
+// Alegreya para leer y Oooh Baby (la manuscrita, parecida a la de sus placas de Instagram) para
+// los títulos: clase `letra` en globals.css. Queda abierto cambiarlas más adelante.
 const alegreya = Alegreya({
   subsets: ["latin"],
   variable: "--fuente-alegreya",
+  display: "swap",
+});
+
+const letra = Oooh_Baby({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--fuente-letra",
   display: "swap",
 });
 
@@ -27,16 +34,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#fffdf9",
+  themeColor: "#fffaf5",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const idioma = await idiomaActual();
 
   return (
-    <html lang={idioma} className={alegreya.variable}>
+    <html lang={idioma} className={`${alegreya.variable} ${letra.variable}`}>
       <body className="min-h-dvh antialiased">
-        <ClerkProvider>{children}</ClerkProvider>
+        <ClerkEnElPanel>{children}</ClerkEnElPanel>
       </body>
     </html>
   );

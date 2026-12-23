@@ -22,7 +22,7 @@ export default async function PaginaPrivacidad() {
       ajustes={await leerAjustes()}
       t={t}
     >
-      <p lang="es" className="mt-9 rounded-lg border-2 border-crema px-5 py-4 text-base">
+      <p lang="es" className="mt-9 border-2 border-arena px-5 py-4 text-base">
         {LEYENDA_AAIP}
       </p>
     </DocumentoLegal>

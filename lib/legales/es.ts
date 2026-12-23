@@ -68,14 +68,14 @@ export const es: TextosLegales = {
       {
         titulo: "1. Datos y finalidad",
         parrafos: [
-          "Los datos personales que se recolectan en este sitio (el «Sitio») integran una base de datos a cargo de la persona identificada en «Responsable de los datos». Son los datos de la cuenta, de las compras y de su uso, de las solicitudes de arrepentimiento, de la suscripción a novedades y los datos técnicos de la conexión.",
-          "Se utilizan únicamente para gestionar la cuenta, los pagos, el acceso a los productos, las devoluciones y los reclamos, y para enviar novedades a quien las solicite. El Sitio no solicita ni almacena datos de tarjetas ni claves bancarias.",
+          "Los datos personales que se recolectan en este sitio (el «Sitio») integran una base de datos a cargo de la persona identificada en «Responsable de los datos». Son los datos de la cuenta, de las compras y de su uso y de las solicitudes de arrepentimiento, y los datos técnicos de la conexión.",
+          "Se utilizan únicamente para gestionar la cuenta, los pagos, el acceso a los productos, las devoluciones y los reclamos. El Sitio no solicita ni almacena datos de tarjetas ni claves bancarias.",
         ],
       },
       {
         titulo: "2. Datos obligatorios y opcionales",
         parrafos: [
-          "El email es obligatorio para comprar, solicitar una revocación o suscribirse; sin él, esas gestiones no pueden realizarse. Los campos señalados como opcionales pueden dejarse vacíos. Si los datos son inexactos, es posible que no se pueda entregar el producto ni responder la solicitud.",
+          "El email es obligatorio para comprar o solicitar una revocación; sin él, esas gestiones no pueden realizarse. Los campos señalados como opcionales pueden dejarse vacíos. Si los datos son inexactos, es posible que no se pueda entregar el producto ni responder la solicitud.",
         ],
       },
       {

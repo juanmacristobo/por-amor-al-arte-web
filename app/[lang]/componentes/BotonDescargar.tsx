@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { marcarPdf } from "@/lib/marcaAgua";
+import { botonPrincipal } from "./PantallaAviso";
 
 type Props = {
   url: string;
@@ -40,7 +41,7 @@ export function BotonDescargar({ url, nombreArchivo, marca, textos }: Props) {
         type="button"
         onClick={descargar}
         disabled={estado === "preparando"}
-        className="inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave disabled:opacity-60"
+        className={`disabled:opacity-60 ${botonPrincipal}`}
       >
         {estado === "preparando" ? textos.preparando : textos.descargar}
       </button>

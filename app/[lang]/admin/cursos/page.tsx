@@ -2,8 +2,10 @@ import { asegurarAdmin } from "@/lib/admin";
 import { listarCursosPanel } from "@/lib/cursos";
 import { urlPortada } from "@/lib/patrones";
 import { idiomaActual } from "../../diccionarios";
+import { Desplegable } from "../Desplegable";
 import { ListaProductos } from "../ListaProductos";
 import { MedidorEspacio } from "../MedidorEspacio";
+import { vacio } from "../estilos";
 import { FormNuevoPatron } from "../patrones/Formularios";
 
 const pesos = (c: number | null) =>
@@ -15,22 +17,18 @@ export default async function PaginaCursos() {
   const lista = await listarCursosPanel();
 
   return (
-    <section className="space-y-8">
+    <section className="space-y-6">
       <div>
         <h1 className="text-3xl font-semibold">Cursos</h1>
-        <p className="mt-3 max-w-prose">
-          Creá un curso con su nombre y después armá los módulos y las clases. Cada clase lleva un video de YouTube
-          subido como «No listado». Mientras sea borrador, nadie lo ve.
-        </p>
-      </div>
-
-      <div className="rounded-lg bg-rubor px-4 py-6 sm:px-6">
-        <h2 className="mb-4 text-2xl font-semibold">Nuevo curso</h2>
-        <FormNuevoPatron idioma={idioma} curso />
+        <p className="mt-1 mb-5 text-musgo-suave">Mientras un curso sea borrador, nadie lo ve.</p>
+        <Desplegable variante="accion" titulo="Nuevo curso" abierto={lista.length === 0}>
+          <p className="mb-4">Empezá por el nombre. Después armás los módulos y las clases, cada una con su video de YouTube subido como «No listado».</p>
+          <FormNuevoPatron idioma={idioma} curso />
+        </Desplegable>
       </div>
 
       {lista.length === 0 ? (
-        <p className="rounded-lg border-2 border-dashed border-chocolate/30 px-5 py-4">Todavía no hay cursos cargados.</p>
+        <p className={vacio}>Todavía no hay cursos cargados.</p>
       ) : (
         <ListaProductos
           items={lista.map((c) => ({

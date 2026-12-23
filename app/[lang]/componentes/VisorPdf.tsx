@@ -39,7 +39,7 @@ export function VisorPdf({ url, marca, textos }: { url: string; marca: string; t
           const pagina = await documento.getPage(n);
           const { width, height } = pagina.getViewport({ scale: 1 });
           const lugar = document.createElement("div");
-          lugar.className = "relative w-full overflow-hidden rounded-md bg-white shadow-[0_0_0_1px_var(--color-crema)]";
+          lugar.className = "relative w-full overflow-hidden bg-white shadow-[0_0_0_1px_var(--color-arena)]";
           lugar.style.aspectRatio = `${width} / ${height}`;
           lugar.dataset.pagina = String(n);
           lugar.setAttribute("role", "img");
@@ -106,9 +106,9 @@ export function VisorPdf({ url, marca, textos }: { url: string; marca: string; t
 
   return (
     <div>
-      {estado === "cargando" && <p className="py-6 text-chocolate-suave">{textos.cargando}</p>}
+      {estado === "cargando" && <p className="py-6 text-center text-musgo-suave">{textos.cargando}</p>}
       {estado === "error" && (
-        <p role="alert" className="rounded-lg bg-rubor px-4 py-3 font-medium">
+        <p role="alert" className="bg-rubor px-5 py-4 font-medium">
           {textos.error}
         </p>
       )}

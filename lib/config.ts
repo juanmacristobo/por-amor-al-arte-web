@@ -4,6 +4,7 @@
 export const INSTAGRAM_USUARIO = "poramoralartebb";
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_USUARIO}/`;
 export const FACEBOOK_URL = "https://www.facebook.com/poramoralartebb";
+export const TIKTOK_URL = "https://www.tiktok.com/@poramoralartebb";
 
 // WhatsApp de María Silvina (+54 9 291 575-2738) en el formato de wa.me: sin "+" ni espacios.
 export const WHATSAPP_NUMERO = "5492915752738";

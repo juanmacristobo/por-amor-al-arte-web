@@ -67,14 +67,14 @@ export const it: TextosLegales = {
       {
         titulo: "1. Dati e finalità",
         parrafos: [
-          "I dati personali raccolti su questo sito (il «Sito») fanno parte di una banca dati sotto la responsabilità della persona identificata in «Titolare del trattamento». Si tratta dei dati dell'account, degli acquisti e del loro utilizzo, delle richieste di recesso, dell'iscrizione alle novità e dei dati tecnici della connessione.",
-          "Sono utilizzati unicamente per gestire l'account, i pagamenti, l'accesso ai prodotti, i rimborsi e i reclami, e per inviare novità a chi ne faccia richiesta. Il Sito non richiede né conserva dati di carte né password bancarie.",
+          "I dati personali raccolti su questo sito (il «Sito») fanno parte di una banca dati sotto la responsabilità della persona identificata in «Titolare del trattamento». Si tratta dei dati dell'account, degli acquisti e del loro utilizzo, delle richieste di recesso e dei dati tecnici della connessione.",
+          "Sono utilizzati unicamente per gestire l'account, i pagamenti, l'accesso ai prodotti, i rimborsi e i reclami. Il Sito non richiede né conserva dati di carte né password bancarie.",
         ],
       },
       {
         titulo: "2. Dati obbligatori e facoltativi",
         parrafos: [
-          "L'indirizzo email è obbligatorio per acquistare, richiedere il recesso o iscriversi alle novità; in sua assenza, tali operazioni non possono essere effettuate. I campi indicati come facoltativi possono essere lasciati vuoti. Se i dati sono inesatti, potrebbe non essere possibile consegnare il prodotto né rispondere alla richiesta.",
+          "L'indirizzo email è obbligatorio per acquistare o richiedere il recesso; in sua assenza, tali operazioni non possono essere effettuate. I campi indicati come facoltativi possono essere lasciati vuoti. Se i dati sono inesatti, potrebbe non essere possibile consegnare il prodotto né rispondere alla richiesta.",
         ],
       },
       {

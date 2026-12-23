@@ -17,7 +17,7 @@ export function CopiarTexto({ texto, etiqueta, copiado }: { texto: string; etiqu
           // Si el navegador no deja copiar, el texto igual está a la vista para seleccionarlo.
         }
       }}
-      className="min-h-11 shrink-0 rounded-full border-2 border-chocolate px-4 font-medium hover:bg-chocolate hover:text-hilo"
+      className="min-h-11 shrink-0 rounded-full border-2 border-oliva-hondo px-4 font-medium! hover:bg-oliva-hondo hover:text-hilo"
     >
       <span aria-live="polite">{listo ? copiado : etiqueta}</span>
     </button>

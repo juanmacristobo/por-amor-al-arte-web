@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { listarCursosPublicos } from "@/lib/cursos";
 import { getDiccionario, idiomaActual } from "../../diccionarios";
+import { CabeceraPagina } from "../../componentes/PaginaInterna";
 import { TarjetaCurso } from "../../componentes/TarjetaCurso";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,22 +15,23 @@ export default async function CatalogoCursos() {
   const cursos = await listarCursosPublicos(idioma);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <div className="max-w-[40rem]">
-        <h1 className="text-5xl font-medium">{dic.cursos.titulo}</h1>
-        <p className="mt-3 text-chocolate-suave text-pretty">{dic.cursos.bajada}</p>
+    <main className="space-y-1.5 bg-white pb-1.5">
+      <CabeceraPagina titulo={dic.cursos.titulo} fondo="rubor">
+        <p className="mt-3 text-pretty">{dic.cursos.bajada}</p>
+      </CabeceraPagina>
+      <div className="bg-hilo px-4 py-10 sm:px-6 sm:py-14">
+        {cursos.length === 0 ? (
+          <p className="mx-auto max-w-[40rem] text-center text-pretty">{dic.cursos.vacio}</p>
+        ) : (
+          <ul className="mx-auto flex max-w-6xl flex-wrap justify-center gap-10 lg:gap-12">
+            {cursos.map((c, i) => (
+              <li key={c.id} className="w-full lg:w-[calc(50%-1.5rem)]">
+                <TarjetaCurso curso={c} idioma={idioma} dic={dic} prioridad={i < 2} Titulo="h2" />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      {cursos.length === 0 ? (
-        <p className="mt-10 max-w-[40rem] rounded-lg bg-rubor px-5 py-4">{dic.cursos.vacio}</p>
-      ) : (
-        <ul className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">
-          {cursos.map((c) => (
-            <li key={c.id}>
-              <TarjetaCurso curso={c} idioma={idioma} dic={dic} />
-            </li>
-          ))}
-        </ul>
-      )}
     </main>
   );
 }

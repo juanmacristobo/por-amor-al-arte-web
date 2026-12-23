@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TEXTOS_ERROR } from "@/lib/textos-error";
 import { getDiccionario, idiomaActual } from "../diccionarios";
 import { HebraSuelta } from "../componentes/HebraSuelta";
 import { PantallaAviso, botonPrincipal, botonSecundario } from "../componentes/PantallaAviso";
@@ -14,7 +15,7 @@ export default async function NoExiste() {
       dibujo={<HebraSuelta className="mb-8 h-auto w-full max-w-[26rem]" />}
     >
       <Link href={`/${idioma}`} className={botonPrincipal}>
-        {dic.newsletter.irInicio}
+        {TEXTOS_ERROR[idioma].inicio}
       </Link>
       <Link href={`/${idioma}/patrones`} className={botonSecundario}>
         {dic.hero.verPatrones}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useId, useMemo, useRef, useState } from "react";
+import { PUBLICACION, botonSecundario, campo, vacio } from "./estilos";
 
 export type ItemProducto = {
   id: number;
@@ -22,15 +23,6 @@ const FILTROS: { valor: Filtro; texto: string }[] = [
   { valor: "publicado", texto: "Publicados" },
   { valor: "borrador", texto: "Borradores" },
 ];
-
-// Los mismos colores que en Pagos, y siempre con la palabra: no hay que adivinar por el color.
-const ESTADO = {
-  publicado: { texto: "Publicado", etiqueta: "bg-green-700 text-white" },
-  borrador: { texto: "Borrador", etiqueta: "bg-amber-300 text-chocolate" },
-} as const;
-
-const campo =
-  "mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate";
 
 const nombre = (p: ItemProducto) => p.titulo ?? "Sin nombre";
 
@@ -79,6 +71,9 @@ export function ListaProductos({ items }: { items: ItemProducto[] }) {
   const visibles = useMemo(() => filtrarYOrdenar(items, busqueda, filtro, orden), [items, busqueda, filtro, orden]);
   const cantidad = (f: Filtro) => (f === "todos" ? items.length : items.filter((p) => p.estado === f).length);
 
+  // Sin filtros el conteo no aporta nada a la vista: queda solo para lectores de pantalla.
+  const filtrando = busqueda.trim() !== "" || filtro !== "todos";
+
   function limpiar() {
     setBusqueda("");
     setFiltro("todos");
@@ -88,7 +83,7 @@ export function ListaProductos({ items }: { items: ItemProducto[] }) {
 
   return (
     <div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_15rem]">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-[1fr_15rem]">
         <div>
           <label htmlFor={`${id}-buscar`} className="block font-medium">
             Buscar por nombre
@@ -115,25 +110,25 @@ export function ListaProductos({ items }: { items: ItemProducto[] }) {
             onChange={(e) => setOrden(e.target.value as Orden)}
             className={campo}
           >
-            <option value="nuevos">Más nuevos primero</option>
-            <option value="viejos">Más viejos primero</option>
+            <option value="nuevos">Más nuevos</option>
+            <option value="viejos">Más viejos</option>
             <option value="az">Nombre A a Z</option>
             <option value="za">Nombre Z a A</option>
           </select>
         </div>
       </div>
 
-      <div role="group" aria-label="Filtrar por estado" className="mt-4 flex flex-wrap gap-2">
+      <div role="group" aria-label="Filtrar por estado" className="mt-3 flex flex-wrap gap-1.5">
         {FILTROS.map(({ valor, texto }) => (
           <button
             key={valor}
             type="button"
             aria-pressed={filtro === valor}
             onClick={() => setFiltro(valor)}
-            className={`min-h-11 rounded-full border-2 px-4 font-medium ${
+            className={`min-h-11 rounded-full border-2 px-2.5 text-[15px]! font-medium! sm:px-4 ${
               filtro === valor
-                ? "border-chocolate bg-chocolate text-hilo"
-                : "border-chocolate/40 bg-white hover:border-chocolate hover:bg-rubor"
+                ? "border-oliva-hondo bg-oliva-hondo text-hilo"
+                : "border-oliva-hondo/40 bg-white hover:border-oliva-hondo hover:bg-rubor"
             }`}
           >
             {texto} ({cantidad(valor)})
@@ -141,42 +136,42 @@ export function ListaProductos({ items }: { items: ItemProducto[] }) {
         ))}
       </div>
 
-      <p ref={conteo} role="status" tabIndex={-1} className="mt-4 text-chocolate-suave">
+      <p ref={conteo} role="status" tabIndex={-1} className={filtrando ? "mt-3 text-base text-musgo-suave" : "solo-lector"}>
         Mostrando {visibles.length} de {items.length}
       </p>
 
       {visibles.length === 0 ? (
-        <div className="mt-3 rounded-lg border-2 border-dashed border-chocolate/30 px-5 py-4">
+        <div className={`mt-3 ${vacio}`}>
           <p className="break-words">{mensajeVacio(busqueda, filtro)}</p>
           <button
             type="button"
             onClick={limpiar}
-            className="mt-3 min-h-12 rounded-full border-2 border-chocolate px-6 text-lg font-medium hover:bg-rubor"
+            className={`mt-3 ${botonSecundario}`}
           >
             Limpiar filtros
           </button>
         </div>
       ) : (
-        <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
           {visibles.map((p) => (
             <li key={p.id}>
               <Link
                 href={p.href}
-                className="flex min-h-24 items-center gap-4 rounded-lg border-2 border-crema bg-white p-3 hover:border-rosa"
+                className="flex items-center gap-3 rounded-lg border-2 border-lino bg-white p-2.5 hover:border-rosa"
               >
                 {p.portada ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.portada} alt="" className="aspect-[4/5] w-16 shrink-0 rounded-md object-cover" />
+                  <img src={p.portada} alt="" className="aspect-[4/5] w-14 shrink-0 rounded-md object-cover" />
                 ) : (
-                  <span className="aspect-[4/5] w-16 shrink-0 rounded-md bg-crema" aria-hidden="true" />
+                  <span className="aspect-[4/5] w-14 shrink-0 rounded-md bg-lino" aria-hidden="true" />
                 )}
                 <span className="min-w-0">
-                  <span className="block truncate text-lg font-semibold">{nombre(p)}</span>
+                  <span className="line-clamp-2 font-semibold">{nombre(p)}</span>
                   <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className={`rounded-full px-3 py-0.5 text-base font-semibold ${ESTADO[p.estado].etiqueta}`}>
-                      {ESTADO[p.estado].texto}
+                    <span className={`rounded-full px-2.5 py-0.5 text-[15px] font-semibold ${PUBLICACION[p.estado].etiqueta}`}>
+                      {PUBLICACION[p.estado].texto}
                     </span>{" "}
-                    <span className="text-chocolate-suave">{p.gratis ? "Gratis" : p.precio || "Sin precio"}</span>
+                    <span className="text-base text-musgo-suave">{p.gratis ? "Gratis" : p.precio || "Sin precio"}</span>
                   </span>
                 </span>
               </Link>

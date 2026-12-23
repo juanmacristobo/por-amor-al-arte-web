@@ -14,11 +14,13 @@
     "entrar": "Accedi",
     "panel": "Pannello",
     "idioma": "Lingua",
-    "misCompras": "I miei acquisti"
+    "misCompras": "I miei acquisti",
+    "comoComprar": "Come acquistare"
   },
   "hero": {
-    "titulo": "Uncinetto e maglia, spiegati punto per punto",
-    "texto": "Sono María Silvina e insegno a lavorare a maglia e all'uncinetto a Bahía Blanca, in Argentina. Qui trovi i miei schemi, i miei corsi registrati e gli orari delle lezioni.",
+    "titulo": "Por Amor al Arte",
+    "frase": "è lo spazio che abbiamo creato per lavorare a maglia e all’uncinetto con calma, con le mani e con il cuore.",
+    "texto": "Imparerai da zero, passo dopo passo: da un gomitolo a un oggetto che amerai.",
     "verPatrones": "Vedi gli schemi",
     "verCursos": "Vedi i corsi",
     "altFoto": "Granny square all'uncinetto in rosa, menta, lilla e bianco"
@@ -112,44 +114,100 @@
     }
   },
   "sobreMi": {
-    "titulo": "Chi sono",
-    "parrafos": [
-      "Testo provvisorio. Qui María Silvina si presenta: come ha iniziato a lavorare a maglia, cosa le piace insegnare e come sono le sue lezioni.",
-      "Lo scriverà lei e potrà cambiarlo dal pannello quando vuole."
+    "titulo": "Ciao! Sono Silvina",
+    "frase": "Insegnante di professione, magliaia per vocazione",
+    "texto": "Con me imparerai l’uncinetto e la maglia con spiegazioni semplici, e scoprirai il piacere di creare per amore dell’arte.",
+    "lista": [
+      "Uncinetto e maglia, passo dopo passo",
+      "Lezioni in presenza e corsi online",
+      "Schemi da seguire con i tuoi tempi",
+      "Lavori su ordinazione"
     ],
-    "altFoto": "María Silvina con una maglia fatta da lei"
+    "altFoto": "Silvina sorride al suo tavolo, con un gomitolo, un uncinetto e un lavoro iniziato"
+  },
+  "beneficios": {
+    "titulo": "I benefici di lavorare in gruppo",
+    "lista": [
+      "Riduce lo stress e l’ansia",
+      "Migliora la concentrazione e la memoria",
+      "Favorisce la motricità fine",
+      "Stimola la creatività",
+      "Aumenta l’autostima",
+      "Crea legami",
+      "Costruisce comunità"
+    ]
+  },
+  "comoComprar": {
+    "titulo": "Come acquistare",
+    "pasos": [
+      {
+        "titulo": "Scegli",
+        "texto": "Apri lo schema o il corso che ti piace e tocca «Acquista»."
+      },
+      {
+        "titulo": "Accedi",
+        "texto": "Così il tuo acquisto resta salvato nel tuo account."
+      },
+      {
+        "titulo": "Paga",
+        "texto": "Con PayPal, oppure con bonifico o in contanti in Argentina. Ti mostro i dati sullo schermo."
+      },
+      {
+        "titulo": "Avvisami",
+        "texto": "Quando confermo il pagamento, ti sblocco l’acquisto. Lo trovi in «I miei acquisti»."
+      }
+    ],
+    "encargos": "Le lezioni in presenza e i lavori su ordinazione si concordano su WhatsApp.",
+    "escribir": "Scrivimi su WhatsApp"
+  },
+  "preguntas": {
+    "titulo": "Domande frequenti",
+    "lista": [
+      {
+        "pregunta": "Devo già saper lavorare a maglia o all’uncinetto?",
+        "respuesta": "No, puoi imparare da zero. Ogni schema indica il suo livello: se stai iniziando, cerca quelli di livello base.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Come ricevo quello che ho comprato?",
+        "respuesta": "Non ci sono spedizioni: gli schemi e i corsi sono digitali. Li trovi in «I miei acquisti», entrando con lo stesso account usato per comprare. Lo schema si legge sulla pagina o si scarica in PDF; il corso si guarda sul sito.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Quanto tempo ci vuole per avere l’accesso?",
+        "respuesta": "Confermo ogni pagamento a mano, appena mi arriva. Se mi mandi la ricevuta su WhatsApp, lo trovo prima.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Come posso pagare?",
+        "respuesta": "Da fuori Argentina con PayPal, in dollari. In Argentina con bonifico o in contanti, in pesos.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Per quanto tempo ho l’accesso?",
+        "respuesta": "Non scade. Puoi tornare ai tuoi schemi e ai tuoi corsi tutte le volte che vuoi.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Posso restituire un acquisto?",
+        "respuesta": "Sì, entro 10 giorni di calendario e se non hai aperto né scaricato il prodotto. Se è difettoso, puoi chiedere la correzione, un prodotto equivalente o il rimborso, anche se lo hai aperto.",
+        "verTerminos": true
+      },
+      {
+        "pregunta": "Dove si tengono le lezioni in presenza?",
+        "respuesta": "A Bahía Blanca, in Argentina, da Oveja Reina o in zona Terrada 2500. Scrivimi su WhatsApp e ti racconto i dettagli.",
+        "verTerminos": false
+      }
+    ]
   },
   "instagram": {
     "titulo": "Su Instagram",
     "seguir": "Segui @poramoralartebb",
     "verPosteo": "Vedi su Instagram"
   },
-  "newsletter": {
-    "titulo": "Novità via email",
-    "texto": "Ti avviso quando escono nuovi schemi e corsi.",
-    "etiqueta": "La tua email",
-    "placeholder": "tu@email.com",
-    "boton": "Iscriviti",
-    "pronto": "Presto potrai iscriverti.",
-    "enviando": "Invio in corso…",
-    "listo": "Ci siamo quasi! Ti ho mandato un'email: aprila e tocca il pulsante per confermare. Se non la vedi, controlla nello spam.",
-    "errorEmail": "Controlla l'email, sembra che manchi qualcosa.",
-    "error": "Non è stato possibile completare l'iscrizione. Riprova più tardi.",
-    "confirmarTitulo": "Conferma la tua iscrizione",
-    "confirmarTexto": "Riceverai un'email a {email} quando ci saranno nuovi schemi o corsi. Puoi annullare l'iscrizione quando vuoi.",
-    "confirmarBoton": "Conferma iscrizione",
-    "confirmarError": "Non è stato possibile confermare. Riprova tra un po'.",
-    "confirmada": "Fatto, iscrizione confermata!",
-    "confirmadaTexto": "Ti scrivo quando c'è qualcosa di nuovo.",
-    "linkVencido": "Questo link non funziona",
-    "linkVencidoTexto": "Potrebbe essere incompleto, o forse hai già annullato l'iscrizione. Lascia di nuovo la tua email dalla pagina iniziale.",
-    "irInicio": "Vai alla pagina iniziale",
-    "datos": "Uso la tua email solo per inviarti le novità.",
-    "datosLink": "Informativa sulla privacy"
-  },
   "pie": {
-    "lugar": "Bahía Blanca, Argentina",
-    "redes": "Social"
+    "contacto": "Restiamo in contatto",
+    "lugar": "Bahía Blanca, Argentina"
   },
   "whatsapp": {
     "etiqueta": "Scrivi su WhatsApp",
@@ -165,7 +223,7 @@
     "continuar": "Continua",
     "entrarParaComprar": "Per acquistare, accedi prima. Così il tuo acquisto resta salvato nel tuo account.",
     "entrar": "Accedi",
-    "desdeAfuera": "Sei fuori dall'Argentina? Presto potrai pagare con PayPal. Nel frattempo, scrivimi su WhatsApp.",
+    "desdeAfuera": "Sei fuori dall'Argentina? Per concordare il pagamento, scrivimi su",
     "yaLoTenes": "Hai già l'accesso.",
     "verlo": "Vedi lo schema",
     "numero": "Ordine n. {n}",
@@ -221,15 +279,7 @@
     "compraCurso": "Ho confermato il pagamento, quindi hai accesso a «{titulo}». Accedi con questa stessa email e guarda le lezioni quando vuoi, tutte le volte che ti serve.\n\nBuon lavoro all'uncinetto!\nMaría Silvina",
     "botonPatron": "Vedi lo schema",
     "botonCurso": "Inizia il corso",
-    "compraPie": "Acquisto n. {n}, a nome di {email}. Se hai dubbi, rispondi a questa email.",
-    "altaAsunto": "Conferma la tua iscrizione a Por Amor al Arte",
-    "altaTitulo": "Manca un passaggio",
-    "altaTexto": "Tocca il pulsante per confermare che vuoi ricevere un'email quando escono nuovi schemi e corsi.",
-    "altaBoton": "Conferma iscrizione",
-    "altaPie": "Se non l'hai chiesto tu, ignora questa email: senza conferma non ne riceverai altre.",
-    "novedadBoton": "Visita il sito",
-    "novedadPie": "Por Amor al Arte, Bahía Blanca, Argentina. Ricevi questa email perché hai chiesto di ricevere le novità dal sito.",
-    "novedadBaja": "Non voglio più ricevere queste email"
+    "compraPie": "Acquisto n. {n}, a nome di {email}. Se hai dubbi, rispondi a questa email."
   },
   "legales": {
     "etiqueta": "Informazioni legali",

@@ -9,9 +9,12 @@ import { IDIOMAS } from "@/lib/idiomas";
 import { leerPatron, urlPortada, type DatosPatron } from "@/lib/patrones";
 import { idiomaActual } from "../../../diccionarios";
 import { BotonConfirmar } from "../../BotonConfirmar";
+import { Desplegable } from "../../Desplegable";
+import { EstadoPublicacion } from "../../EstadoPublicacion";
 import { MedidorEspacio } from "../../MedidorEspacio";
+import { ayuda, botonTexto, volver } from "../../estilos";
 import { borrarBloque, borrarPatron, borrarPdf, moverBloque } from "../acciones";
-import { BotonPublicar, FormBloque, FormPatron } from "../Formularios";
+import { FormBloque, FormPatron } from "../Formularios";
 import { SubirArchivo } from "../SubirArchivo";
 
 const NOMBRE_IDIOMA = { es: "Español", en: "Inglés", it: "Italiano" } as const;
@@ -34,56 +37,49 @@ export default async function EditarPatron({ params }: PageProps<"/[lang]/admin/
   const titulo = patron.textos.es?.titulo ?? "Patrón sin nombre";
   const publicado = patron.estado === "publicado";
 
-  return (
-    <div className="space-y-10">
-      <div>
-        <Link href={`/${idioma}/admin/patrones`} className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">
-          Volver a patrones
-        </Link>
-        <h1 className="mt-2 text-3xl font-semibold">{titulo}</h1>
-        <p className="mt-2">
-          {publicado ? (
-            <span className="rounded-full bg-menta/60 px-3 py-1 font-medium">Publicado: se ve en el sitio</span>
-          ) : (
-            <span className="rounded-full bg-crema px-3 py-1 font-medium">Borrador: todavía no se ve en el sitio</span>
-          )}
-        </p>
-      </div>
+  // Se abre solo lo primero que falta; lo ya cargado queda plegado, con su resumen.
+  const cantidadPdfs = Object.keys(patron.pdfs).length;
+  const faltaPrecio = !patron.gratis && (!patron.precioArsCentavos || !patron.precioUsdCentavos);
+  const primero = !portada ? "foto" : cantidadPdfs === 0 ? "pdf" : faltaPrecio ? "datos" : "";
 
-      {/* Portada */}
-      <section aria-labelledby="t-portada" className="space-y-4">
-        <h2 id="t-portada" className="text-2xl font-semibold">
-          Foto de portada
-        </h2>
+  return (
+    <div className="max-w-3xl space-y-3">
+      <Link href={`/${idioma}/admin/patrones`} className={volver}>
+        Volver a patrones
+      </Link>
+      <h1 className="pb-2 text-3xl font-semibold break-words">{titulo}</h1>
+
+      <EstadoPublicacion id={id} publicado={publicado} hacenFalta="el nombre, la foto, al menos un PDF y el precio en pesos y en dólares (o marcarlo gratis)" />
+
+      <Desplegable titulo="Foto de portada" resumen={portada ? "Cargada" : "Falta"} falta={!portada} abierto={primero === "foto"}>
         <div className="flex flex-wrap items-end gap-5">
           {portada ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={portada} alt="" className="aspect-[4/5] w-40 rounded-lg border-2 border-crema object-cover" />
+            <img src={portada} alt="" className="aspect-[4/5] w-32 rounded-lg border-2 border-lino object-cover" />
           ) : (
-            <div className="flex aspect-[4/5] w-40 items-center justify-center rounded-lg border-2 border-dashed border-chocolate/30 px-3 text-center text-chocolate-suave">
+            <div className="flex aspect-[4/5] w-32 items-center justify-center rounded-lg border-2 border-dashed border-oliva-hondo/30 px-3 text-center text-musgo-suave">
               Sin foto
             </div>
           )}
           <SubirArchivo productoId={id} tipo="portada" texto={portada ? "Cambiar foto" : "Subir foto"} />
         </div>
-      </section>
+      </Desplegable>
 
-      {/* PDFs */}
-      <section aria-labelledby="t-pdfs" className="space-y-4">
-        <h2 id="t-pdfs" className="text-2xl font-semibold">
-          PDF del patrón
-        </h2>
-        <p className="max-w-prose">
-          Subí uno por idioma. Si falta el de un idioma, a quien visite en ese idioma se le ofrece el que haya.
-        </p>
-        <ul className="space-y-3">
+      <Desplegable
+        titulo="PDF del patrón"
+        resumen={cantidadPdfs === 0 ? "Falta" : IDIOMAS.filter((i) => patron.pdfs[i]).map((i) => NOMBRE_IDIOMA[i]).join(", ")}
+        falta={cantidadPdfs === 0}
+        abierto={primero === "pdf"}
+      >
+        <p className={ayuda}>Uno por idioma. Si falta el de un idioma, se ofrece el que haya.</p>
+        <ul className="mt-2 divide-y-2 divide-lino">
           {IDIOMAS.map((i) => {
             const pdf = patron.pdfs[i];
             return (
-              <li key={i} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border-2 border-crema bg-white px-4 py-3">
-                <div>
+              <li key={i} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-3">
+                <div className="min-w-0">
                   <p className="font-semibold">{NOMBRE_IDIOMA[i]}</p>
-                  <p className="text-chocolate-suave">
+                  <p className="text-base break-words text-musgo-suave">
                     {pdf ? `${pdf.nombreArchivo} (${formatearBytes(pdf.bytes)})` : "Sin PDF"}
                   </p>
                 </div>
@@ -101,14 +97,17 @@ export default async function EditarPatron({ params }: PageProps<"/[lang]/admin/
             );
           })}
         </ul>
-        <MedidorEspacio />
-      </section>
+        <div className="pt-3">
+          <MedidorEspacio />
+        </div>
+      </Desplegable>
 
-      {/* Datos y textos */}
-      <section aria-labelledby="t-datos" className="space-y-4">
-        <h2 id="t-datos" className="text-2xl font-semibold">
-          Nombre, descripción y datos
-        </h2>
+      <Desplegable
+        titulo="Nombre, descripción y precio"
+        resumen={faltaPrecio ? "Falta el precio" : undefined}
+        falta={faltaPrecio}
+        abierto={primero === "datos"}
+      >
         <FormPatron
           valores={{
             id,
@@ -126,35 +125,33 @@ export default async function EditarPatron({ params }: PageProps<"/[lang]/admin/
             ),
           }}
         />
-      </section>
+      </Desplegable>
 
-      {/* Material extra */}
-      <section aria-labelledby="t-extra" className="space-y-4">
-        <h2 id="t-extra" className="text-2xl font-semibold">
-          Material extra en la página
-        </h2>
-        <p className="max-w-prose">
-          Videos, links o textos que aparecen debajo del PDF. Si preferís, podés poner ese material directamente
-          dentro del PDF y dejar esto vacío.
+      <Desplegable
+        titulo="Material extra"
+        resumen={patron.bloques.length === 0 ? "Opcional" : patron.bloques.length === 1 ? "1 cargado" : `${patron.bloques.length} cargados`}
+      >
+        <p className={ayuda}>
+          Videos, links o textos que aparecen debajo del PDF. Si ya están adentro del PDF, dejá esto vacío.
         </p>
         {patron.bloques.length > 0 && (
-          <ul className="space-y-3">
+          <ul className="mt-2 divide-y-2 divide-lino">
             {patron.bloques.map((b, i) => (
-              <li key={b.id} className="rounded-lg border-2 border-crema bg-white px-4 py-3">
+              <li key={b.id} className="py-3">
                 <p className="font-semibold">
                   {NOMBRE_BLOQUE[b.tipo]}
                   {b.titulo.es ? `: ${b.titulo.es}` : ""}
                 </p>
-                {b.tipo === "video" && <p className="text-chocolate-suave">youtu.be/{b.valor}</p>}
-                {b.tipo === "link" && <p className="break-all text-chocolate-suave">{b.valor}</p>}
-                {b.tipo === "texto" && <p className="line-clamp-2 text-chocolate-suave">{b.contenido.es}</p>}
-                <div className="mt-2 flex flex-wrap gap-1">
+                {b.tipo === "video" && <p className="text-musgo-suave">youtu.be/{b.valor}</p>}
+                {b.tipo === "link" && <p className="break-all text-musgo-suave">{b.valor}</p>}
+                {b.tipo === "texto" && <p className="line-clamp-2 text-musgo-suave">{b.contenido.es}</p>}
+                <div className="-ml-3 flex flex-wrap">
                   {i > 0 && (
                     <form action={moverBloque}>
                       <input type="hidden" name="id" value={id} />
                       <input type="hidden" name="bloque" value={b.id} />
                       <input type="hidden" name="direccion" value="arriba" />
-                      <button type="submit" className="min-h-11 rounded-full px-4 font-medium underline underline-offset-4 hover:bg-rubor">
+                      <button type="submit" className={botonTexto}>
                         Subir
                       </button>
                     </form>
@@ -164,7 +161,7 @@ export default async function EditarPatron({ params }: PageProps<"/[lang]/admin/
                       <input type="hidden" name="id" value={id} />
                       <input type="hidden" name="bloque" value={b.id} />
                       <input type="hidden" name="direccion" value="abajo" />
-                      <button type="submit" className="min-h-11 rounded-full px-4 font-medium underline underline-offset-4 hover:bg-rubor">
+                      <button type="submit" className={botonTexto}>
                         Bajar
                       </button>
                     </form>
@@ -178,24 +175,16 @@ export default async function EditarPatron({ params }: PageProps<"/[lang]/admin/
             ))}
           </ul>
         )}
-        <div className="rounded-lg bg-rubor px-4 py-6 sm:px-6">
-          <h3 className="mb-5 text-xl font-semibold">Agregar material</h3>
-          <FormBloque id={id} />
+        <div className="mt-3">
+          <Desplegable variante="accion" titulo="Agregar material">
+            <FormBloque id={id} />
+          </Desplegable>
         </div>
-      </section>
+      </Desplegable>
 
-      {/* Publicar y borrar */}
-      <section aria-labelledby="t-publicar" className="space-y-4 border-t-2 border-crema pt-8">
-        <h2 id="t-publicar" className="text-2xl font-semibold">
-          {publicado ? "Visible en el sitio" : "Publicar"}
-        </h2>
-        {!publicado && (
-          <p className="max-w-prose">Para publicarlo hace falta el nombre, la foto, al menos un PDF y el precio (o marcarlo gratis).</p>
-        )}
-        <BotonPublicar id={id} publicado={publicado} />
-
+      <div className="pt-6">
         {cantidadCompras === 0 ? (
-          <form action={borrarPatron} className="pt-4">
+          <form action={borrarPatron} className="-ml-3">
             <input type="hidden" name="id" value={id} />
             <input type="hidden" name="idioma" value={idioma} />
             <BotonConfirmar pregunta={`¿Borrar «${titulo}» con sus PDFs y fotos? No se puede deshacer.`}>
@@ -203,12 +192,12 @@ export default async function EditarPatron({ params }: PageProps<"/[lang]/admin/
             </BotonConfirmar>
           </form>
         ) : (
-          <p className="pt-4 text-chocolate-suave">
-            Este patrón tiene {cantidadCompras === 1 ? "1 compra" : `${cantidadCompras} compras`}, así que no se puede
-            borrar: quienes lo compraron perderían el acceso. Si no querés venderlo más, ocultalo.
+          <p className={ayuda}>
+            No se puede borrar porque tiene {cantidadCompras === 1 ? "1 compra" : `${cantidadCompras} compras`}: quienes lo
+            compraron perderían el acceso. Si no querés venderlo más, ocultalo.
           </p>
         )}
-      </section>
+      </div>
     </div>
   );
 }

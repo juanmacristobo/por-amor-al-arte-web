@@ -7,25 +7,31 @@ import { listarCursosPublicos } from "@/lib/cursos";
 import { getDB } from "@/lib/db";
 import { posteosGuardados, urlFoto } from "@/lib/instagram";
 import { completar } from "@/lib/formato";
-import { emailsActivos } from "@/lib/resend";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
 import { listarPatronesPublicos } from "@/lib/patrones";
 import { getDiccionario, idiomaActual } from "../diccionarios";
-import { MarcoVintage } from "../componentes/MarcoVintage";
+import { BolsaConOvillo, LogoRed, OvilloPregunta } from "../componentes/iconos";
+import { Ondas } from "../componentes/Ondas";
+import { botonPrincipal, botonSecundario } from "../componentes/PantallaAviso";
 import { TarjetaPatron } from "../componentes/TarjetaPatron";
 import { TarjetaCurso } from "../componentes/TarjetaCurso";
-import { FormNewsletter } from "../componentes/FormNewsletter";
 
-// Home de la Etapa 1. El contenido es de ejemplo (lib/contenido-demo.ts);
-// desde la Etapa 2 sale de la base y lo carga María Silvina.
+// Los emojis de la presentación, en el mismo orden que `sobreMi.lista` del diccionario.
+const EMOJIS = ["🧶", "👩🏻‍🏫", "📖", "💝"];
+
+// La portada son bloques de color de lado a lado, separados por una línea blanca finita.
 export default async function Inicio() {
   const idioma = await idiomaActual();
   const dic = await getDiccionario();
-  const { whatsapp } = await leerAjustes();
-  const horarios = await leerHorariosPublicos();
-  const patrones = await listarPatronesPublicos(idioma, 4);
-  const cursos = await listarCursosPublicos(idioma, 4);
-  const guardados = await posteosGuardados(await getDB());
+  // Las consultas salen juntas: una detrás de otra, la página tardaba la suma de todas.
+  const [{ whatsapp }, horarios, patrones, cursos, guardados] = await Promise.all([
+    leerAjustes(),
+    leerHorariosPublicos(),
+    listarPatronesPublicos(idioma, 4),
+    listarCursosPublicos(idioma, 4),
+    getDB().then(posteosGuardados),
+  ]);
+  // Los últimos posteos, o los fijos si la cuenta todavía no está conectada.
   const posteos =
     guardados.length > 0
       ? guardados.map((p) => ({ url: p.url, foto: urlFoto(p.id), alt: p.texto }))
@@ -42,125 +48,167 @@ export default async function Inicio() {
   };
 
   return (
-    <main>
-      {/* Hero: el marco del logo como ventana a sus tejidos */}
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-8 pb-16 sm:px-6 lg:grid-cols-[1fr_minmax(0,26rem)] lg:gap-12 md:pt-14 lg:pb-24">
-        <MarcoVintage
-          src="/fotos/granny-squares.jpg"
-          alt={dic.hero.altFoto}
-          className="mx-auto w-full max-w-[19rem] sm:max-w-[22rem] lg:order-2 lg:max-w-none"
-        />
-        <div className="text-center lg:text-left">
-          <h1 className="text-[2.5rem] leading-[1.08] font-medium text-balance sm:text-5xl lg:text-[4rem]">
-            {dic.hero.titulo}
-          </h1>
-          <p className="mx-auto mt-5 max-w-[34rem] text-xl text-chocolate-suave text-pretty lg:mx-0">
-            {dic.hero.texto}
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <a
-              href="#patrones"
-              className="inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
-            >
-              {dic.hero.verPatrones}
-            </a>
-            <a
-              href="#cursos"
-              className="inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-6 text-lg font-medium hover:bg-rubor"
-            >
-              {dic.hero.verCursos}
-            </a>
+    <main className="space-y-1.5 bg-white pb-1.5">
+      <section className="grid gap-1.5 md:min-h-[32rem] md:grid-cols-2 lg:min-h-[35rem]">
+        <div className="relative grid place-items-center overflow-hidden bg-rubor px-5 pt-16 pb-32 text-center md:pb-24 lg:px-6 lg:py-14">
+          <Ondas fondo="portada" />
+          <div className="relative max-w-[34rem]">
+            <h1>
+              <span className="letra block text-[clamp(2.6rem,13.3vw,3.4rem)] sm:max-md:text-7xl lg:text-[4rem] xl:text-[5.25rem]">{dic.hero.titulo}</span>
+              <span className="mt-4 block text-2xl leading-snug text-balance sm:text-[1.75rem]">{dic.hero.frase}</span>
+            </h1>
+            <p className="mt-4 text-pretty text-musgo-suave">{dic.hero.texto}</p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <a href="#patrones" className={botonPrincipal}>
+                {dic.hero.verPatrones}
+              </a>
+              <a href="#cursos" className={botonSecundario}>
+                {dic.hero.verCursos}
+              </a>
+            </div>
           </div>
+        </div>
+        <div className="relative aspect-[5/4] sm:max-md:aspect-[16/9] md:aspect-auto">
+          <picture>
+            <source
+              type="image/avif"
+              srcSet="/fotos/granny-squares-540.avif 540w, /fotos/granny-squares-912.avif 912w"
+              sizes="(min-width: 768px) 50vw, 100vw"
+            />
+            <img
+              src="/fotos/granny-squares.jpg"
+              alt={dic.hero.altFoto}
+              fetchPriority="high"
+              className="absolute inset-0 size-full object-cover"
+            />
+          </picture>
         </div>
       </section>
 
-      <div className="puntada" aria-hidden="true" />
-
-      {/* Patrones */}
-      <section id="patrones" aria-labelledby="t-patrones" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <Encabezado id="t-patrones" titulo={dic.patrones.titulo} bajada={dic.patrones.bajada} />
-        {patrones.length === 0 ? (
-          <p className="mt-10 max-w-[40rem] rounded-lg bg-rubor px-5 py-4">{dic.patrones.vacio}</p>
-        ) : (
-          <>
-            <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
-              {patrones.map((p) => (
-                <li key={p.id}>
-                  <TarjetaPatron patron={p} idioma={idioma} dic={dic} />
+      <section id="sobre-mi" aria-labelledby="t-sobre-mi" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[29rem] md:grid-cols-[63fr_37fr] lg:min-h-[33rem]">
+        <div className="grid place-items-center bg-arena px-5 py-14 text-center sm:px-10">
+          <div className="max-w-[42rem]">
+            <Titulo id="t-sobre-mi">{dic.sobreMi.titulo}</Titulo>
+            <p className="mt-3 text-xl font-bold">{dic.sobreMi.frase}</p>
+            <p className="mx-auto mt-4 max-w-[36rem] text-pretty">{dic.sobreMi.texto}</p>
+            <ul className="mx-auto mt-6 grid w-fit gap-x-8 gap-y-2 text-left sm:max-md:grid-cols-[auto_auto] lg:grid-cols-[auto_auto]">
+              {dic.sobreMi.lista.map((texto, i) => (
+                <li key={texto} className="flex items-center gap-3">
+                  <span aria-hidden="true" className="text-2xl leading-none">
+                    {EMOJIS[i]}
+                  </span>
+                  {texto}
                 </li>
               ))}
             </ul>
-            <Link
-              href={`/${idioma}/patrones`}
-              className="mt-10 inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-6 text-lg font-medium hover:bg-rubor"
-            >
-              {dic.patrones.verTodos}
-            </Link>
-          </>
-        )}
+          </div>
+        </div>
+        <div className="relative aspect-[4/5] sm:max-md:aspect-square md:aspect-auto">
+          <Image
+            src="/fotos/silvina.webp"
+            alt={dic.sobreMi.altFoto}
+            fill
+            sizes="(min-width: 768px) 37vw, 100vw"
+            className="object-cover object-[50%_24%]"
+          />
+        </div>
       </section>
 
-      <div className="puntada" aria-hidden="true" />
-
-      {/* Cursos grabados */}
-      <section id="cursos" aria-labelledby="t-cursos" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <Encabezado id="t-cursos" titulo={dic.cursos.titulo} bajada={dic.cursos.bajada} />
-        {cursos.length === 0 ? (
-          <p className="mt-10 max-w-[40rem] rounded-lg bg-rubor px-5 py-4">{dic.cursos.vacio}</p>
-        ) : (
-          <>
-            <ul className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">
-              {cursos.map((c) => (
-                <li key={c.id}>
-                  <TarjetaCurso curso={c} idioma={idioma} dic={dic} />
-                </li>
-              ))}
-            </ul>
-            <Link
-              href={`/${idioma}/cursos`}
-              className="mt-10 inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-6 text-lg font-medium hover:bg-rubor"
-            >
-              {dic.cursos.verTodos}
-            </Link>
-          </>
-        )}
+      <section id="patrones" aria-labelledby="t-patrones" className="scroll-mt-[4.4rem] bg-lino px-4 py-14 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <Encabezado id="t-patrones" titulo={dic.patrones.titulo} bajada={dic.patrones.bajada} />
+          {patrones.length === 0 ? (
+            <p className="mt-6 text-center">{dic.patrones.vacio}</p>
+          ) : (
+            <>
+              {/* Con pocos patrones quedan centrados, en vez de dejar un hueco a la derecha. */}
+              <ul className="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-6">
+                {patrones.map((p) => (
+                  <li key={p.id} className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]">
+                    <TarjetaPatron patron={p} idioma={idioma} dic={dic} />
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-10 text-center">
+                <Link href={`/${idioma}/patrones`} className={botonSecundario}>
+                  {dic.patrones.verTodos}
+                </Link>
+              </p>
+            </>
+          )}
+        </div>
       </section>
 
-      {/* Clases presenciales: la agenda sobre las rayas del logo */}
-      <section id="clases" aria-labelledby="t-clases" className="rayas py-16">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <div className="rounded-lg border-2 border-chocolate bg-hilo px-5 py-8 sm:px-10">
+      <section id="cursos" aria-labelledby="t-cursos" className="scroll-mt-[4.4rem] bg-hilo px-4 py-14 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <Encabezado id="t-cursos" titulo={dic.cursos.titulo} bajada={dic.cursos.bajada} />
+          {cursos.length === 0 ? (
+            <p className="mt-6 text-center">{dic.cursos.vacio}</p>
+          ) : (
+            <>
+              <ul className="mt-10 flex flex-wrap justify-center gap-10 lg:gap-12">
+                {cursos.map((c) => (
+                  <li key={c.id} className="w-full lg:w-[calc(50%-1.5rem)]">
+                    <TarjetaCurso curso={c} idioma={idioma} dic={dic} />
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-10 text-center">
+                <Link href={`/${idioma}/cursos`} className={botonSecundario}>
+                  {dic.cursos.verTodos}
+                </Link>
+              </p>
+            </>
+          )}
+        </div>
+      </section>
+
+      <section id="clases" aria-labelledby="t-clases" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[29rem] md:grid-cols-[47fr_53fr]">
+        <div className="relative aspect-[4/3] sm:max-md:aspect-[16/9] md:aspect-auto">
+          <Image
+            src="/fotos/vinchas-chenille.webp"
+            alt=""
+            fill
+            sizes="(min-width: 768px) 47vw, 100vw"
+            className="object-cover object-[50%_65%]"
+          />
+        </div>
+        <div className="grid place-items-center bg-oliva-hondo px-4 py-14 text-hilo sm:px-10">
+          <div className="w-full max-w-[36rem] text-center">
             <Encabezado id="t-clases" titulo={dic.clases.titulo} bajada={dic.clases.bajada} />
             {horarios.length === 0 ? (
-              <p className="mt-8 text-pretty">{dic.clases.sinHorarios}</p>
+              <p className="mt-6 text-pretty">{dic.clases.sinHorarios}</p>
             ) : (
-              <ul className="mt-8">
+              <ul className="mt-6 text-left">
                 {horarios.map((h, i) => (
                   <li
                     key={h.id}
                     className={
-                      "grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-4 sm:grid-cols-[9rem_1fr_auto_auto]" +
-                      (i > 0 ? " border-t border-dashed border-chocolate/40" : "")
+                      "grid grid-cols-[1fr_auto] items-center gap-x-4 py-2.5" + (i > 0 ? " border-t border-hilo/35" : "")
                     }
                   >
-                    <p className="text-xl font-medium">
-                      {dic.clases.dias[h.dia]} {h.hora}
-                    </p>
-                    <p className="order-3 text-chocolate-suave sm:order-none">{dic.clases.lugares[h.lugar]}</p>
-                    <p
-                      className={
-                        "justify-self-end rounded-full px-3 py-0.5 text-base " +
-                        (h.hayCupo ? "bg-menta/45" : "bg-crema text-chocolate-suave")
-                      }
-                    >
-                      {h.hayCupo ? dic.clases.hayCupo : dic.clases.completo}
-                    </p>
+                    <div>
+                      <p className="text-xl font-medium">
+                        {dic.clases.dias[h.dia]} {h.hora}
+                      </p>
+                      <p>
+                        {dic.clases.lugares[h.lugar]}
+                        <span
+                          className={
+                            "ml-3 inline-block rounded-full px-2.5 text-base text-musgo " +
+                            (h.hayCupo ? "bg-salvia" : "bg-arena")
+                          }
+                        >
+                          {h.hayCupo ? dic.clases.hayCupo : dic.clases.completo}
+                        </span>
+                      </p>
+                    </div>
                     <a
                       href={enlaceWhatsApp(whatsapp, mensajeClase(h))}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${dic.clases.consultarClase}: ${dic.clases.dias[h.dia]} ${h.hora}, ${dic.clases.lugares[h.lugar]}`}
-                      className="order-4 inline-flex min-h-11 items-center justify-self-end rounded-full px-3 font-medium underline decoration-rosa decoration-2 underline-offset-4 hover:bg-rubor sm:order-none"
+                      className="inline-flex min-h-11 items-center rounded-full px-3 font-medium underline decoration-rosa decoration-2 underline-offset-4 hover:bg-musgo"
                     >
                       {dic.clases.consultarClase}
                     </a>
@@ -172,93 +220,148 @@ export default async function Inicio() {
               href={enlaceWhatsApp(whatsapp, dic.clases.mensaje)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
+              className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-hilo px-6 text-lg font-medium text-musgo hover:bg-rosa"
             >
+              <LogoRed red="whatsapp" className="size-5" />
               {dic.clases.consultar}
             </a>
           </div>
         </div>
       </section>
 
-      {/* Sobre mí */}
-      <section id="sobre-mi" aria-labelledby="t-sobre-mi" className="mx-auto max-w-5xl px-4 py-20 sm:px-6">
-        <div className="grid items-center gap-10 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-14">
-          <Image
-            src="/fotos/maria-silvina.jpg"
-            alt={dic.sobreMi.altFoto}
-            width={360}
-            height={640}
-            sizes="18rem"
-            className="mx-auto aspect-[3/4] w-full max-w-[16rem] rounded-t-full border-2 border-chocolate object-cover object-top p-1.5 md:max-w-none"
-          />
-          <div>
-            <h2 id="t-sobre-mi" className="text-4xl font-medium sm:text-5xl">
-              {dic.sobreMi.titulo}
-            </h2>
-            <p className="mt-2 text-2xl italic text-chocolate-suave">María Silvina</p>
-            <div className="mt-6 max-w-[36rem] space-y-4 text-pretty">
-              {dic.sobreMi.parrafos.map((texto) => (
-                <p key={texto}>{texto}</p>
-              ))}
-            </div>
+      <section aria-labelledby="t-beneficios" className="relative grid place-items-center overflow-hidden bg-rubor px-5 py-16 lg:min-h-[26rem]">
+        <Ondas fondo="beneficios" />
+        <div className="relative">
+          <Titulo id="t-beneficios" className="text-center">
+            {dic.beneficios.titulo}
+          </Titulo>
+          <ul className="mx-auto mt-8 w-fit gap-x-14 text-xl sm:columns-2">
+            {dic.beneficios.lista.map((texto) => (
+              <li key={texto} className="flex gap-3 py-1.5">
+                <span aria-hidden="true">+</span>
+                {texto}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="como-comprar" aria-labelledby="t-como-comprar" className="scroll-mt-[4.4rem] rayas px-4 py-10 sm:px-6">
+        {/* La línea de puntos de adentro es la del borde del logo. */}
+        <div className="mx-auto max-w-6xl bg-hilo px-6 py-9 outline-2 -outline-offset-10 outline-cuarzo outline-dotted sm:px-12">
+          <div className="flex flex-col items-center gap-x-5 sm:flex-row sm:justify-center">
+            <BolsaConOvillo className="size-16 shrink-0" />
+            <Titulo id="t-como-comprar" className="text-center">
+              {dic.comoComprar.titulo}
+            </Titulo>
+          </div>
+          <ol className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+            {dic.comoComprar.pasos.map((paso, i) => (
+              <li key={paso.titulo}>
+                <h3 className="flex items-baseline gap-2 text-2xl font-medium">
+                  <span className="letra text-4xl">{i + 1}</span>
+                  {paso.titulo}
+                </h3>
+                <p className="mt-1 text-pretty">{paso.texto}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-7 flex flex-col items-center justify-center gap-x-6 gap-y-4 border-t border-arena pt-6 text-center md:flex-row">
+            <p className="text-pretty">{dic.comoComprar.encargos}</p>
+            <a
+              href={enlaceWhatsApp(whatsapp, dic.whatsapp.mensaje)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${botonPrincipal} shrink-0 gap-2.5`}
+            >
+              <LogoRed red="whatsapp" className="size-5" />
+              {dic.comoComprar.escribir}
+            </a>
           </div>
         </div>
       </section>
 
-      <div className="puntada" aria-hidden="true" />
-
-      {/* Instagram: los últimos posteos, o los fijos si la cuenta todavía no está conectada */}
-      <section aria-labelledby="t-instagram" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="t-instagram" className="text-4xl font-medium sm:text-5xl">
-            {dic.instagram.titulo}
-          </h2>
-          <a
-            href={INSTAGRAM_URL}
-            className="inline-flex min-h-11 items-center text-lg underline decoration-rosa decoration-2 underline-offset-4 hover:decoration-chocolate"
-          >
-            {dic.instagram.seguir}
-          </a>
+      <section id="preguntas" aria-labelledby="t-preguntas" className="scroll-mt-[4.4rem] grid gap-1.5 md:grid-cols-[37fr_63fr]">
+        <div className="grid place-items-center bg-cuarzo px-5 py-10 text-center">
+          <div>
+            <OvilloPregunta className="mx-auto size-20" />
+            <Titulo id="t-preguntas" className="mt-3">
+              {dic.preguntas.titulo}
+            </Titulo>
+          </div>
         </div>
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-          {posteos.map((p) => (
-            <li key={p.url}>
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className="block rounded-md">
-                <Image
-                  src={p.foto}
-                  alt={p.alt ? `${p.alt}. ${dic.instagram.verPosteo}` : dic.instagram.verPosteo}
-                  width={360}
-                  height={640}
-                  sizes="(min-width: 768px) 22vw, 45vw"
-                  className="aspect-[4/5] w-full rounded-md object-cover hover:opacity-90"
-                />
-              </a>
-            </li>
+        <div className="bg-hilo px-5 py-6 sm:px-10 lg:py-9">
+          {dic.preguntas.lista.map((p, i) => (
+            <details key={p.pregunta} className={"group max-w-[46rem]" + (i > 0 ? " border-t border-arena" : "")}>
+              <summary className="flex min-h-13 cursor-pointer items-center justify-between gap-4 py-2 text-xl leading-snug font-medium">
+                {p.pregunta}
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="w-4 shrink-0">
+                  <path d="M2 8h12" />
+                  <path d="M8 2v12" className="group-open:hidden" />
+                </svg>
+              </summary>
+              <div className="pb-4 text-pretty">
+                <p>{p.respuesta}</p>
+                {p.verTerminos && (
+                  <Link
+                    href={`/${idioma}/terminos#devoluciones`}
+                    className="inline-flex min-h-11 items-center underline decoration-cuarzo decoration-2 underline-offset-4"
+                  >
+                    {dic.legales.terminos}
+                  </Link>
+                )}
+              </div>
+            </details>
           ))}
-        </ul>
+        </div>
       </section>
 
-      {/* Newsletter. Sin la clave de Resend, el formulario se ve desactivado. */}
-      <section aria-labelledby="t-newsletter" className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
-        <div className="rounded-lg bg-rubor px-5 py-10 sm:px-10">
-          <h2 id="t-newsletter" className="text-3xl font-medium sm:text-4xl">
-            {dic.newsletter.titulo}
-          </h2>
-          <p className="mt-2 text-chocolate-suave">{dic.newsletter.texto}</p>
-          <FormNewsletter idioma={idioma} activo={emailsActivos()} textos={dic.newsletter} />
+      <section aria-labelledby="t-instagram" className="bg-hilo px-4 py-14 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <Titulo id="t-instagram" className="text-center">
+            {dic.instagram.titulo}
+          </Titulo>
+          <ul className="mt-8 grid grid-cols-2 gap-1.5 md:grid-cols-4">
+            {posteos.map((p) => (
+              <li key={p.url}>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
+                  <Image
+                    src={p.foto}
+                    alt={p.alt ? `${p.alt}. ${dic.instagram.verPosteo}` : dic.instagram.verPosteo}
+                    width={360}
+                    height={640}
+                    sizes="(min-width: 768px) 22vw, 45vw"
+                    className="aspect-[4/5] w-full object-cover hover:opacity-90"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-center">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`${botonSecundario} gap-2.5`}>
+              <LogoRed red="instagram" className="size-5" />
+              {dic.instagram.seguir}
+            </a>
+          </p>
         </div>
       </section>
     </main>
   );
 }
 
+function Titulo({ id, className = "", children }: { id: string; className?: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className={`letra text-5xl text-balance sm:text-6xl ${className}`}>
+      {children}
+    </h2>
+  );
+}
+
 function Encabezado({ id, titulo, bajada }: { id: string; titulo: string; bajada: string }) {
   return (
-    <div className="max-w-[40rem]">
-      <h2 id={id} className="text-4xl font-medium sm:text-5xl">
-        {titulo}
-      </h2>
-      <p className="mt-3 text-chocolate-suave text-pretty">{bajada}</p>
+    <div className="mx-auto max-w-[40rem] text-center">
+      <Titulo id={id}>{titulo}</Titulo>
+      <p className="mt-3 text-pretty">{bajada}</p>
     </div>
   );
 }

@@ -183,7 +183,9 @@ export const horarios = sqliteTable("horarios", {
   activo: integer("activo", { mode: "boolean" }).notNull().default(true),
 });
 
-// ---------- Newsletter ----------
+// ---------- Newsletter (sin uso) ----------
+// El newsletter se sacó del sitio y del panel el 2026-12-22. Estas dos tablas quedaron
+// sin uso, con sus datos, por si vuelve. No borrarlas ni generar una migración que las borre.
 
 export const suscriptores = sqliteTable(
   "suscriptores",

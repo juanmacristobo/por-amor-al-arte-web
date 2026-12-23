@@ -4,6 +4,8 @@ import { leerTodosLosHorarios } from "@/lib/horarios";
 import { idiomaActual } from "../../diccionarios";
 import { alternarActivo, alternarCupo, borrarHorario } from "./acciones";
 import { BotonConfirmar } from "../BotonConfirmar";
+import { Desplegable } from "../Desplegable";
+import { botonTexto, vacio } from "../estilos";
 import { FormHorario } from "./FormHorario";
 import { NOMBRE_DIA, NOMBRE_LUGAR } from "./textos";
 
@@ -13,59 +15,56 @@ export default async function PaginaHorarios() {
   const lista = await leerTodosLosHorarios();
 
   return (
-    <section>
+    <section className="max-w-3xl">
       <h1 className="text-3xl font-semibold">Horarios</h1>
-      <p className="mt-3 max-w-prose">
-        Los horarios de tus clases presenciales. Tocá «Hay lugar» o «Completo» para cambiarlo al instante. Los ocultos no
-        aparecen en el sitio.
-      </p>
+      <p className="mt-1 mb-5 text-musgo-suave">Tocá «Hay lugar» o «Completo» para cambiarlo al instante.</p>
+      <Desplegable variante="accion" titulo="Agregar un horario" abierto={lista.length === 0}>
+        <FormHorario idioma={idioma} />
+      </Desplegable>
 
       {lista.length === 0 ? (
-        <p className="mt-6 rounded-lg bg-rubor px-5 py-4">Todavía no cargaste horarios. Agregá el primero acá abajo.</p>
+        <p className={`mt-5 ${vacio}`}>Todavía no cargaste horarios.</p>
       ) : (
-        <ul className="mt-6 space-y-3">
+        <ul className="mt-5 space-y-2.5">
           {lista.map((h) => {
             const descripcion = `${NOMBRE_DIA[h.dia].toLowerCase()} ${h.hora}`;
             return (
               <li
                 key={h.id}
-                className={"rounded-lg border-2 px-4 py-4 sm:px-5 " + (h.activo ? "border-crema bg-white" : "border-dashed border-chocolate/30")}
+                className={"rounded-lg border-2 px-4 pt-3 pb-1 sm:px-5 " + (h.activo ? "border-lino bg-white" : "border-dashed border-oliva-hondo/30")}
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <p className="text-xl font-semibold">
-                    {NOMBRE_DIA[h.dia]} {h.hora}
-                  </p>
-                  <p className="text-chocolate-suave">{NOMBRE_LUGAR[h.lugar]}</p>
-                </div>
-                {!h.activo && <p className="mt-1 font-medium text-chocolate-suave">Oculto: no se ve en el sitio.</p>}
-                {h.nota && <p className="mt-1 text-chocolate-suave">Nota: {h.nota}</p>}
-
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <form action={alternarCupo}>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xl font-semibold">
+                      {NOMBRE_DIA[h.dia]} {h.hora}
+                    </p>
+                    <p className="text-base text-musgo-suave">{NOMBRE_LUGAR[h.lugar]}</p>
+                  </div>
+                  <form action={alternarCupo} className="shrink-0">
                     <input type="hidden" name="id" value={h.id} />
                     <button
                       type="submit"
                       aria-label={`${h.hayCupo ? "Hay lugar" : "Completo"}. Tocá para cambiar.`}
-                      className={
-                        "min-h-12 rounded-full px-5 font-semibold " +
-                        (h.hayCupo ? "bg-menta/60 hover:bg-menta" : "bg-crema hover:bg-rosa-suave")
-                      }
+                      className="flex min-h-12 items-center gap-2.5 -mr-2 rounded-full px-2 font-semibold! hover:bg-rubor"
                     >
                       {h.hayCupo ? "Hay lugar" : "Completo"}
+                      {/* Se ve como el interruptor del iPhone: prendido, hay lugar. */}
+                      <span aria-hidden="true" className={"flex h-7 w-12 rounded-full p-0.5 " + (h.hayCupo ? "justify-end bg-green-700" : "bg-oliva-hondo/40")}>
+                        <span className="size-6 rounded-full bg-white" />
+                      </span>
                     </button>
                   </form>
-                  <Link
-                    href={`/${idioma}/admin/horarios/${h.id}`}
-                    className="inline-flex min-h-11 items-center rounded-full px-4 font-medium underline underline-offset-4 hover:bg-rubor"
-                  >
+                </div>
+                {!h.activo && <p className="mt-1 text-base font-semibold">Oculto: no se ve en el sitio.</p>}
+                {h.nota && <p className="mt-1 text-base text-musgo-suave">Nota: {h.nota}</p>}
+
+                <div className="mt-1 -ml-3 flex flex-wrap">
+                  <Link href={`/${idioma}/admin/horarios/${h.id}`} className={botonTexto}>
                     Editar
                   </Link>
                   <form action={alternarActivo}>
                     <input type="hidden" name="id" value={h.id} />
-                    <button
-                      type="submit"
-                      className="min-h-11 rounded-full px-4 font-medium underline underline-offset-4 hover:bg-rubor"
-                    >
+                    <button type="submit" className={botonTexto}>
                       {h.activo ? "Ocultar" : "Mostrar"}
                     </button>
                   </form>
@@ -79,11 +78,6 @@ export default async function PaginaHorarios() {
           })}
         </ul>
       )}
-
-      <div className="mt-10 rounded-lg bg-rubor px-4 py-6 sm:px-6">
-        <h2 className="mb-5 text-2xl font-semibold">Agregar un horario</h2>
-        <FormHorario idioma={idioma} />
-      </div>
     </section>
   );
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { evaluar, type arrepentimientosPendientes, type Veredicto } from "@/lib/arrepentimientos";
 import { formatearFecha } from "@/lib/compras";
 import { formatearPrecio } from "@/lib/formato";
+import { ayuda, botonPrincipal } from "../estilos";
 import { BotonConfirmar } from "../BotonConfirmar";
 import { resolverArrepentimiento } from "./acciones";
 
@@ -24,7 +25,7 @@ const VEREDICTO: Record<Veredicto, { texto: string; ayuda: string; etiqueta: str
   pendiente: {
     texto: "Pago sin confirmar",
     ayuda: "Si la plata llegó, devolvela. Después rechazá la compra acá abajo.",
-    etiqueta: "bg-amber-300 text-chocolate",
+    etiqueta: "bg-amber-300 text-musgo",
   },
   reembolsada: { texto: "Ya reembolsada", ayuda: "No hay nada más que hacer.", etiqueta: "bg-violet-700 text-white" },
 };
@@ -36,22 +37,23 @@ export function Arrepentimientos({ pedidos, url }: { pedidos: Pedidos; url: stri
   return (
     <div id="arrepentimientos" className="scroll-mt-24">
       <h2 className="text-2xl font-semibold">Pedidos de arrepentimiento</h2>
-      <p className="mt-2 max-w-prose">Respondé cada uno por email dentro de las 24 horas y después tocá «Ya le respondí».</p>
-      <ul className="mt-4 space-y-4">
+      <p className="mt-1 text-musgo-suave">Respondé por email dentro de las 24 horas y después tocá «Ya le respondí».</p>
+      <ul className="mt-3 space-y-3">
         {pedidos.map((p) => (
-          <li key={p.id} className="rounded-lg border-2 border-chocolate/40 bg-white px-4 py-4 sm:px-5">
-            <p className="text-lg font-semibold">{p.codigo}</p>
-            <p className="break-all">{p.email}</p>
+          <li key={p.id} className="rounded-lg border-2 border-red-500 bg-white px-4 py-4 sm:px-5">
+            <p className="text-lg font-semibold break-all">{p.email}</p>
             {p.telefono && (
               <p>
                 Teléfono:{" "}
-                <a href={`tel:${p.telefono.replace(/[^\d+]/g, "")}`} className="underline underline-offset-4">
+                <a href={`tel:${p.telefono.replace(/[^\d+]/g, "")}`} className="inline-flex min-h-11 items-center underline underline-offset-4">
                   {p.telefono}
                 </a>
               </p>
             )}
             {p.producto && <p className="break-words">Producto que escribió: «{p.producto}»</p>}
-            <p className="text-chocolate-suave">Lo pidió el {formatearFecha(p.creadoEn)}.</p>
+            <p className={ayuda}>
+              Pedido {p.codigo}, {formatearFecha(p.creadoEn)}
+            </p>
             {p.numeroAjeno && (
               <p className="mt-2 font-medium">Puso la compra n.º {p.numeroCompra}, que no es de este email. Preguntale antes de devolver.</p>
             )}
@@ -62,7 +64,7 @@ export function Arrepentimientos({ pedidos, url }: { pedidos: Pedidos; url: stri
                 {p.compras.map((c) => {
                   const v = VEREDICTO[evaluar(c, p.creadoEn)];
                   return (
-                    <li key={c.id} className="border-t-2 border-crema pt-3">
+                    <li key={c.id} className="border-t-2 border-lino pt-3">
                       <p>
                         <span className={`inline-block rounded-full px-3 py-0.5 font-semibold ${v.etiqueta}`}>{v.texto}</span>
                       </p>
@@ -70,7 +72,7 @@ export function Arrepentimientos({ pedidos, url }: { pedidos: Pedidos; url: stri
                         <span className="font-semibold">{c.titulo || "Producto borrado"}</span>, compra n.º {c.id},{" "}
                         {formatearPrecio(c.montoCentavos / 100, c.moneda, "es")}
                       </p>
-                      <p className="text-chocolate-suave">{v.ayuda}</p>
+                      <p className={ayuda}>{v.ayuda}</p>
                       {c.estado === "aprobada" && (
                         <Link href={`${url}?buscar=${c.id}#historial`} className="inline-flex min-h-11 items-center underline underline-offset-4">
                           Ver en el Historial
@@ -84,7 +86,7 @@ export function Arrepentimientos({ pedidos, url }: { pedidos: Pedidos; url: stri
             <div className="mt-3 flex flex-wrap gap-3">
               <a
                 href={`mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent(`Tu pedido ${p.codigo}, Por Amor al Arte`)}`}
-                className="inline-flex min-h-11 items-center rounded-full bg-chocolate px-5 font-medium text-hilo hover:bg-chocolate-suave"
+                className={`${botonPrincipal} inline-flex items-center`}
               >
                 Responderle por email
               </a>

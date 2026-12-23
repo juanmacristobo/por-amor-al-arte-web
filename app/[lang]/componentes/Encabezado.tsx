@@ -1,134 +1,116 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Show, SignInButton, UserButton } from "@clerk/nextjs";
 import { esAdmin } from "@/lib/admin";
 import type { Idioma } from "@/lib/idiomas";
 import type { Diccionario } from "../diccionarios";
-import { SelectorIdioma } from "./SelectorIdioma";
+import { MenuDesplegable } from "./MenuDesplegable";
+import { ListaIdiomas, SelectorIdioma } from "./SelectorIdioma";
+import { BotonEntrar, BotonUsuario } from "./Sesion";
 
-type Props = { idioma: Idioma; dic: Diccionario };
+type Props = { idioma: Idioma; dic: Diccionario; conSesion: boolean };
 
-export function Encabezado({ idioma, dic }: Props) {
+// El logo con el nombre a la izquierda y las secciones a la derecha. En celular y tablet
+// las secciones van en el menú, porque al lado del nombre no entran.
+export function Encabezado({ idioma, dic, conSesion }: Props) {
   const t = dic.nav;
   const secciones = [
+    { href: `/${idioma}#sobre-mi`, texto: t.sobreMi },
     { href: `/${idioma}/patrones`, texto: t.patrones },
     { href: `/${idioma}/cursos`, texto: t.cursos },
     { href: `/${idioma}#clases`, texto: t.clases },
-    { href: `/${idioma}#sobre-mi`, texto: t.sobreMi },
+    { href: `/${idioma}#como-comprar`, texto: t.comoComprar },
+    ...(conSesion ? [{ href: `/${idioma}/compras`, texto: t.misCompras }] : []),
   ];
 
+  const enPC = "inline-flex min-h-11 items-center rounded-full px-3 hover:bg-rubor";
+  const enMenu = "flex min-h-12 items-center rounded-sm px-3 text-lg hover:bg-rubor";
+
   return (
-    <header className="sticky top-0 z-30 bg-hilo/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
+    <header className="sticky top-0 z-30 bg-hilo pt-[env(safe-area-inset-top)]">
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-chocolate focus:px-4 focus:py-2 focus:text-hilo"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-musgo focus:px-4 focus:py-2 focus:text-hilo"
       >
         {t.saltar}
       </a>
 
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2 sm:px-6">
-        <Link href={`/${idioma}`} aria-label={t.inicio} className="shrink-0 rounded-full">
-          <Image
-            src="/marca/logo.jpg"
-            alt=""
-            width={56}
-            height={56}
-            priority
-            className="size-14 rounded-full ring-2 ring-rosa"
-          />
+      <div className="mx-auto flex max-w-[90rem] items-center gap-2 px-4 py-2 sm:px-6">
+        <Link href={`/${idioma}`} aria-label={t.inicio} className="mr-auto flex min-w-0 items-center gap-2 rounded-full sm:gap-2.5">
+          <Image src="/marca/logo-chico.webp" alt="" width={56} height={56} priority className="size-11 shrink-0 rounded-full sm:size-14" />
+          <span className="letra pr-1 text-[clamp(1.1rem,5.8vw,1.65rem)] whitespace-nowrap sm:text-4xl">{dic.sitio.titulo}</span>
         </Link>
 
-        {/* Navegación de PC y tablet */}
-        <nav aria-label={t.menu} className="hidden flex-1 md:block">
-          <ul className="flex items-center gap-1 lg:gap-3">
+        <nav aria-label={t.menu} className="hidden xl:block">
+          <ul className="flex items-center">
             {secciones.map((s) => (
               <li key={s.href}>
-                <a
-                  href={s.href}
-                  className="inline-flex min-h-11 items-center rounded-full px-3 hover:bg-rubor"
-                >
+                <Link href={s.href} className={enPC}>
                   {s.texto}
-                </a>
-              </li>
-            ))}
-            <Show when="signed-in">
-              <li>
-                <Link href={`/${idioma}/compras`} className="inline-flex min-h-11 items-center rounded-full px-3 hover:bg-rubor">
-                  {t.misCompras}
                 </Link>
               </li>
-            </Show>
+            ))}
+            <Suspense fallback={null}>
+              <EnlacePanel idioma={idioma} texto={t.panel} className={enPC} />
+            </Suspense>
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 md:ml-0">
-          <div className="hidden sm:block">
-            <SelectorIdioma actual={idioma} etiqueta={t.idioma} />
-          </div>
-          <Suspense fallback={null}>
-            <EnlacePanel idioma={idioma} texto={t.panel} />
-          </Suspense>
-          <Suspense fallback={<span className="inline-block min-h-11 w-16" />}>
-            <Show when="signed-out">
-              <SignInButton mode="modal">
-                <button className="min-h-11 rounded-full border-2 border-chocolate px-4 font-medium hover:bg-chocolate hover:text-hilo">
-                  {t.entrar}
-                </button>
-              </SignInButton>
-            </Show>
-            <Show when="signed-in">
-              <span className="inline-flex min-h-11 items-center">
-                <UserButton />
-              </span>
-            </Show>
-          </Suspense>
-
-          {/* Menú de celular: <details> funciona sin JavaScript y es accesible. */}
-          <details className="group relative md:hidden">
-            <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-full px-3 font-medium hover:bg-rubor">
-              {t.menu}
-            </summary>
-            <div className="absolute right-0 mt-2 w-56 rounded-lg border-2 border-chocolate bg-hilo p-2">
-              <ul>
-                {secciones.map((s) => (
-                  <li key={s.href}>
-                    <a
-                      href={s.href}
-                      className="flex min-h-12 items-center rounded-md px-3 text-lg hover:bg-rubor"
-                    >
-                      {s.texto}
-                    </a>
-                  </li>
-                ))}
-                <Show when="signed-in">
-                  <li>
-                    <Link href={`/${idioma}/compras`} className="flex min-h-12 items-center rounded-md px-3 text-lg hover:bg-rubor">
-                      {t.misCompras}
-                    </Link>
-                  </li>
-                </Show>
-              </ul>
-              <div className="mt-2 border-t border-crema pt-2 sm:hidden">
-                <SelectorIdioma actual={idioma} etiqueta={t.idioma} />
-              </div>
-            </div>
-          </details>
+        <div className="hidden xl:block">
+          <SelectorIdioma actual={idioma} etiqueta={t.idioma} />
         </div>
+
+        {conSesion ? (
+          <span className="inline-flex min-h-11 items-center">
+            <BotonUsuario />
+          </span>
+        ) : (
+          <BotonEntrar className="min-h-11 shrink-0 rounded-full bg-oliva-hondo px-4 font-medium! text-hilo hover:bg-musgo sm:px-5">
+            {t.entrar}
+          </BotonEntrar>
+        )}
+
+        <MenuDesplegable
+          etiqueta={t.menu}
+          className="-mr-2 xl:hidden"
+          claseBoton="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-rubor"
+          boton={
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="size-7">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          }
+        >
+          <div className="w-60">
+            <ul>
+              {secciones.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href} className={enMenu}>
+                    {s.texto}
+                  </Link>
+                </li>
+              ))}
+              <Suspense fallback={null}>
+                <EnlacePanel idioma={idioma} texto={t.panel} className={enMenu} />
+              </Suspense>
+            </ul>
+            <div className="mt-2 border-t border-arena pt-2">
+              <p className="px-3 text-base text-musgo-suave">{t.idioma}</p>
+              <ListaIdiomas actual={idioma} />
+            </div>
+          </div>
+        </MenuDesplegable>
       </div>
-      <div className="puntada" aria-hidden="true" />
     </header>
   );
 }
 
-async function EnlacePanel({ idioma, texto }: { idioma: Idioma; texto: string }) {
+async function EnlacePanel({ idioma, texto, className }: { idioma: Idioma; texto: string; className: string }) {
   if (!(await esAdmin())) return null;
   return (
-    <Link
-      href={`/${idioma}/admin`}
-      className="inline-flex min-h-11 items-center rounded-full bg-rubor px-4 font-medium hover:bg-rosa-suave"
-    >
-      {texto}
-    </Link>
+    <li>
+      <Link href={`/${idioma}/admin`} className={`${className} font-bold`}>
+        {texto}
+      </Link>
+    </li>
   );
 }

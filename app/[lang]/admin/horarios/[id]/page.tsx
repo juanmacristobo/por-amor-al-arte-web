@@ -5,6 +5,7 @@ import { horarios } from "@/db/esquema";
 import { asegurarAdmin } from "@/lib/admin";
 import { getDB } from "@/lib/db";
 import { idiomaActual } from "../../../diccionarios";
+import { volver } from "../../estilos";
 import { FormHorario } from "../FormHorario";
 
 export default async function EditarHorario({ params }: PageProps<"/[lang]/admin/horarios/[id]">) {
@@ -18,14 +19,11 @@ export default async function EditarHorario({ params }: PageProps<"/[lang]/admin
   if (!horario) notFound();
 
   return (
-    <section>
-      <Link
-        href={`/${idioma}/admin/horarios`}
-        className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
-      >
+    <section className="max-w-3xl">
+      <Link href={`/${idioma}/admin/horarios`} className={volver}>
         Volver a horarios
       </Link>
-      <h1 className="mt-2 mb-6 text-3xl font-semibold">Editar horario</h1>
+      <h1 className="mt-1 mb-5 text-3xl font-semibold">Editar horario</h1>
       <FormHorario horario={horario} idioma={idioma} />
     </section>
   );

@@ -13,7 +13,7 @@ const boton = {
   boxSizing: "border-box",
   padding: "0 24px",
   borderRadius: 24,
-  border: "2px solid #561919",
+  border: "2px solid #5f5e3a",
   font: "inherit",
   textDecoration: "none",
   cursor: "pointer",
@@ -34,8 +34,8 @@ export default function ErrorGlobal() {
       <body
         style={{
           margin: 0,
-          background: "#fffdf9",
-          color: "#561919",
+          background: "#fffaf5",
+          color: "#3f4125",
           font: '18px/1.6 Georgia, "Times New Roman", serif',
         }}
       >
@@ -50,7 +50,7 @@ export default function ErrorGlobal() {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              style={{ ...boton, background: "#561919", color: "#fffdf9" }}
+              style={{ ...boton, background: "#5f5e3a", color: "#fffaf5" }}
             >
               {t.reintentar}
             </button>

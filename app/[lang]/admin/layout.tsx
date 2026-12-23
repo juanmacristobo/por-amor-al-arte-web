@@ -15,17 +15,17 @@ export default async function LayoutPanel({ children }: { children: React.ReactN
   const admin = await esAdmin();
 
   return (
-    <div lang="es" className="min-h-dvh bg-hilo font-sans text-[17px] text-chocolate">
-      <header className="sticky top-0 z-30 border-b border-crema bg-hilo/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
+    <div lang="es" className="min-h-dvh bg-hilo font-sans text-[17px] text-musgo [font-feature-settings:'kern','liga','lnum']">
+      <header className="sticky top-0 z-30 border-b border-lino bg-hilo/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 sm:px-6">
           <Link href={`/${idioma}/admin`} className="flex min-h-12 items-center gap-3 rounded-full pr-2">
-            <Image src="/marca/logo.jpg" alt="" width={40} height={40} className="size-10 rounded-full ring-2 ring-rosa" />
+            <Image src="/marca/logo.jpg" alt="" width={40} height={40} className="size-10 rounded-full ring-2 ring-cuarzo" />
             <span className="text-lg font-semibold">Panel</span>
           </Link>
           <div className="ml-auto flex items-center gap-2">
             <Link
               href={`/${idioma}`}
-              className="inline-flex min-h-11 items-center rounded-full px-3 font-medium underline decoration-rosa decoration-2 underline-offset-4 hover:bg-rubor"
+              className="inline-flex min-h-11 items-center rounded-full px-3 font-medium underline decoration-cuarzo decoration-2 underline-offset-4 hover:bg-rubor"
             >
               Ver el sitio
             </Link>
@@ -49,7 +49,7 @@ export default async function LayoutPanel({ children }: { children: React.ReactN
           <Show when="signed-out">
             <p className="mt-3">Iniciá sesión con la cuenta de administradora.</p>
             <SignInButton mode="modal">
-              <button className="mt-6 min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave">
+              <button className="mt-6 min-h-12 rounded-full bg-oliva-hondo px-6 text-lg font-medium text-hilo hover:bg-musgo">
                 Iniciar sesión
               </button>
             </SignInButton>

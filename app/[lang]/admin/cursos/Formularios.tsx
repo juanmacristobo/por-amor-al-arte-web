@@ -2,7 +2,9 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import type { Estado } from "@/lib/panel";
-import { Mensaje, areaTexto, botonPrincipal, campo } from "../patrones/Formularios";
+import { Desplegable } from "../Desplegable";
+import { areaTexto, ayuda, barraGuardar, botonPrincipal, campo } from "../estilos";
+import { Mensaje } from "../patrones/Formularios";
 import { agregarClase, agregarModulo, editarClase, renombrarModulo } from "./acciones";
 
 const NOMBRES = { en: "inglés", it: "italiano" } as const;
@@ -140,12 +142,12 @@ export function FormClase({ valores }: { valores: ValoresClase }) {
           <label htmlFor="video" className="block font-medium">
             Link del video de YouTube
           </label>
-          <p id="ayuda-video" className="mt-1 text-chocolate-suave">
-            Subilo a YouTube como «No listado» y pegá acá el link de «Compartir».
-          </p>
           <input id="video" name="video" type="url" inputMode="url" aria-describedby="ayuda-video" defaultValue={valores.video} className={campo} />
+          <p id="ayuda-video" className={`mt-1 ${ayuda}`}>
+            Subilo a YouTube como «No listado» y pegá el link de «Compartir».
+          </p>
         </div>
-        <div className="sm:pt-[1.75rem]">
+        <div>
           <label htmlFor="minutos" className="block font-medium">
             Minutos
           </label>
@@ -153,15 +155,14 @@ export function FormClase({ valores }: { valores: ValoresClase }) {
         </div>
       </div>
 
-      <details className="rounded-lg border-2 border-crema bg-white px-4 py-3">
-        <summary className="flex min-h-11 cursor-pointer items-center font-medium">Inglés e italiano (opcional)</summary>
-        <div className="mt-4 space-y-6">
+      <Desplegable variante="sutil" titulo="Inglés e italiano (opcional)">
+        <div className="mt-2 space-y-6">
           {textos("en")}
           {textos("it")}
         </div>
-      </details>
+      </Desplegable>
 
-      <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-4 border-t border-crema bg-hilo/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:mx-0 sm:rounded-lg">
+      <div className={`${barraGuardar} -mb-4 rounded-b-lg bg-white`}>
         <button type="submit" disabled={guardando} className={botonPrincipal}>
           {guardando ? "Guardando…" : "Guardar clase"}
         </button>

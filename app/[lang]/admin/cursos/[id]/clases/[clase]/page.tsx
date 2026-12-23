@@ -4,6 +4,8 @@ import { asegurarAdmin } from "@/lib/admin";
 import { clasesEnOrden, leerCurso } from "@/lib/cursos";
 import { idiomaActual } from "../../../../../diccionarios";
 import { BotonConfirmar } from "../../../../BotonConfirmar";
+import { Desplegable } from "../../../../Desplegable";
+import { ayuda, tarjeta, volver } from "../../../../estilos";
 import { MedidorEspacio } from "../../../../MedidorEspacio";
 import { SubirArchivo } from "../../../../patrones/SubirArchivo";
 import { borrarClase, borrarMaterial } from "../../../acciones";
@@ -19,16 +21,16 @@ export default async function EditarClase({ params }: PageProps<"/[lang]/admin/c
   const clase = curso && clasesEnOrden(curso).find((c) => c.id === claseId);
   if (!curso || !clase) notFound();
 
-  const volver = `/${idioma}/admin/cursos/${id}`;
+  const alCurso = `/${idioma}/admin/cursos/${id}`;
 
   return (
-    <div className="space-y-10">
+    <div className="max-w-3xl space-y-4">
       <div>
-        <Link href={volver} className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">
+        <Link href={alCurso} className={volver}>
           Volver a {curso.textos.es?.titulo ?? "el curso"}
         </Link>
-        <p className="mt-2 text-chocolate-suave">{clase.modulo.titulo.es}</p>
-        <h1 className="text-3xl font-semibold">{clase.titulo.es}</h1>
+        <p className="mt-1 text-musgo-suave">{clase.modulo.titulo.es}</p>
+        <h1 className="text-3xl font-semibold break-words">{clase.titulo.es}</h1>
       </div>
 
       {clase.youtubeId && (
@@ -38,12 +40,12 @@ export default async function EditarClase({ params }: PageProps<"/[lang]/admin/c
           loading="lazy"
           allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
           allowFullScreen
-          className="aspect-video w-full max-w-2xl rounded-md bg-crema"
+          className="aspect-video w-full max-w-2xl rounded-md bg-lino"
         />
       )}
 
-      <section aria-labelledby="t-datos" className="space-y-4">
-        <h2 id="t-datos" className="text-2xl font-semibold">
+      <section aria-labelledby="t-datos" className={tarjeta}>
+        <h2 id="t-datos" className="mb-3 text-xl font-semibold">
           Datos de la clase
         </h2>
         <FormClase
@@ -57,13 +59,9 @@ export default async function EditarClase({ params }: PageProps<"/[lang]/admin/c
         />
       </section>
 
-      <section aria-labelledby="t-material" className="space-y-4">
-        <h2 id="t-material" className="text-2xl font-semibold">
-          Material de la clase (opcional)
-        </h2>
-        <p className="max-w-prose">
-          Un PDF para descargar desde la clase: el patrón que se teje, un esquema o una guía. Lleva la marca de agua con
-          el email de quien lo baja.
+      <Desplegable titulo="Material de la clase" resumen={clase.materialClaveR2 ? "PDF cargado" : "Opcional"}>
+        <p className={`mb-3 ${ayuda}`}>
+          Un PDF para descargar desde la clase, por ejemplo un esquema. Lleva como marca de agua el email de quien lo baja.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <SubirArchivo
@@ -79,12 +77,13 @@ export default async function EditarClase({ params }: PageProps<"/[lang]/admin/c
             </form>
           )}
         </div>
-        {clase.materialClaveR2 && <p className="text-chocolate-suave">Esta clase ya tiene un PDF cargado.</p>}
-        <MedidorEspacio />
-      </section>
+        <div className="pt-4">
+          <MedidorEspacio />
+        </div>
+      </Desplegable>
 
-      <section className="border-t-2 border-crema pt-8">
-        <form action={borrarClase}>
+      <section className="pt-6">
+        <form action={borrarClase} className="-ml-3">
           <input type="hidden" name="id" value={id} />
           <input type="hidden" name="clase" value={clase.id} />
           <input type="hidden" name="idioma" value={idioma} />

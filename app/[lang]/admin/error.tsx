@@ -15,14 +15,14 @@ export default function ErrorEnElPanel({ error, retry }: { error: unknown; retry
         <button
           type="button"
           onClick={() => retry()}
-          className="min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
+          className="min-h-12 rounded-full bg-oliva-hondo px-6 font-semibold text-hilo hover:bg-musgo"
         >
           Probar de nuevo
         </button>
         {/* <a> y no <Link>: recarga todo, así sirve aunque el error haya sido en esta misma página. */}
         <a
           href={`/${lang}/admin`}
-          className="inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-6 text-lg font-medium hover:bg-rubor"
+          className="inline-flex min-h-12 items-center rounded-full border-2 border-oliva-hondo px-6 font-semibold hover:bg-rubor"
         >
           Volver al panel
         </a>

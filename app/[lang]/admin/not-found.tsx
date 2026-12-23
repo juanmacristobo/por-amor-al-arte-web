@@ -9,7 +9,7 @@ export default async function NoExisteEnElPanel() {
       <p className="mt-3">Puede que lo hayas borrado o que el link esté mal escrito.</p>
       <Link
         href={`/${idioma}/admin`}
-        className="mt-6 inline-flex min-h-12 items-center rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave"
+        className="mt-6 inline-flex min-h-12 items-center rounded-full bg-oliva-hondo px-6 font-semibold text-hilo hover:bg-musgo"
       >
         Volver al panel
       </Link>

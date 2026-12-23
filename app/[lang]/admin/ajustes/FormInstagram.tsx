@@ -2,10 +2,10 @@
 
 import { useActionState } from "react";
 import type { Estado } from "@/lib/panel";
-import { botonPrincipal, campo, Mensaje } from "../patrones/Formularios";
+import { Desplegable } from "../Desplegable";
+import { ayuda, botonPrincipal, botonSecundario, campo } from "../estilos";
+import { Mensaje } from "../patrones/Formularios";
 import { actualizarAhora, conectarInstagram, guardarAvisos } from "./accionesInstagram";
-
-const botonSecundario = "min-h-12 rounded-full border-2 border-chocolate px-6 text-lg font-medium hover:bg-rubor disabled:opacity-60";
 
 export function FormInstagram({ conectado, emailAvisos }: { conectado: boolean; emailAvisos: string }) {
   const [estadoActualizar, actualizar, actualizando] = useActionState<Estado>(actualizarAhora, null);
@@ -18,8 +18,8 @@ export function FormInstagram({ conectado, emailAvisos }: { conectado: boolean; 
         <label htmlFor="token" className="block font-medium">
           Token de Instagram
         </label>
-        <p id="ayuda-token" className="mt-1 text-chocolate-suave">
-          Es la llave que da Meta para leer los posteos. Pegala entera. Por seguridad, después no se vuelve a mostrar.
+        <p id="ayuda-token" className={ayuda}>
+          La llave que da Meta para leer los posteos. Pegala entera: por seguridad, no se vuelve a mostrar.
         </p>
         <input id="token" name="token" type="password" autoComplete="off" required aria-describedby="ayuda-token" className={campo} />
       </div>
@@ -31,7 +31,7 @@ export function FormInstagram({ conectado, emailAvisos }: { conectado: boolean; 
   );
 
   return (
-    <div className="mt-6 max-w-lg space-y-8">
+    <div className="mt-4 max-w-lg space-y-5">
       {conectado ? (
         <>
           <form action={actualizar} className="space-y-3">
@@ -40,10 +40,9 @@ export function FormInstagram({ conectado, emailAvisos }: { conectado: boolean; 
             </button>
             <Mensaje estado={estadoActualizar} />
           </form>
-          <details className="rounded-lg border-2 border-crema bg-white px-4 py-3">
-            <summary className="flex min-h-11 cursor-pointer items-center font-medium">Volver a conectar con otro token</summary>
-            <div className="mt-3 pb-2">{formToken}</div>
-          </details>
+          <Desplegable variante="sutil" titulo="Volver a conectar con otro token">
+            {formToken}
+          </Desplegable>
         </>
       ) : (
         formToken
@@ -54,8 +53,8 @@ export function FormInstagram({ conectado, emailAvisos }: { conectado: boolean; 
           <label htmlFor="email_avisos" className="block font-medium">
             Email para avisos
           </label>
-          <p id="ayuda-avisos" className="mt-1 text-chocolate-suave">
-            Si Instagram deja de actualizarse por más de un día, llega un aviso a esta dirección.
+          <p id="ayuda-avisos" className={ayuda}>
+            Si Instagram deja de actualizarse por más de un día, te avisamos acá.
           </p>
           <input
             id="email_avisos"

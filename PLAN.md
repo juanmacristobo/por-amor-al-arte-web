@@ -30,7 +30,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Dominio | **`poramoralartebb.com`** (igual al Instagram), para llegar también al público de afuera. Se compra en la Etapa 9. |
 | Email | Casilla con el dominio para los emails automáticos. |
 | Instagram | La cuenta es profesional. Últimos 4 posteos con la API oficial; el token se renueva solo y, si falla, llega un aviso a Juanma. |
-| Extras primera versión | Newsletter y botón flotante de WhatsApp. Nada más. |
+| Extras primera versión | Botón flotante de WhatsApp. Nada más. El newsletter se sacó el 2026-12-22 por pedido de Juanma, al menos por ahora (ver Etapa 9). |
 | Commits | Solo de Juanma, sin `Co-authored-by`. |
 
 ## 2. Stack
@@ -64,68 +64,50 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 
 ## 3. Dirección de diseño
 
-Se trabaja con la skill `frontend-design`. Este es el plan inicial y se ajusta en la Etapa 1, con capturas en iPhone.
+Se trabaja con la skill `frontend-design`. **Rehecha el 2026-12-22** con las referencias que eligió Juanma: el fondo y los tamaños de lasvaretascrochet.com, el "Cómo comprar" de mariapazsalvi.com.ar, dos paletas de Pinterest y las placas de Instagram de María Silvina. De esos sitios se toma la estructura, nunca los textos ni las fotos.
 
 **Tema:** una tejedora que enseña. **Público:** mujeres adultas que tejen o quieren aprender, que llegan sobre todo desde Instagram y con el celular. **Trabajo principal:** que encuentren un patrón o curso, confíen y lo compren sin trabarse.
 
-### Colores (medidos del logo y la portada; afinar en la Etapa 1)
+### Colores (definidos en `app/globals.css`)
 
 | Nombre | Hex | Uso |
 |---|---|---|
-| Blanco hilo | `#FFFDF9` | Fondo general |
-| Crema raya | `#F4E7D6` | Rayas del logo; solo en bandas puntuales |
-| Rosa marco | `#F19AA0` | Color de marca: acciones y el marco del hero |
-| Chocolate | `#561919` | Texto y botones principales (como el lettering del logo) |
-| Menta banderín | `#9ECCA8` | Detalle chico, por ejemplo "Gratis" o "Hay cupo" |
-| Rubor | `#FCEEEE` | Fondos suaves de formularios y avisos |
+| Hilo | `#FFFAF5` | Fondo general |
+| Lino | `#F1E7DE` | Fondo de secciones y del pie |
+| Rubor | `#F2D5CF` | Bloques rosados y avisos |
+| Rosa | `#FFC6C1` | Manchas de los bloques rosados y "Gratis" |
+| Arena | `#D9B9A0` | Bloque de "Soy Silvina" |
+| Cuarzo | `#C98F84` | Bloque de preguntas, subrayados y puntos |
+| Oliva | `#9A966B` | Bordes y dibujos |
+| Oliva hondo | `#5F5E3A` | Botones y bloques con letra clara |
+| Musgo | `#3F4125` | Texto y títulos |
 
-Contraste: chocolate sobre rosa marco da alrededor de 7:1. El rosa nunca va como fondo de texto blanco.
+Los verdes van en las letras; los rosados y arenas, en los fondos. Cuarzo y oliva nunca se usan para texto: no llegan al contraste mínimo.
 
 ### Tipografía
 
-- **Alegreya** (serif de origen caligráfico, con itálica) para todo el sitio público. Tiene el tono hecho a mano sin ser una fuente "script".
-- La letra manuscrita es solo la del logo, que es imagen. No se usa una fuente script en los títulos: competiría con el logo.
-- Panel de administración: la fuente del sistema (`-apple-system`), porque ahí manda la claridad.
-- Escala tipográfica clara, líneas de menos de 75 caracteres y buen interlineado para la serif.
+- **Oooh Baby** (manuscrita de trazo fino, parecida a la de sus placas) para los títulos grandes del sitio público: clase `letra`. Nunca en formularios, precios, datos bancarios ni textos legales.
+- **Alegreya** para todo lo demás del sitio público.
+- Panel de administración: la fuente del sistema, porque ahí manda la claridad.
 
-### Layout de la home (celular primero)
+### Portada
 
-```
-[logo chico]                    [ES ▾] [☰]
-┌╭─ silueta del marco del logo ─╮┐
-││   foto real de los tejidos   ││   ← el elemento memorable
-┌╰──────────────────────────────╯┐
-Título con la voz de ella (texto provisorio)
-[Ver patrones]  [Ver cursos]
-· · · · · · · · · · · ·   ← puntada (la línea punteada del logo)
-Patrones   (foto + nombre + dificultad; "Gratis" en menta)
-· · · · · · · · · · · ·
-Cursos grabados
-· · · · · · · · · · · ·
-Clases presenciales (día, hora, lugar, hay cupo / completo) [Consultar por WhatsApp]
-▒▒ banda con rayas crema ▒▒
-Acerca de mí (foto + texto provisorio)
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-Instagram: últimos 4 posteos
-Newsletter (email + suscribirme)
-Pie (redes, legales, idioma)                 (WhatsApp flotante)
-```
+Bloques de color lisos, de lado a lado, separados por una línea blanca finita. Fotos rectangulares hasta el borde, sin marco. En celular los bloques se apilan; desde tablet, texto y foto van uno al lado del otro.
 
-Texto alineado a la izquierda. Centrado solo el hero.
+1. Portada: "Por Amor al Arte" manuscrito sobre rubor, con las hebras de sus placas, y la foto de los grannys.
+2. Soy Silvina (arena) y su foto.
+3. Patrones. 4. Cursos grabados.
+5. Clases presenciales: foto y horarios sobre oliva hondo.
+6. Beneficios de tejer en grupo. 7. Cómo comprar, sobre las rayas del logo. 8. Preguntas frecuentes.
+9. Instagram: últimos 4 posteos. 10. Pie con las redes, los links legales y la ciudad.
 
 ### Principios
 
-1. **Lo audaz va en un solo lugar:** el hero, con la silueta del marco del logo como ventana a una foto real de sus tejidos. Todo lo demás es tranquilo.
-2. **Un solo recurso estructural:** la "puntada" (la línea punteada del borde del logo) separa secciones y enmarca fotos. Nada de sombras grises ni tarjetas idénticas redondeadas.
-3. **Fotos reales de sus tejidos siempre**, nunca de stock.
-4. **Textos con su voz**, simples y en voseo. Los botones dicen qué pasa ("Comprar patrón", "Consultar por WhatsApp").
-5. Movimiento: solo el que responde a un toque. Respetar `prefers-reduced-motion`.
-
-### Revisión contra lo genérico
-
-- *Riesgo:* fondo crema con serif y un acento terracota es el look típico generado por IA. *Cambio:* el fondo es blanco hilo, el crema aparece solo en las rayas del logo, y el acento es el rosa del logo con texto chocolate.
-- *Riesgo:* grilla de tarjetas redondeadas con sombra. *Cambio:* fotos enmarcadas con la puntada, sin sombras.
-- *Se evita:* etiquetas en mayúsculas sobre los títulos, flechas `→` en los botones, separadores con punto medio y numeraciones que no son una secuencia.
+1. **Lo llamativo va en la portada.** Las páginas de adentro son tranquilas y fáciles de leer.
+2. **Fotos reales de sus tejidos siempre**, nunca de stock.
+3. **Textos con su voz**, simples y en voseo. Los botones dicen qué pasa ("Comprar patrón", "Consultar por WhatsApp").
+4. Movimiento: solo el que responde a un toque.
+5. Se evita lo que delata un diseño genérico: etiquetas en mayúsculas sobre los títulos, flechas en los botones, puntos medios como separador, tarjetas con sombra gris.
 
 ## 4. Modelo de datos (borrador; se cierra en la Etapa 2)
 
@@ -136,7 +118,7 @@ Texto alineado a la izquierda. Centrado solo el hero.
 - **Modulo** y **Clase** (cursos): orden, título por idioma, ID del video de YouTube, material adjunto.
 - **Compra**: usuario de Clerk, producto, método (`paypal` | `transferencia` | `efectivo` | `gratis`), estado (`pendiente` | `aprobada` | `rechazada` | `reembolsada`), monto en centavos, moneda, nota de la clienta (por ejemplo, a nombre de quién transfirió), aprobada por y fecha de aprobación.
 - **Horario**: lugar (`oveja_reina` | `zona_terrada`), día, hora, hay cupo, nota, activo.
-- **Suscriptor**: email, idioma, confirmado, token para darse de baja.
+- **Suscriptor**: email, idioma, confirmado, token para darse de baja. Sin uso desde el 2026-12-22, igual que la tabla `novedades`: el newsletter se sacó y las tablas quedaron.
 - **Ajuste**: clave y valor (token de Instagram y su vencimiento, caché de posteos, alias y CBU para transferencias, número de WhatsApp).
 
 Los importes se guardan en **centavos, como enteros** (SQLite no tiene tipo decimal) y siempre se calculan en el servidor.
@@ -156,6 +138,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - Home completa con placeholders: hero, patrones, cursos, clases, "Acerca de mí", Instagram y newsletter (el formulario todavía no envía nada).
 - Capturas en iPhone para revisar el diseño.
 - Hecho (2026-12-18), falta que Juanma lo revise en celular y PC. Fotos: las de `public/fotos/` salen de @poramoralartebb (en 640 px, lo máximo que da Instagram sin login) y de las que pasó Juanma. Hay que reemplazarlas por originales en alta calidad cuando estén. Pendiente: el número de WhatsApp en `lib/config.ts`. Las tarjetas de patrones y cursos todavía no llevan a ninguna página (Etapas 4 y 8).
+- **Rediseño (2026-12-22), falta que Juanma lo revise en celular, tablet y PC.** Sección 3 rehecha. Portada nueva con "Soy Silvina", Beneficios de tejer en grupo, Cómo comprar y Preguntas frecuentes (textos en los diccionarios, para que ella los revise); idiomas en una lista desplegable; pie con Instagram, Facebook y TikTok; WhatsApp con su logo en un botón redondo; páginas internas y panel con los colores nuevos. El login de Clerk se descarga recién cuando hace falta (`componentes/Sesion.tsx`). Lighthouse quedó sin medir después del rediseño.
 
 ### Etapa 2: base de datos y esqueleto del panel
 - Esquema de Drizzle y migraciones en D1, y rol admin en Clerk.
@@ -193,16 +176,15 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - Módulos y clases con videos de YouTube no listados y material adjunto, visibles solo para quien compró.
 - Hecha (2026-12-20), falta que Juanma la pruebe. Panel → Cursos: crear, foto, textos en 3 idiomas, precio o gratis, dificultad, categoría; módulos y clases con orden (subir/bajar), cada clase con link de YouTube, minutos, descripción y un PDF de material opcional (R2, `cursos/{id}/clase-{clase}-...pdf`). Publicar exige nombre, foto, una clase con video y precios. Sitio: `/cursos`, `/cursos/[slug]` (temario visible para todos, sin los IDs de video) y `/cursos/[slug]/clases/[clase]` (solo con acceso: video youtube-nocookie, material con marca de agua, anterior/siguiente, temario al costado). Material por `/api/cursos/[slug]/clases/[clase]/material`, con verificación de acceso. La compra usa el mismo flujo que los patrones; los textos de compra quedaron neutros. Límite conocido: un video no listado lo puede ver cualquiera que tenga el link.
 
-### Etapa 9: dominio, emails y newsletter
+### Etapa 9: dominio y emails
+- **Newsletter: se sacó el 2026-12-22 por pedido de Juanma, al menos por ahora**, del sitio público y del panel (sección Novedades). Las tablas `suscriptores` y `novedades` quedaron en la base, con sus datos y sin uso: no hay que borrarlas. Para recuperarlo, el código está en git hasta el commit `039080c`.
 - Comprar el dominio `.com` en Cloudflare Registrar (queda en la misma cuenta que el hosting, al costo y con privacidad de WHOIS gratis), conectarlo al sitio y configurar Email Routing (`silvi@…` → Gmail de María Silvina). Para que responda con esa misma dirección: Gmail "Enviar como" con el SMTP de Resend y una clave aparte, solo de envío.
 - Resend: emails de "Compra confirmada" y "Transferencia aprobada".
-- Newsletter: alta con confirmación, baja y envío desde el panel.
 - **En pausa hasta comprar el dominio (decisión de Juanma, 2026-12-22).** Orden: 1) comprar `poramoralartebb.com`, 2) Email Routing `silvi@` → Gmail, 3) Resend con el dominio verificado y clave, 4) Gmail "Enviar como" `silvi@` (sin hacerla predeterminada).
-- Código hecho (2026-12-22). Falta la parte de cuentas (dominio, Email Routing, Resend) y que Juanma lo pruebe. Mientras no exista `RESEND_API_KEY`, los emails están apagados: el formulario se ve desactivado y el resto del sitio funciona igual.
-  - `lib/resend.ts` (API con `fetch`), `lib/emails.ts` (plantilla y aviso de compra), `lib/novedades.ts` (newsletter). Migración `0003_emails_y_novedades`.
+- Código hecho (2026-12-22). Falta la parte de cuentas (dominio, Email Routing, Resend) y que Juanma lo pruebe. Mientras no exista `RESEND_API_KEY`, los emails están apagados y el resto del sitio funciona igual.
+  - `lib/resend.ts` (API con `fetch`), `lib/emails.ts` (plantilla y aviso de compra). Migración `0003_emails_y_novedades`.
   - Un solo email de compra: sale cuando la admin confirma el pago, en el idioma en el que compró (`compras.idioma`). Si falla, la compra queda aprobada igual y el error va a los logs. PayPal (Etapa 11) usa el mismo.
-  - Newsletter: el alta se confirma con un botón. Tope de 50 confirmaciones por día y 10 minutos entre emails a la misma dirección (Resend gratis: 100 emails por día). Las novedades salen como "broadcast" de Resend, sin límite de envíos hasta 1.000 contactos, con una lista por idioma. La baja la maneja Resend; el panel la sincroniza al abrir Novedades.
-  - Pendiente al conectar el dominio: cambiar `SITIO_URL` en `lib/config.ts`, agregar el dominio en `wrangler.jsonc` y personalizar la página de baja en Resend.
+  - Pendiente al conectar el dominio: cambiar `SITIO_URL` en `lib/config.ts` y agregar el dominio en `wrangler.jsonc`.
 
 ### Etapa 10: Instagram
 - Conectar la cuenta con la app de Meta, guardar el token y refrescar los posteos con Cron, y avisar por email si falla.
@@ -240,6 +222,6 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 
 ### Para pedirle a María Silvina
 Lista que va armando Juanma; se tacha cuando llega.
-- [ ] **Foto de ella** en buena calidad, para "Sobre mí" (hoy está la de la remera tejida sacada de Instagram).
+- [x] **Foto de ella** en buena calidad, para "Soy Silvina" (llegó el 2026-12-22: `public/fotos/silvina.webp`).
 - [ ] **Fotos de sus tejidos** en buena calidad, los originales del teléfono (las de Instagram llegan a 640 px).
 - [ ] **Datos bancarios para recibir transferencias:** alias, titular y, si quiere, CBU. Los carga ella en Panel → Ajustes.

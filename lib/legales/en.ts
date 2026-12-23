@@ -67,14 +67,14 @@ export const en: TextosLegales = {
       {
         titulo: "1. Data and purpose",
         parrafos: [
-          "The personal data collected on this site (the “Site”) form part of a database under the responsibility of the person identified under “Data controller”. They consist of data on the account, on purchases and their use, on cancellation requests and on the subscription to news, and technical connection data.",
-          "They are used solely to manage the account, payments, access to products, refunds and complaints, and to send news to those who request it. The Site does not request or store card details or bank passwords.",
+          "The personal data collected on this site (the “Site”) form part of a database under the responsibility of the person identified under “Data controller”. They consist of data on the account, on purchases and their use and on cancellation requests, and technical connection data.",
+          "They are used solely to manage the account, payments, access to products, refunds and complaints. The Site does not request or store card details or bank passwords.",
         ],
       },
       {
         titulo: "2. Mandatory and optional data",
         parrafos: [
-          "An email address is mandatory in order to purchase, request a cancellation or subscribe; without it, these actions cannot be carried out. Fields marked as optional may be left blank. If the data are inaccurate, it may not be possible to deliver the product or respond to the request.",
+          "An email address is mandatory in order to purchase or request a cancellation; without it, these actions cannot be carried out. Fields marked as optional may be left blank. If the data are inaccurate, it may not be possible to deliver the product or respond to the request.",
         ],
       },
       {

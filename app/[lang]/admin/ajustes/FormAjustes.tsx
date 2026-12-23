@@ -2,35 +2,36 @@
 
 import { useActionState } from "react";
 import type { Ajustes } from "@/lib/ajustes";
+import { Desplegable } from "../Desplegable";
+import { ayuda, barraGuardar, botonPrincipal, campo, tarjeta } from "../estilos";
 import { guardarAjustesAccion, type EstadoAjustes } from "./acciones";
 
-const campo =
-  "mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate";
-
 const LEGALES = [
-  { id: "legalNombre", etiqueta: "Nombre y apellido", ayuda: "Quien vende, como figura en el DNI." },
-  { id: "legalCuit", etiqueta: "CUIT o CUIL", ayuda: "11 números." },
+  { id: "legalNombre", etiqueta: "Nombre y apellido", texto: "Quien vende, como figura en el DNI." },
+  { id: "legalCuit", etiqueta: "CUIT o CUIL", texto: "11 números." },
   {
     id: "legalDomicilio",
     etiqueta: "Domicilio para reclamos",
-    ayuda: "Lo va a ver todo el mundo: no pongas la dirección de tu casa sin consultarlo antes. Vacío, se muestra solo «Bahía Blanca, Argentina».",
+    texto: "Lo va a ver todo el mundo: no pongas la dirección de tu casa sin consultarlo antes. Si queda vacío, se muestra «Bahía Blanca, Argentina».",
   },
-  { id: "legalEmail", etiqueta: "Email para consultas", ayuda: "Lo va a ver todo el mundo." },
-  { id: "legalHorario", etiqueta: "Horario de atención", ayuda: "Por ejemplo: lunes a viernes de 9 a 17." },
+  { id: "legalEmail", etiqueta: "Email para consultas", texto: "Lo va a ver todo el mundo." },
+  { id: "legalHorario", etiqueta: "Horario de atención", texto: "Por ejemplo: lunes a viernes de 9 a 17." },
 ] as const;
 
 export function FormAjustes({ ajustes }: { ajustes: Ajustes }) {
   const { whatsapp, alias, titular, cbu, paypal } = ajustes;
   const [estado, accion, guardando] = useActionState<EstadoAjustes, FormData>(guardarAjustesAccion, null);
+  // El domicilio puede quedar vacío a propósito.
+  const faltanLegales = LEGALES.some(({ id }) => id !== "legalDomicilio" && !ajustes[id]);
 
   return (
-    <form action={accion} className="mt-6 max-w-lg space-y-6">
-      <div>
-        <label htmlFor="whatsapp" className="block font-medium">
+    <form action={accion} className="mt-5 space-y-3">
+      <div className={tarjeta}>
+        <label htmlFor="whatsapp" className="block text-xl font-semibold">
           Número de WhatsApp
         </label>
-        <p id="ayuda-whatsapp" className="mt-1 text-chocolate-suave">
-          Con código de país. Los botones de WhatsApp del sitio abren un chat con este número.
+        <p id="ayuda-whatsapp" className={ayuda}>
+          Con código de país. Es el que abren los botones de WhatsApp del sitio.
         </p>
         <input
           id="whatsapp"
@@ -41,45 +42,38 @@ export function FormAjustes({ ajustes }: { ajustes: Ajustes }) {
           required
           defaultValue={whatsapp ? `+${whatsapp}` : ""}
           aria-describedby="ayuda-whatsapp"
-          className="mt-2 min-h-12 w-full rounded-lg border-2 border-chocolate/40 bg-white px-4 text-base focus:border-chocolate"
+          className={campo}
         />
       </div>
 
-      <fieldset className="space-y-6 border-t-2 border-crema pt-6">
-        <legend className="pt-6 text-2xl font-semibold">Datos para transferencias</legend>
-        <p className="text-chocolate-suave">
-          Es lo que ve la clienta cuando elige pagar por transferencia. Cargá solo lo necesario: con el alias y el
-          titular alcanza.
-        </p>
-        <div>
-          <label htmlFor="alias" className="block font-medium">
-            Alias
-          </label>
-          <input id="alias" name="alias" autoCapitalize="none" autoCorrect="off" spellCheck={false} defaultValue={alias} className={campo} />
+      <Desplegable titulo="Datos para transferencias" resumen={alias || cbu ? alias || "CBU cargado" : "Falta cargar"} falta={!alias && !cbu}>
+        <p className={ayuda}>Es lo que ve la clienta al pagar por transferencia. Con el alias y el titular alcanza.</p>
+        <div className="mt-4 space-y-4">
+          <div>
+            <label htmlFor="alias" className="block font-medium">
+              Alias
+            </label>
+            <input id="alias" name="alias" autoCapitalize="none" autoCorrect="off" spellCheck={false} defaultValue={alias} className={campo} />
+          </div>
+          <div>
+            <label htmlFor="titular" className="block font-medium">
+              Titular de la cuenta
+            </label>
+            <input id="titular" name="titular" autoComplete="name" defaultValue={titular} className={campo} />
+          </div>
+          <div>
+            <label htmlFor="cbu" className="block font-medium">
+              CBU o CVU (opcional)
+            </label>
+            <input id="cbu" name="cbu" inputMode="numeric" defaultValue={cbu} className={campo} />
+          </div>
         </div>
-        <div>
-          <label htmlFor="titular" className="block font-medium">
-            Titular de la cuenta
-          </label>
-          <input id="titular" name="titular" autoComplete="name" defaultValue={titular} className={campo} />
-        </div>
-        <div>
-          <label htmlFor="cbu" className="block font-medium">
-            CBU o CVU (opcional)
-          </label>
-          <input id="cbu" name="cbu" inputMode="numeric" defaultValue={cbu} className={campo} />
-        </div>
-      </fieldset>
+      </Desplegable>
 
-      <fieldset className="border-t-2 border-crema pt-6">
-        <legend className="pt-6 text-2xl font-semibold">PayPal</legend>
-        <label htmlFor="paypal" className="mt-4 block font-medium">
+      <Desplegable titulo="PayPal" resumen={paypal || "Sin link: no se ofrece"}>
+        <label htmlFor="paypal" className="block font-medium">
           Tu link de PayPal
         </label>
-        <p id="ayuda-paypal" className="mt-1 text-chocolate-suave">
-          Por ejemplo, paypal.me/tunombre. En cada compra el sitio le agrega el monto, así la clienta no tiene que
-          escribirlo. Lo encontrás entrando a paypal.me con tu cuenta. Si lo dejás vacío, el sitio no ofrece PayPal.
-        </p>
         <input
           id="paypal"
           name="paypal"
@@ -91,45 +85,47 @@ export function FormAjustes({ ajustes }: { ajustes: Ajustes }) {
           aria-describedby="ayuda-paypal"
           className={campo}
         />
-      </fieldset>
-
-      <fieldset className="space-y-6 border-t-2 border-crema pt-6">
-        <legend className="pt-6 text-2xl font-semibold">Datos de quien vende</legend>
-        <p className="text-chocolate-suave">
-          Se muestran en los términos y en la política de privacidad. La ley pide que quien vende por internet se
-          identifique.
+        <p id="ayuda-paypal" className={`mt-2 ${ayuda}`}>
+          Por ejemplo, paypal.me/tunombre. Lo encontrás entrando a paypal.me con tu cuenta. El sitio le agrega el monto de
+          cada compra. Si lo dejás vacío, no se ofrece PayPal.
         </p>
-        {LEGALES.map(({ id, etiqueta, ayuda }) => (
-          <div key={id}>
-            <label htmlFor={id} className="block font-medium">
-              {etiqueta}
-            </label>
-            <p id={`ayuda-${id}`} className="mt-1 text-chocolate-suave">
-              {ayuda}
-            </p>
-            <input
-              id={id}
-              name={id}
-              type={id === "legalEmail" ? "email" : "text"}
-              inputMode={id === "legalCuit" ? "numeric" : undefined}
-              autoComplete="off"
-              defaultValue={ajustes[id]}
-              aria-describedby={`ayuda-${id}`}
-              className={campo}
-            />
-          </div>
-        ))}
-      </fieldset>
+      </Desplegable>
 
-      <div className="flex flex-wrap items-center gap-4">
+      <Desplegable titulo="Datos de quien vende" resumen={faltanLegales ? "Falta completar" : "Cargados"} falta={faltanLegales}>
+        <p className={ayuda}>Se ven en los términos y en la política de privacidad. La ley pide que quien vende se identifique.</p>
+        <div className="mt-4 space-y-4">
+          {LEGALES.map(({ id, etiqueta, texto }) => (
+            <div key={id}>
+              <label htmlFor={id} className="block font-medium">
+                {etiqueta}
+              </label>
+              <p id={`ayuda-${id}`} className={ayuda}>
+                {texto}
+              </p>
+              <input
+                id={id}
+                name={id}
+                type={id === "legalEmail" ? "email" : "text"}
+                inputMode={id === "legalCuit" ? "numeric" : undefined}
+                autoComplete="off"
+                defaultValue={ajustes[id]}
+                aria-describedby={`ayuda-${id}`}
+                className={campo}
+              />
+            </div>
+          ))}
+        </div>
+      </Desplegable>
+
+      <div className={`${barraGuardar} bg-hilo`}>
         <button
           type="submit"
           disabled={guardando}
-          className="min-h-12 rounded-full bg-chocolate px-6 text-lg font-medium text-hilo hover:bg-chocolate-suave disabled:opacity-60"
+          className={botonPrincipal}
         >
           {guardando ? "Guardando…" : "Guardar ajustes"}
         </button>
-        <p role="status" className={estado?.ok === false ? "font-medium text-red-800" : "font-medium"}>
+        <p role="status" className={"font-medium " + (estado?.ok === false ? "text-red-800" : "text-green-800")}>
           {estado?.mensaje}
         </p>
       </div>
