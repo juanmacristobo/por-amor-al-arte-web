@@ -95,11 +95,11 @@ Los verdes van en las letras; los rosados y arenas, en los fondos. Cuarzo y oliv
 Bloques de color lisos, de lado a lado, separados por una línea blanca finita. Fotos rectangulares hasta el borde, sin marco. En celular los bloques se apilan; desde tablet, texto y foto van uno al lado del otro.
 
 1. Portada: "Por Amor al Arte" manuscrito sobre rubor, con las hebras de sus placas, y la foto de los grannys.
-2. Soy Silvina (arena) y su foto.
+2. Soy Silvina (arena), con su foto a la izquierda.
 3. Patrones. 4. Cursos grabados.
-5. Clases presenciales: foto y horarios sobre oliva hondo.
-6. Beneficios de tejer en grupo. 7. Cómo comprar, sobre las rayas del logo. 8. Preguntas frecuentes.
-9. Instagram: últimos 4 posteos. 10. Pie con las redes, los links legales y la ciudad.
+5. Clases presenciales: horarios sobre oliva hondo y la foto a la derecha.
+6. Beneficios de tejer en grupo. 7. Cómo comprar, sobre las rayas del logo. 8. Instagram: últimos 4 posteos.
+9. Preguntas frecuentes, hasta el borde derecho. 10. Pie con las redes, los links legales y la ciudad.
 
 ### Principios
 

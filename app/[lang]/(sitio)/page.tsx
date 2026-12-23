@@ -88,7 +88,7 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section id="sobre-mi" aria-labelledby="t-sobre-mi" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[29rem] md:grid-cols-[63fr_37fr] lg:min-h-[33rem]">
+      <section id="sobre-mi" aria-labelledby="t-sobre-mi" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[29rem] md:grid-cols-[37fr_63fr] lg:min-h-[33rem]">
         <div className="grid place-items-center bg-arena px-5 py-14 text-center sm:px-10">
           <div className="max-w-[42rem]">
             <Titulo id="t-sobre-mi">{dic.sobreMi.titulo}</Titulo>
@@ -106,7 +106,9 @@ export default async function Inicio() {
             </ul>
           </div>
         </div>
-        <div className="relative aspect-[4/5] sm:max-md:aspect-square md:aspect-auto">
+        {/* En PC y tablet la foto va a la izquierda. En celular queda abajo del texto, para que no
+            aparezca pegada a la foto de la portada. */}
+        <div className="relative aspect-[4/5] sm:max-md:aspect-square md:order-first md:aspect-auto">
           <Image
             src="/fotos/silvina.webp"
             alt={dic.sobreMi.altFoto}
@@ -166,8 +168,8 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section id="clases" aria-labelledby="t-clases" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[29rem] md:grid-cols-[47fr_53fr]">
-        <div className="relative aspect-[4/3] sm:max-md:aspect-[16/9] md:aspect-auto">
+      <section id="clases" aria-labelledby="t-clases" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[29rem] md:grid-cols-[53fr_47fr]">
+        <div className="relative aspect-[4/3] sm:max-md:aspect-[16/9] md:order-last md:aspect-auto">
           <Image
             src="/fotos/vinchas-chenille.webp"
             alt=""
@@ -284,41 +286,6 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section id="preguntas" aria-labelledby="t-preguntas" className="scroll-mt-[4.4rem] grid gap-1.5 md:grid-cols-[37fr_63fr]">
-        <div className="grid place-items-center bg-cuarzo px-5 py-10 text-center">
-          <div>
-            <OvilloPregunta className="mx-auto size-20" />
-            <Titulo id="t-preguntas" className="mt-3">
-              {dic.preguntas.titulo}
-            </Titulo>
-          </div>
-        </div>
-        <div className="bg-hilo px-5 py-6 sm:px-10 lg:py-9">
-          {dic.preguntas.lista.map((p, i) => (
-            <details key={p.pregunta} className={"group max-w-[46rem]" + (i > 0 ? " border-t border-arena" : "")}>
-              <summary className="flex min-h-13 cursor-pointer items-center justify-between gap-4 py-2 text-xl leading-snug font-medium">
-                {p.pregunta}
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="w-4 shrink-0">
-                  <path d="M2 8h12" />
-                  <path d="M8 2v12" className="group-open:hidden" />
-                </svg>
-              </summary>
-              <div className="pb-4 text-pretty">
-                <p>{p.respuesta}</p>
-                {p.verTerminos && (
-                  <Link
-                    href={`/${idioma}/terminos#devoluciones`}
-                    className="inline-flex min-h-11 items-center underline decoration-cuarzo decoration-2 underline-offset-4"
-                  >
-                    {dic.legales.terminos}
-                  </Link>
-                )}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
       <section aria-labelledby="t-instagram" className="bg-hilo px-4 py-14 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <Titulo id="t-instagram" className="text-center">
@@ -346,6 +313,41 @@ export default async function Inicio() {
               {dic.instagram.seguir}
             </a>
           </p>
+        </div>
+      </section>
+
+      <section id="preguntas" aria-labelledby="t-preguntas" className="scroll-mt-[4.4rem] grid gap-1.5 md:grid-cols-[37fr_63fr]">
+        <div className="grid place-items-center bg-cuarzo px-5 py-10 text-center">
+          <div>
+            <OvilloPregunta className="mx-auto size-20" />
+            <Titulo id="t-preguntas" className="mt-3">
+              {dic.preguntas.titulo}
+            </Titulo>
+          </div>
+        </div>
+        <div className="bg-hilo px-5 py-6 sm:px-10 lg:py-9">
+          {dic.preguntas.lista.map((p, i) => (
+            <details key={p.pregunta} className={"group" + (i > 0 ? " border-t border-arena" : "")}>
+              <summary className="flex min-h-13 cursor-pointer items-center justify-between gap-4 py-2 text-xl leading-snug font-medium">
+                {p.pregunta}
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="w-4 shrink-0">
+                  <path d="M2 8h12" />
+                  <path d="M8 2v12" className="group-open:hidden" />
+                </svg>
+              </summary>
+              <div className="pb-4 text-pretty">
+                <p>{p.respuesta}</p>
+                {p.verTerminos && (
+                  <Link
+                    href={`/${idioma}/terminos#devoluciones`}
+                    className="inline-flex min-h-11 items-center underline decoration-cuarzo decoration-2 underline-offset-4"
+                  >
+                    {dic.legales.terminos}
+                  </Link>
+                )}
+              </div>
+            </details>
+          ))}
         </div>
       </section>
     </main>
