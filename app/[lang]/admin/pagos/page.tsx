@@ -2,7 +2,6 @@ import Link from "next/link";
 import { asegurarAdmin } from "@/lib/admin";
 import { arrepentimientosPendientes } from "@/lib/arrepentimientos";
 import { comprasPanel, formatearFecha, type CompraConProducto } from "@/lib/compras";
-import { formatearPrecio } from "@/lib/formato";
 import { idiomaActual } from "../../diccionarios";
 import { enlaceSuelto } from "../../componentes/PaginaInterna";
 import { BotonConfirmar } from "../BotonConfirmar";
@@ -10,9 +9,8 @@ import { CabeceraPanel } from "../CabeceraPanel";
 import { FranjaEstado } from "../FranjaEstado";
 import { ayuda, botonPrincipal, botonSecundario, campo, contenido, titulo2, vacio } from "../estilos";
 import { Arrepentimientos } from "./Arrepentimientos";
+import { ResumenCompra } from "./ResumenCompra";
 import { confirmarPago, devolverAcceso, marcarReembolsada, rechazarPago } from "./acciones";
-
-const METODO = { transferencia: "Transferencia", efectivo: "Efectivo", paypal: "PayPal", gratis: "Gratis" } as const;
 
 // Cada estado tiene su color, y siempre va con la palabra: no hay que adivinar por el color.
 const ESTADO = {
@@ -43,7 +41,9 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
         <Arrepentimientos pedidos={pedidos} url={url} />
 
         <div>
-          <h2 className={titulo2}>Esperando tu confirmación</h2>
+          <h2 id="pendientes" className={`scroll-mt-24 ${titulo2}`}>
+            Esperando tu confirmación
+          </h2>
           {pendientes.length === 0 ? (
             <p className={`mt-3 ${vacio}`}>No hay pagos por confirmar.</p>
           ) : (
@@ -166,8 +166,6 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
 
 const DESDE = { transferencia: "desde tu cuenta", efectivo: "en efectivo", paypal: "desde tu PayPal", gratis: "" } as const;
 
-const monto = (c: CompraConProducto) => formatearPrecio(c.montoCentavos / 100, c.moneda, "es");
-
 // Lo que sirve como prueba de entrega si la clienta reclama el pago.
 function uso({ vistoEn, descargadoEn }: CompraConProducto) {
   if (!vistoEn && !descargadoEn) return "Sin registro de que lo haya abierto.";
@@ -179,17 +177,10 @@ function uso({ vistoEn, descargadoEn }: CompraConProducto) {
 function Tarjeta({ compra: c, children }: { compra: CompraConProducto; children: React.ReactNode }) {
   const e = ESTADO[c.estado];
   return (
-    <li className={e.fondo}>
+    <li id={`compra-${c.id}`} className={`scroll-mt-24 ${e.fondo}`}>
       <FranjaEstado texto={e.texto} detalle={e.acceso} className={e.franja} />
       <div className="px-4 pt-3 pb-4 sm:px-5">
-        <div className="flex items-start justify-between gap-x-4 text-xl leading-snug font-bold">
-          <p className="min-w-0 break-words">{c.titulo || "Producto borrado"}</p>
-          <p className="shrink-0">{monto(c)}</p>
-        </div>
-        <p className="break-all">{c.email}</p>
-        <p className={ayuda}>
-          Compra n.º {c.id}, {METODO[c.metodo]}, {formatearFecha(c.creadoEn)}
-        </p>
+        <ResumenCompra compra={c} />
         <div className="mt-3 space-y-1">{children}</div>
       </div>
     </li>

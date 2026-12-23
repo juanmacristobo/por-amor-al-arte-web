@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { compras, productos, textosProducto } from "@/db/esquema";
 import { getDB } from "./db";
 import type { Idioma } from "./idiomas";
@@ -79,6 +79,18 @@ export async function comprasPanel(buscar = "") {
       .limit(50),
   ]);
   return { pendientes: await conProducto(pendientes, "es"), resueltas: await conProducto(resueltas, "es") };
+}
+
+/** Para el Inicio del panel: las primeras que esperan confirmación. Van antes las que ya avisaron que pagaron. */
+export async function primerasPendientes(cantidad: number) {
+  const db = await getDB();
+  const lista = await db
+    .select()
+    .from(compras)
+    .where(eq(compras.estado, "pendiente"))
+    .orderBy(desc(isNotNull(compras.avisoPagoEn)), desc(compras.id))
+    .limit(cantidad);
+  return conProducto(lista, "es");
 }
 
 /** Fecha y hora en horario de Argentina, por ejemplo "19/12/2026, 14:05". */

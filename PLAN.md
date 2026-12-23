@@ -92,7 +92,7 @@ Los verdes van en las letras; los rosados y arenas, en los fondos. Cuarzo y oliv
 
 ### Panel
 
-Mismo rediseño que el sitio (2026-12-22, pedido de Juanma), sin cambiar funciones. Encabezado natural; en PC las secciones van adentro y en celular y tablet son bloques de color siempre a la vista. Cada sección tiene su color (`FONDO` en `app/[lang]/admin/estilos.ts`): Inicio rubor, Pagos arena, Horarios salvia, Patrones rosa, Cursos lino, Ajustes crudo. Los estados llevan una franja entera: amarillo por confirmar o borrador, verde confirmado o publicado, violeta reembolsado, rojo rechazado.
+Mismo rediseño que el sitio (2026-12-22, pedido de Juanma), sin cambiar funciones. En el encabezado queda solo «Ver el sitio»; las secciones son bloques de color abajo del título de cada pantalla. El Inicio muestra hasta 3 pagos por confirmar (primero los que ya avisaron que pagaron) y «Ver todos» lleva a Pagos. Cada sección tiene su color (`FONDO` en `app/[lang]/admin/estilos.ts`): Inicio rubor, Pagos arena, Horarios salvia, Patrones rosa, Cursos lino, Ajustes crudo. Los estados llevan una franja entera: amarillo por confirmar o borrador, verde confirmado o publicado, violeta reembolsado, rojo rechazado.
 
 ### Portada
 
