@@ -8,7 +8,9 @@
     "inicio": "Por Amor al Arte, home",
     "patrones": "Patterns",
     "cursos": "Courses",
-    "horarios": "Schedule",
+    "clases": "Classes",
+    "presenciales": "In person",
+    "virtuales": "Online",
     "sobreMi": "About me",
     "menu": "Menu",
     "entrar": "Sign in",
@@ -115,6 +117,12 @@
       "zona_terrada": "the Terrada 2500 area"
     }
   },
+  "virtuales": {
+    "titulo": "Online classes",
+    "texto": "We meet online for one hour a week to learn crochet or knitting from scratch, or to work on your own projects together.",
+    "coordinar": "Arrange it on WhatsApp",
+    "mensaje": "Hi María Silvina, I'd like to arrange an online class."
+  },
   "sobreMi": {
     "titulo": "Hi! I’m Silvina",
     "frase": "A teacher by profession, a maker by vocation",
@@ -159,7 +167,7 @@
         "texto": "Once I confirm your payment, I’ll unlock your purchase. You’ll find it in “My purchases”."
       }
     ],
-    "encargos": "In-person classes and custom-made pieces are arranged over WhatsApp.",
+    "encargos": "Classes and custom-made pieces are arranged over WhatsApp.",
     "escribir": "Message me on WhatsApp"
   },
   "preguntas": {

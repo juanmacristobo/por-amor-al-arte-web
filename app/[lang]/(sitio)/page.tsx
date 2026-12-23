@@ -10,7 +10,7 @@ import { completar } from "@/lib/formato";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
 import { listarPatronesPublicos } from "@/lib/patrones";
 import { getDiccionario, idiomaActual } from "../diccionarios";
-import { BolsaConOvillo, LogoRed, OvilloPregunta } from "../componentes/iconos";
+import { BolsaConOvillo, LogoRed, OvilloPregunta, PantallaConOvillo } from "../componentes/iconos";
 import { Ondas } from "../componentes/Ondas";
 import { botonPrincipal, botonSecundario } from "../componentes/PantallaAviso";
 import { TarjetaPatron } from "../componentes/TarjetaPatron";
@@ -229,6 +229,27 @@ export default async function Inicio() {
             >
               <LogoRed red="whatsapp" className="size-5" />
               {dic.clases.consultar}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="clases-virtuales" aria-labelledby="t-virtuales" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[26rem] md:grid-cols-[47fr_53fr]">
+        {/* Lugar de la foto, que Juanma va a pasar más adelante. Cuando llegue, va un <Image fill> como el de las clases presenciales. */}
+        <div className="grid aspect-[4/3] place-items-center bg-lino sm:max-md:aspect-[16/9] md:aspect-auto">
+          <PantallaConOvillo className="w-[min(60%,17rem)]" />
+        </div>
+        <div className="grid place-items-center bg-salvia px-4 py-14 text-center sm:px-10">
+          <div className="max-w-[36rem]">
+            <Encabezado id="t-virtuales" titulo={dic.virtuales.titulo} bajada={dic.virtuales.texto} />
+            <a
+              href={enlaceWhatsApp(whatsapp, dic.virtuales.mensaje)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`mt-7 gap-2.5 ${botonPrincipal}`}
+            >
+              <LogoRed red="whatsapp" className="size-5" />
+              {dic.virtuales.coordinar}
             </a>
           </div>
         </div>

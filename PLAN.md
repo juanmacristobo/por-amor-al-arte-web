@@ -97,7 +97,7 @@ Bloques de color lisos, de lado a lado, separados por una línea blanca finita. 
 1. Portada: "Por Amor al Arte" manuscrito sobre rubor, con las hebras de sus placas, y la foto de los grannys.
 2. Soy Silvina (arena), con su foto a la izquierda.
 3. Patrones. 4. Cursos grabados.
-5. Clases presenciales: horarios sobre oliva hondo y la foto a la derecha.
+5. Clases presenciales: horarios sobre oliva hondo y la foto a la derecha. Clases virtuales (salvia): se coordinan por WhatsApp; en lugar de la foto hay un dibujo hasta que Juanma la pase.
 6. Beneficios de tejer en grupo. 7. Cómo comprar, sobre las rayas del logo. 8. Instagram: últimos 4 posteos.
 9. Preguntas frecuentes, hasta el borde derecho. 10. Pie con las redes, los links legales y la ciudad.
 
@@ -139,7 +139,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - Capturas en iPhone para revisar el diseño.
 - Hecho (2026-12-18), falta que Juanma lo revise en celular y PC. Fotos: las de `public/fotos/` salen de @poramoralartebb (en 640 px, lo máximo que da Instagram sin login) y de las que pasó Juanma. Hay que reemplazarlas por originales en alta calidad cuando estén. Pendiente: el número de WhatsApp en `lib/config.ts`. Las tarjetas de patrones y cursos todavía no llevan a ninguna página (Etapas 4 y 8).
 - **Rediseño (2026-12-22), falta que Juanma lo revise en celular, tablet y PC.** Sección 3 rehecha. Portada nueva con "Soy Silvina", Beneficios de tejer en grupo, Cómo comprar y Preguntas frecuentes (textos en los diccionarios, para que ella los revise); idiomas en una lista desplegable; pie con Instagram, Facebook y TikTok; WhatsApp con su logo en un botón redondo; páginas internas y panel con los colores nuevos. El login de Clerk se descarga recién cuando hace falta (`componentes/Sesion.tsx`). Lighthouse quedó sin medir después del rediseño.
-- Encabezado (2026-12-22, pedido de Juanma): en mayúsculas, con Patrones, Horarios (lleva a las clases presenciales) y Cómo comprar a la vista; el resto va en "Más", con "Mis compras" y "Panel" si hay sesión. Página `/contacto`: arma el mensaje y lo abre en WhatsApp; el sitio no recibe ni guarda nada.
+- Encabezado (2026-12-22, pedido de Juanma): en mayúsculas, con Patrones, Clases (lista: Presenciales y Virtuales) y Cómo comprar a la vista; el resto va en "Más", con "Mis compras" y "Panel" si hay sesión. Página `/contacto`: arma el mensaje y lo abre en WhatsApp; el sitio no recibe ni guarda nada.
 
 ### Etapa 2: base de datos y esqueleto del panel
 - Esquema de Drizzle y migraciones en D1, y rol admin en Clerk.
@@ -224,5 +224,6 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 ### Para pedirle a María Silvina
 Lista que va armando Juanma; se tacha cuando llega.
 - [x] **Foto de ella** en buena calidad, para "Soy Silvina" (llegó el 2026-12-22: `public/fotos/silvina.webp`).
+- [ ] **Foto para "Clases virtuales"** (hoy hay un dibujo de una compu con un ovillo).
 - [ ] **Fotos de sus tejidos** en buena calidad, los originales del teléfono (las de Instagram llegan a 640 px).
 - [ ] **Datos bancarios para recibir transferencias:** alias, titular y, si quiere, CBU. Los carga ella en Panel → Ajustes.

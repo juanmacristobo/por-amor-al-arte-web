@@ -8,7 +8,9 @@
     "inicio": "Por Amor al Arte, home",
     "patrones": "Schemi",
     "cursos": "Corsi",
-    "horarios": "Orari",
+    "clases": "Lezioni",
+    "presenciales": "In presenza",
+    "virtuales": "Online",
     "sobreMi": "Chi sono",
     "menu": "Menu",
     "entrar": "Accedi",
@@ -115,6 +117,12 @@
       "zona_terrada": "zona Terrada 2500"
     }
   },
+  "virtuales": {
+    "titulo": "Lezioni online",
+    "texto": "Ci colleghiamo un'ora a settimana per imparare l'uncinetto o la maglia da zero, o per seguire insieme i tuoi progetti liberi.",
+    "coordinar": "Organizziamoci su WhatsApp",
+    "mensaje": "Ciao María Silvina, vorrei organizzare una lezione online."
+  },
   "sobreMi": {
     "titulo": "Ciao! Sono Silvina",
     "frase": "Insegnante di professione, magliaia per vocazione",
@@ -159,7 +167,7 @@
         "texto": "Quando confermo il pagamento, ti sblocco l’acquisto. Lo trovi in «I miei acquisti»."
       }
     ],
-    "encargos": "Le lezioni in presenza e i lavori su ordinazione si concordano su WhatsApp.",
+    "encargos": "Le lezioni e i lavori su ordinazione si concordano su WhatsApp.",
     "escribir": "Scrivimi su WhatsApp"
   },
   "preguntas": {

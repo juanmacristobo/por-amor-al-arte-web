@@ -8,7 +8,9 @@
     "inicio": "Por Amor al Arte, inicio",
     "patrones": "Patrones",
     "cursos": "Cursos",
-    "horarios": "Horarios",
+    "clases": "Clases",
+    "presenciales": "Presenciales",
+    "virtuales": "Virtuales",
     "sobreMi": "Sobre mí",
     "menu": "Menú",
     "entrar": "Entrar",
@@ -115,6 +117,12 @@
       "zona_terrada": "la zona de Terrada 2500"
     }
   },
+  "virtuales": {
+    "titulo": "Clases virtuales",
+    "texto": "Nos conectamos una hora semanal para aprender crochet o tricot desde cero o para acompañar tus proyectos libres.",
+    "coordinar": "Coordinar por WhatsApp",
+    "mensaje": "Hola María Silvina, quiero coordinar una clase virtual."
+  },
   "sobreMi": {
     "titulo": "¡Hola! Soy Silvina",
     "frase": "Docente de profesión, tejedora por vocación",
@@ -159,7 +167,7 @@
         "texto": "Cuando confirmo tu pago, te habilito el acceso. Lo encontrás en «Mis compras»."
       }
     ],
-    "encargos": "Las clases presenciales y los tejidos por encargo los coordinamos por WhatsApp.",
+    "encargos": "Las clases y los tejidos por encargo los coordinamos por WhatsApp.",
     "escribir": "Escribime por WhatsApp"
   },
   "preguntas": {

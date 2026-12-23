@@ -43,3 +43,17 @@ export function OvilloPregunta({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** Una compu con un ovillo en la pantalla: "Clases virtuales", hasta que esté la foto. */
+export function PantallaConOvillo({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 160 116" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <rect x="30" y="8" width="100" height="74" rx="5" />
+      <path d="M14 94h132l-7 12H21z" />
+      <circle cx="74" cy="43" r="19" />
+      <path d="M58 33c12-1 26 8 31 21M66 26c12 2 23 11 26 23M55.500 46c8 0 17 6 20 15.500" />
+      <path d="M92 50c8 8 14 9 17 3s-5-10-8-4 5 18 5 33c0 5 3 7 9 6" />
+      <path d="m90 22 20 14" />
+    </svg>
+  );
+}

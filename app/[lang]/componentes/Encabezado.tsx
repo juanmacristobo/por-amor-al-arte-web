@@ -8,17 +8,17 @@ import { Flecha, MenuDesplegable } from "./MenuDesplegable";
 import { ListaIdiomas, SelectorIdioma } from "./SelectorIdioma";
 import { BotonEntrar, BotonUsuario } from "./Sesion";
 
+type Seccion = { href: string; texto: string };
 type Props = { idioma: Idioma; dic: Diccionario; conSesion: boolean };
 
 // El logo con el nombre a la izquierda y las secciones a la derecha. En celular y tablet
 // las secciones van en el menú, porque al lado del nombre no entran.
 export function Encabezado({ idioma, dic, conSesion }: Props) {
   const t = dic.nav;
-  const principales = [
-    { href: `/${idioma}/patrones`, texto: t.patrones },
-    { href: `/${idioma}#clases`, texto: t.horarios },
-    { href: `/${idioma}#como-comprar`, texto: t.comoComprar },
-  ];
+  const patrones = { href: `/${idioma}/patrones`, texto: t.patrones };
+  const comoComprar = { href: `/${idioma}#como-comprar`, texto: t.comoComprar };
+  const presenciales = `/${idioma}#clases`;
+  const virtuales = `/${idioma}#clases-virtuales`;
   // Lo que en PC va adentro de "Más".
   const resto = [
     { href: `/${idioma}#sobre-mi`, texto: t.sobreMi },
@@ -31,19 +31,34 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
   const enPC = "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-hilo";
   const enMenu = "flex min-h-12 items-center rounded-sm px-3 hover:bg-rubor";
 
-  const lista = (secciones: typeof principales) => (
-    <ul>
-      {secciones.map((s) => (
-        <li key={s.href}>
-          <Link href={s.href} className={enMenu}>
-            {s.texto}
-          </Link>
-        </li>
-      ))}
-      <Suspense fallback={null}>
-        <EnlacePanel idioma={idioma} texto={t.panel} className={enMenu} />
-      </Suspense>
-    </ul>
+  const items = (secciones: Seccion[], className: string) =>
+    secciones.map((s) => (
+      <li key={s.href}>
+        <Link href={s.href} className={className}>
+          {s.texto}
+        </Link>
+      </li>
+    ));
+  const panel = (
+    <Suspense fallback={null}>
+      <EnlacePanel idioma={idioma} texto={t.panel} className={enMenu} />
+    </Suspense>
+  );
+  const desplegable = (texto: string, contenido: React.ReactNode) => (
+    <li>
+      <MenuDesplegable
+        etiqueta={texto}
+        claseBoton={`${enPC} cursor-pointer`}
+        boton={
+          <>
+            {texto}
+            <Flecha />
+          </>
+        }
+      >
+        <ul className="w-max min-w-44">{contenido}</ul>
+      </MenuDesplegable>
+    </li>
   );
 
   return (
@@ -63,27 +78,25 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
 
         <nav aria-label={t.menu} className="hidden text-base tracking-wide uppercase lg:block">
           <ul className="flex items-center">
-            {principales.map((s) => (
-              <li key={s.href}>
-                <Link href={s.href} className={enPC}>
-                  {s.texto}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <MenuDesplegable
-                etiqueta={t.mas}
-                claseBoton={`${enPC} cursor-pointer`}
-                boton={
-                  <>
-                    {t.mas}
-                    <Flecha />
-                  </>
-                }
-              >
-                <div className="w-max min-w-52">{lista(resto)}</div>
-              </MenuDesplegable>
-            </li>
+            {items([patrones], enPC)}
+            {desplegable(
+              t.clases,
+              items(
+                [
+                  { href: presenciales, texto: t.presenciales },
+                  { href: virtuales, texto: t.virtuales },
+                ],
+                enMenu,
+              ),
+            )}
+            {items([comoComprar], enPC)}
+            {desplegable(
+              t.mas,
+              <>
+                {items(resto, enMenu)}
+                {panel}
+              </>,
+            )}
           </ul>
         </nav>
 
@@ -112,7 +125,20 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
           }
         >
           <div className="w-max min-w-60 text-base tracking-wide uppercase">
-            {lista([...principales, ...resto])}
+            <ul>
+              {/* Acá las dos clases van a la vista, con el nombre completo: sin otra lista adentro. */}
+              {items(
+                [
+                  patrones,
+                  { href: presenciales, texto: dic.clases.titulo },
+                  { href: virtuales, texto: dic.virtuales.titulo },
+                  comoComprar,
+                  ...resto,
+                ],
+                enMenu,
+              )}
+              {panel}
+            </ul>
             <div className="mt-2 border-t border-arena pt-2">
               <p className="px-3 text-musgo-suave">{t.idioma}</p>
               <ListaIdiomas actual={idioma} />
