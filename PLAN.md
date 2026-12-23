@@ -96,10 +96,13 @@ Bloques de color lisos, de lado a lado, separados por una línea blanca finita. 
 
 1. Portada: "Por Amor al Arte" manuscrito sobre rubor, con las hebras de sus placas, y la foto de los grannys.
 2. Soy Silvina (arena), con su foto a la izquierda.
-3. Patrones. 4. Cursos grabados.
-5. Clases presenciales: horarios sobre oliva hondo y la foto a la derecha. Clases virtuales (salvia): se coordinan por WhatsApp; en lugar de la foto hay un dibujo hasta que Juanma la pase.
-6. Beneficios de tejer en grupo. 7. Cómo comprar, sobre las rayas del logo. 8. Instagram: últimos 4 posteos.
-9. Preguntas frecuentes, hasta el borde derecho. 10. Pie con las redes, los links legales y la ciudad.
+3. Clases presenciales: horarios sobre oliva hondo y la foto a la derecha.
+4. Beneficios de tejer en grupo.
+5. Clases virtuales (salvia): se coordinan por WhatsApp; en lugar de la foto hay un dibujo hasta que Juanma la pase.
+6. Instagram: últimos 4 posteos.
+7. Patrones. 8. Cursos grabados.
+9. Cómo comprar, sobre las rayas del logo. 10. Preguntas frecuentes, hasta el borde derecho.
+11. Pie con las redes, los links legales y la ciudad.
 
 ### Principios
 

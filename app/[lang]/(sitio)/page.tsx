@@ -119,55 +119,6 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section id="patrones" aria-labelledby="t-patrones" className="scroll-mt-[4.4rem] bg-lino px-4 py-14 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <Encabezado id="t-patrones" titulo={dic.patrones.titulo} bajada={dic.patrones.bajada} />
-          {patrones.length === 0 ? (
-            <p className="mt-6 text-center">{dic.patrones.vacio}</p>
-          ) : (
-            <>
-              {/* Con pocos patrones quedan centrados, en vez de dejar un hueco a la derecha. */}
-              <ul className="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-6">
-                {patrones.map((p) => (
-                  <li key={p.id} className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]">
-                    <TarjetaPatron patron={p} idioma={idioma} dic={dic} />
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-10 text-center">
-                <Link href={`/${idioma}/patrones`} className={botonSecundario}>
-                  {dic.patrones.verTodos}
-                </Link>
-              </p>
-            </>
-          )}
-        </div>
-      </section>
-
-      <section id="cursos" aria-labelledby="t-cursos" className="scroll-mt-[4.4rem] bg-hilo px-4 py-14 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <Encabezado id="t-cursos" titulo={dic.cursos.titulo} bajada={dic.cursos.bajada} />
-          {cursos.length === 0 ? (
-            <p className="mt-6 text-center">{dic.cursos.vacio}</p>
-          ) : (
-            <>
-              <ul className="mt-10 flex flex-wrap justify-center gap-10 lg:gap-12">
-                {cursos.map((c) => (
-                  <li key={c.id} className="w-full lg:w-[calc(50%-1.5rem)]">
-                    <TarjetaCurso curso={c} idioma={idioma} dic={dic} />
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-10 text-center">
-                <Link href={`/${idioma}/cursos`} className={botonSecundario}>
-                  {dic.cursos.verTodos}
-                </Link>
-              </p>
-            </>
-          )}
-        </div>
-      </section>
-
       <section id="clases" aria-labelledby="t-clases" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[29rem] md:grid-cols-[53fr_47fr]">
         <div className="relative aspect-[4/3] sm:max-md:aspect-[16/9] md:order-last md:aspect-auto">
           <Image
@@ -234,6 +185,23 @@ export default async function Inicio() {
         </div>
       </section>
 
+      <section aria-labelledby="t-beneficios" className="relative grid place-items-center overflow-hidden bg-rubor px-5 py-16 lg:min-h-[26rem]">
+        <Ondas fondo="beneficios" />
+        <div className="relative">
+          <Titulo id="t-beneficios" className="text-center">
+            {dic.beneficios.titulo}
+          </Titulo>
+          <ul className="mx-auto mt-8 w-fit gap-x-14 text-xl sm:columns-2">
+            {dic.beneficios.lista.map((texto) => (
+              <li key={texto} className="flex gap-3 py-1.5">
+                <span aria-hidden="true">+</span>
+                {texto}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section id="clases-virtuales" aria-labelledby="t-virtuales" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[26rem] md:grid-cols-[47fr_53fr]">
         {/* Lugar de la foto, que Juanma va a pasar más adelante. Cuando llegue, va un <Image fill> como el de las clases presenciales. */}
         <div className="grid aspect-[4/3] place-items-center bg-lino sm:max-md:aspect-[16/9] md:aspect-auto">
@@ -255,20 +223,82 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section aria-labelledby="t-beneficios" className="relative grid place-items-center overflow-hidden bg-rubor px-5 py-16 lg:min-h-[26rem]">
-        <Ondas fondo="beneficios" />
-        <div className="relative">
-          <Titulo id="t-beneficios" className="text-center">
-            {dic.beneficios.titulo}
+      <section aria-labelledby="t-instagram" className="bg-hilo px-4 py-14 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <Titulo id="t-instagram" className="text-center">
+            {dic.instagram.titulo}
           </Titulo>
-          <ul className="mx-auto mt-8 w-fit gap-x-14 text-xl sm:columns-2">
-            {dic.beneficios.lista.map((texto) => (
-              <li key={texto} className="flex gap-3 py-1.5">
-                <span aria-hidden="true">+</span>
-                {texto}
+          <ul className="mt-8 grid grid-cols-2 gap-1.5 md:grid-cols-4">
+            {posteos.map((p) => (
+              <li key={p.url}>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
+                  <Image
+                    src={p.foto}
+                    alt={p.alt ? `${p.alt}. ${dic.instagram.verPosteo}` : dic.instagram.verPosteo}
+                    width={360}
+                    height={640}
+                    sizes="(min-width: 768px) 22vw, 45vw"
+                    className="aspect-[4/5] w-full object-cover hover:opacity-90"
+                  />
+                </a>
               </li>
             ))}
           </ul>
+          <p className="mt-8 text-center">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`${botonSecundario} gap-2.5`}>
+              <LogoRed red="instagram" className="size-5" />
+              {dic.instagram.seguir}
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section id="patrones" aria-labelledby="t-patrones" className="scroll-mt-[4.4rem] bg-lino px-4 py-14 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <Encabezado id="t-patrones" titulo={dic.patrones.titulo} bajada={dic.patrones.bajada} />
+          {patrones.length === 0 ? (
+            <p className="mt-6 text-center">{dic.patrones.vacio}</p>
+          ) : (
+            <>
+              {/* Con pocos patrones quedan centrados, en vez de dejar un hueco a la derecha. */}
+              <ul className="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-6">
+                {patrones.map((p) => (
+                  <li key={p.id} className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]">
+                    <TarjetaPatron patron={p} idioma={idioma} dic={dic} />
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-10 text-center">
+                <Link href={`/${idioma}/patrones`} className={botonSecundario}>
+                  {dic.patrones.verTodos}
+                </Link>
+              </p>
+            </>
+          )}
+        </div>
+      </section>
+
+      <section id="cursos" aria-labelledby="t-cursos" className="scroll-mt-[4.4rem] bg-hilo px-4 py-14 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <Encabezado id="t-cursos" titulo={dic.cursos.titulo} bajada={dic.cursos.bajada} />
+          {cursos.length === 0 ? (
+            <p className="mt-6 text-center">{dic.cursos.vacio}</p>
+          ) : (
+            <>
+              <ul className="mt-10 flex flex-wrap justify-center gap-10 lg:gap-12">
+                {cursos.map((c) => (
+                  <li key={c.id} className="w-full lg:w-[calc(50%-1.5rem)]">
+                    <TarjetaCurso curso={c} idioma={idioma} dic={dic} />
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-10 text-center">
+                <Link href={`/${idioma}/cursos`} className={botonSecundario}>
+                  {dic.cursos.verTodos}
+                </Link>
+              </p>
+            </>
+          )}
         </div>
       </section>
 
@@ -304,36 +334,6 @@ export default async function Inicio() {
               {dic.comoComprar.escribir}
             </a>
           </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="t-instagram" className="bg-hilo px-4 py-14 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <Titulo id="t-instagram" className="text-center">
-            {dic.instagram.titulo}
-          </Titulo>
-          <ul className="mt-8 grid grid-cols-2 gap-1.5 md:grid-cols-4">
-            {posteos.map((p) => (
-              <li key={p.url}>
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
-                  <Image
-                    src={p.foto}
-                    alt={p.alt ? `${p.alt}. ${dic.instagram.verPosteo}` : dic.instagram.verPosteo}
-                    width={360}
-                    height={640}
-                    sizes="(min-width: 768px) 22vw, 45vw"
-                    className="aspect-[4/5] w-full object-cover hover:opacity-90"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-center">
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`${botonSecundario} gap-2.5`}>
-              <LogoRed red="instagram" className="size-5" />
-              {dic.instagram.seguir}
-            </a>
-          </p>
         </div>
       </section>
 
