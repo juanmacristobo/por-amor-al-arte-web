@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import { auth } from "@clerk/nextjs/server";
 import { leerAjustes } from "@/lib/ajustes";
 import { getDiccionario, idiomaActual } from "../diccionarios";
@@ -5,6 +6,9 @@ import { Encabezado } from "../componentes/Encabezado";
 import { Pie } from "../componentes/Pie";
 import { BotonWhatsApp } from "../componentes/BotonWhatsApp";
 import { ProveedorEntrar } from "../componentes/Sesion";
+
+// La barra de Safari en el iPhone toma el mismo color que el encabezado (`crudo` en globals.css).
+export const viewport: Viewport = { themeColor: "#e6dac8" };
 
 // Marco del sitio público: encabezado, pie y WhatsApp flotante.
 export default async function LayoutSitio({ children }: { children: React.ReactNode }) {

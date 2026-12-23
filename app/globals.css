@@ -6,6 +6,7 @@
 */
 @theme inline {
   --color-hilo: #fffaf5;        /* fondo general */
+  --color-crudo: #e6dac8;       /* encabezado: el natural del algodón sin teñir */
   --color-lino: #f1e7de;        /* fondo de secciones y del pie */
   --color-rubor: #f2d5cf;       /* bloques rosados, avisos */
   --color-rosa: #ffc6c1;        /* el rosa más vivo: hebras y "Gratis" */

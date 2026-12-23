@@ -37,7 +37,7 @@ export function SelectorIdioma({ actual, etiqueta }: { actual: Idioma; etiqueta:
   return (
     <MenuDesplegable
       etiqueta={`${etiqueta}: ${NOMBRES[actual]}`}
-      claseBoton="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3 uppercase hover:bg-rubor"
+      claseBoton="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3 uppercase hover:bg-hilo"
       boton={
         <>
           {NOMBRES[actual]}

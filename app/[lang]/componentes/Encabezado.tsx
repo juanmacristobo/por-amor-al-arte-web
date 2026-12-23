@@ -28,7 +28,7 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
     ...(conSesion ? [{ href: `/${idioma}/compras`, texto: t.misCompras }] : []),
   ];
 
-  const enPC = "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-rubor";
+  const enPC = "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-hilo";
   const enMenu = "flex min-h-12 items-center rounded-sm px-3 hover:bg-rubor";
 
   const lista = (secciones: typeof principales) => (
@@ -47,7 +47,7 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
   );
 
   return (
-    <header className="sticky top-0 z-30 bg-hilo pt-[env(safe-area-inset-top)]">
+    <header className="sticky top-0 z-30 bg-crudo pt-[env(safe-area-inset-top)]">
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-musgo focus:px-4 focus:py-2 focus:text-hilo"
@@ -104,7 +104,7 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
         <MenuDesplegable
           etiqueta={t.menu}
           className="-mr-2 lg:hidden"
-          claseBoton="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-rubor"
+          claseBoton="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-hilo"
           boton={
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="size-7">
               <path d="M4 7h16M4 12h16M4 17h16" />
