@@ -54,7 +54,7 @@ export default async function Inicio() {
           <Ondas fondo="portada" />
           <div className="relative max-w-[34rem]">
             <h1>
-              <span className="letra block text-[clamp(2.6rem,13.3vw,3.4rem)] sm:max-md:text-7xl lg:text-[4rem] xl:text-[5.25rem]">{dic.hero.titulo}</span>
+              <span className="letra block text-[clamp(2.6rem,13.3vw,3.4rem)] sm:max-md:text-7xl lg:text-[4rem] xl:text-[5.25rem]">{dic.hero.titulo}</span>{" "}
               <span className="mt-4 block text-2xl leading-snug text-balance sm:text-[1.75rem]">{dic.hero.frase}</span>
             </h1>
             <p className="mt-4 text-pretty text-musgo-suave">{dic.hero.texto}</p>
@@ -361,7 +361,12 @@ function Encabezado({ id, titulo, bajada }: { id: string; titulo: string; bajada
   return (
     <div className="mx-auto max-w-[40rem] text-center">
       <Titulo id={id}>{titulo}</Titulo>
-      <p className="mt-3 text-pretty">{bajada}</p>
+      {/* Cada renglón del diccionario es un párrafo. */}
+      {bajada.split("\n").map((parrafo) => (
+        <p key={parrafo} className="mt-3 text-pretty">
+          {parrafo}
+        </p>
+      ))}
     </div>
   );
 }
