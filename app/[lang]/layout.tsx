@@ -34,7 +34,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#fffaf5",
+  // La barra de Safari en el iPhone toma el color del encabezado (`crudo` en globals.css).
+  themeColor: "#e6dac8",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {

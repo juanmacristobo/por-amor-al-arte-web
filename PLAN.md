@@ -87,8 +87,12 @@ Los verdes van en las letras; los rosados y arenas, en los fondos. Cuarzo y oliv
 ### Tipografía
 
 - **Oooh Baby** (manuscrita de trazo fino, parecida a la de sus placas) para los títulos grandes del sitio público: clase `letra`. Nunca en formularios, precios, datos bancarios ni textos legales.
-- **Alegreya** para todo lo demás del sitio público.
-- Panel de administración: la fuente del sistema, porque ahí manda la claridad.
+- **Alegreya** para todo lo demás, también en el panel (a 18 px, con los números a la misma altura).
+- En el panel, la manuscrita va solo en los títulos de cada pantalla y en los números del Inicio.
+
+### Panel
+
+Mismo rediseño que el sitio (2026-12-22, pedido de Juanma), sin cambiar funciones. Encabezado natural; en PC las secciones van adentro y en celular y tablet son bloques de color siempre a la vista. Cada sección tiene su color (`FONDO` en `app/[lang]/admin/estilos.ts`): Inicio rubor, Pagos arena, Horarios salvia, Patrones rosa, Cursos lino, Ajustes crudo. Los estados llevan una franja entera: amarillo por confirmar o borrador, verde confirmado o publicado, violeta reembolsado, rojo rechazado.
 
 ### Portada
 

@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { crearHorario, editarHorario, type EstadoHorario } from "./acciones";
-import { botonPrincipal, campo } from "../estilos";
+import { botonPrincipal, campo, opcion } from "../estilos";
 import { NOMBRE_DIA, NOMBRE_LUGAR } from "./textos";
 
 type Valores = { id: number; dia: string; hora: string; lugar: string; hayCupo: boolean; nota: string | null };
@@ -62,7 +62,7 @@ export function FormHorario({ horario, idioma }: { horario?: Valores; idioma: st
           {Object.entries(NOMBRE_LUGAR).map(([valor, texto]) => (
             <label
               key={valor}
-              className="flex min-h-12 flex-1 cursor-pointer items-center gap-3 rounded-lg border-2 border-oliva-hondo/40 bg-white px-4 has-checked:border-oliva-hondo has-checked:bg-rubor"
+              className={opcion}
             >
               <input
                 type="radio"

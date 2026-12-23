@@ -2,7 +2,8 @@ import Link from "next/link";
 import { evaluar, type arrepentimientosPendientes, type Veredicto } from "@/lib/arrepentimientos";
 import { formatearFecha } from "@/lib/compras";
 import { formatearPrecio } from "@/lib/formato";
-import { ayuda, botonPrincipal } from "../estilos";
+import { enlaceSuelto } from "../../componentes/PaginaInterna";
+import { ayuda, botonPrincipal, titulo2 } from "../estilos";
 import { BotonConfirmar } from "../BotonConfirmar";
 import { resolverArrepentimiento } from "./acciones";
 
@@ -36,16 +37,16 @@ export function Arrepentimientos({ pedidos, url }: { pedidos: Pedidos; url: stri
   if (pedidos.length === 0) return null;
   return (
     <div id="arrepentimientos" className="scroll-mt-24">
-      <h2 className="text-2xl font-semibold">Pedidos de arrepentimiento</h2>
+      <h2 className={titulo2}>Pedidos de arrepentimiento</h2>
       <p className="mt-1 text-musgo-suave">Respondé por email dentro de las 24 horas y después tocá «Ya le respondí».</p>
       <ul className="mt-3 space-y-3">
         {pedidos.map((p) => (
-          <li key={p.id} className="rounded-lg border-2 border-red-500 bg-white px-4 py-4 sm:px-5">
-            <p className="text-lg font-semibold break-all">{p.email}</p>
+          <li key={p.id} className="border-t-8 border-red-700 bg-red-100 px-4 py-4 sm:px-5">
+            <p className="text-xl font-bold break-all">{p.email}</p>
             {p.telefono && (
               <p>
                 Teléfono:{" "}
-                <a href={`tel:${p.telefono.replace(/[^\d+]/g, "")}`} className="inline-flex min-h-11 items-center underline underline-offset-4">
+                <a href={`tel:${p.telefono.replace(/[^\d+]/g, "")}`} className={enlaceSuelto}>
                   {p.telefono}
                 </a>
               </p>
@@ -64,7 +65,7 @@ export function Arrepentimientos({ pedidos, url }: { pedidos: Pedidos; url: stri
                 {p.compras.map((c) => {
                   const v = VEREDICTO[evaluar(c, p.creadoEn)];
                   return (
-                    <li key={c.id} className="border-t-2 border-lino pt-3">
+                    <li key={c.id} className="border-t-2 border-red-700/25 pt-3">
                       <p>
                         <span className={`inline-block rounded-full px-3 py-0.5 font-semibold ${v.etiqueta}`}>{v.texto}</span>
                       </p>
@@ -74,7 +75,7 @@ export function Arrepentimientos({ pedidos, url }: { pedidos: Pedidos; url: stri
                       </p>
                       <p className={ayuda}>{v.ayuda}</p>
                       {c.estado === "aprobada" && (
-                        <Link href={`${url}?buscar=${c.id}#historial`} className="inline-flex min-h-11 items-center underline underline-offset-4">
+                        <Link href={`${url}?buscar=${c.id}#historial`} className={enlaceSuelto}>
                           Ver en el Historial
                         </Link>
                       )}

@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { agregarBloque, cambiarEstado, crearPatron, guardarPatron, type Estado } from "./acciones";
 import { Desplegable } from "../Desplegable";
-import { areaTexto, ayuda, barraGuardar, botonPrincipal, botonSecundario, campo } from "../estilos";
+import { areaTexto, ayuda, barraGuardar, botonPrincipal, botonSecundario, campo, opcion } from "../estilos";
 import { cambiarEstadoCurso, crearCurso, guardarCurso } from "../cursos/acciones";
 
 // Los mismos formularios sirven para patrones y para cursos (prop `curso`).
@@ -103,8 +103,8 @@ export function FormPatron({ valores, curso = false }: { valores: ValoresPatron;
         </div>
       </Desplegable>
 
-      <fieldset className="grid grid-cols-2 gap-x-3 gap-y-4 border-t-2 border-lino pt-4 sm:gap-x-5">
-        <legend className="float-left col-span-2 text-lg font-semibold">Precio</legend>
+      <fieldset className="grid grid-cols-2 gap-x-3 gap-y-4 border-t-2 border-crudo pt-4 sm:gap-x-5">
+        <legend className="float-left col-span-2 text-xl font-bold">Precio</legend>
         <label className="col-span-2 flex min-h-11 cursor-pointer items-center gap-3">
           <input
             type="checkbox"
@@ -139,8 +139,8 @@ export function FormPatron({ valores, curso = false }: { valores: ValoresPatron;
         )}
       </fieldset>
 
-      <fieldset className="grid grid-cols-2 gap-x-3 gap-y-4 border-t-2 border-lino pt-4 sm:gap-x-5">
-        <legend className="float-left col-span-2 text-lg font-semibold">Datos del {curso ? "curso" : "patrón"}</legend>
+      <fieldset className="grid grid-cols-2 gap-x-3 gap-y-4 border-t-2 border-crudo pt-4 sm:gap-x-5">
+        <legend className="float-left col-span-2 text-xl font-bold">Datos del {curso ? "curso" : "patrón"}</legend>
         <div>
           <label htmlFor="dificultad" className="block font-medium">
             Dificultad
@@ -187,7 +187,7 @@ export function FormPatron({ valores, curso = false }: { valores: ValoresPatron;
         <input id="slug" name="slug" aria-label="Dirección de la página" maxLength={80} defaultValue={valores.slug} className={campo} />
       </Desplegable>
 
-      <div className={`${barraGuardar} -mb-4 rounded-b-lg bg-white`}>
+      <div className={`${barraGuardar} -mb-4 bg-lino`}>
         <button type="submit" disabled={guardando} className={botonPrincipal}>
           {guardando ? "Guardando…" : "Guardar cambios"}
         </button>
@@ -246,7 +246,7 @@ export function FormBloque({ id }: { id: number }) {
           {tipos.map((t) => (
             <label
               key={t.valor}
-              className="flex min-h-12 flex-1 cursor-pointer items-center gap-3 rounded-lg border-2 border-oliva-hondo/40 bg-white px-4 has-checked:border-oliva-hondo has-checked:bg-rubor"
+              className={opcion}
             >
               <input
                 type="radio"

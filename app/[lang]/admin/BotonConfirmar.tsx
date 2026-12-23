@@ -20,8 +20,8 @@ export function BotonConfirmar({
         if (!window.confirm(pregunta)) e.preventDefault();
       }}
       className={
-        "min-h-11 rounded-full font-medium! hover:bg-rubor " +
-        (borde ? "border-2 border-current bg-white px-5 " : "px-3 underline decoration-current/40 underline-offset-4 ") +
+        "rounded-full font-medium! " +
+        (borde ? "min-h-12 border-2 border-current bg-white px-5 hover:bg-rubor " : "min-h-11 px-3 underline decoration-current/40 decoration-2 underline-offset-4 hover:bg-white ") +
         (peligro ? "text-red-800" : "")
       }
     >

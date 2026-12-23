@@ -10,7 +10,7 @@ type Props = {
   falta?: boolean;
   /** Si arranca abierto. Después manda lo que toque ella, aunque la página se actualice. */
   abierto?: boolean;
-  /** seccion: tarjeta con título. accion: botón de "Nuevo…". sutil: link para lo que se usa poco. */
+  /** seccion: bloque con título. accion: botón de "Nuevo…". sutil: link para lo que se usa poco. */
   variante?: "seccion" | "accion" | "sutil";
   id?: string;
   children: React.ReactNode;
@@ -49,16 +49,16 @@ export function Desplegable({ titulo, resumen, falta = false, abierto = false, v
       onInvalidCapture={(e) => {
         e.currentTarget.open = true;
       }}
-      className={seccion ? "scroll-mt-24 rounded-lg border-2 border-lino bg-white" : ""}
+      className={seccion ? "scroll-mt-24 bg-lino" : ""}
     >
       {seccion ? (
-        <summary className="flex min-h-16 cursor-pointer items-center gap-3 rounded-lg px-4 py-3 hover:bg-rubor sm:px-5">
+        <summary className="flex min-h-16 cursor-pointer items-center gap-3 px-4 py-3 hover:bg-crudo sm:px-5">
           <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <h2 className="text-xl font-semibold">{titulo}</h2>
+            <h2 className="text-xl font-bold">{titulo}</h2>
             {resumen && (
               <span
                 className={
-                  "min-w-0 text-base break-words " +
+                  "min-w-0 break-words " +
                   (falta ? "rounded-full bg-amber-300 px-3 py-0.5 font-semibold" : "text-musgo-suave")
                 }
               >
@@ -69,17 +69,17 @@ export function Desplegable({ titulo, resumen, falta = false, abierto = false, v
           <Flecha abierta={abierta} />
         </summary>
       ) : variante === "accion" ? (
-        <summary className="flex min-h-12 w-fit cursor-pointer items-center gap-2 rounded-full bg-oliva-hondo px-5 font-semibold text-hilo hover:bg-musgo">
+        <summary className="flex min-h-12 w-fit cursor-pointer items-center gap-2 rounded-full bg-oliva-hondo px-5 text-lg font-semibold text-hilo hover:bg-musgo">
           <Mas abierta={abierta} />
           {titulo}
         </summary>
       ) : (
-        <summary className="flex min-h-11 w-fit cursor-pointer items-center gap-1.5 font-medium text-musgo-suave hover:text-musgo">
+        <summary className="flex min-h-11 w-fit cursor-pointer items-center gap-1.5 font-medium underline decoration-cuarzo decoration-2 underline-offset-4 hover:decoration-musgo">
           {titulo}
           <Flecha abierta={abierta} />
         </summary>
       )}
-      <div className={seccion ? "px-4 pt-2 pb-4 sm:px-5" : variante === "accion" ? "mt-3 rounded-lg bg-rubor px-4 py-5 sm:px-5" : "pt-2"}>
+      <div className={seccion ? "px-4 pt-2 pb-4 sm:px-5" : variante === "accion" ? "mt-3 bg-rubor px-4 py-5 sm:px-5" : "pt-2"}>
         {children}
       </div>
     </details>

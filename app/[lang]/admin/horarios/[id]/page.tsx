@@ -1,11 +1,11 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { horarios } from "@/db/esquema";
 import { asegurarAdmin } from "@/lib/admin";
 import { getDB } from "@/lib/db";
 import { idiomaActual } from "../../../diccionarios";
-import { volver } from "../../estilos";
+import { CabeceraPanel } from "../../CabeceraPanel";
+import { contenido, tarjeta } from "../../estilos";
 import { FormHorario } from "../FormHorario";
 
 export default async function EditarHorario({ params }: PageProps<"/[lang]/admin/horarios/[id]">) {
@@ -19,12 +19,13 @@ export default async function EditarHorario({ params }: PageProps<"/[lang]/admin
   if (!horario) notFound();
 
   return (
-    <section className="max-w-3xl">
-      <Link href={`/${idioma}/admin/horarios`} className={volver}>
-        Volver a horarios
-      </Link>
-      <h1 className="mt-1 mb-5 text-3xl font-semibold">Editar horario</h1>
-      <FormHorario horario={horario} idioma={idioma} />
-    </section>
+    <>
+      <CabeceraPanel titulo="Editar horario" seccion="horarios" volver={{ href: `/${idioma}/admin/horarios`, texto: "Volver a horarios" }} />
+      <div className={contenido}>
+        <div className={tarjeta}>
+          <FormHorario horario={horario} idioma={idioma} />
+        </div>
+      </div>
+    </>
   );
 }

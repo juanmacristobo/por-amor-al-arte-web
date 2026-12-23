@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useMemo, useRef, useState } from "react";
-import { PUBLICACION, botonSecundario, campo, vacio } from "./estilos";
+import { PUBLICACION, ayuda, botonSecundario, campo, vacio } from "./estilos";
 
 export type ItemProducto = {
   id: number;
@@ -125,10 +125,10 @@ export function ListaProductos({ items }: { items: ItemProducto[] }) {
             type="button"
             aria-pressed={filtro === valor}
             onClick={() => setFiltro(valor)}
-            className={`min-h-11 rounded-full border-2 px-2.5 text-[15px]! font-medium! sm:px-4 ${
+            className={`min-h-11 rounded-full border-2 px-2.5 text-base! font-medium! sm:px-4 ${
               filtro === valor
                 ? "border-oliva-hondo bg-oliva-hondo text-hilo"
-                : "border-oliva-hondo/40 bg-white hover:border-oliva-hondo hover:bg-rubor"
+                : "border-oliva bg-white hover:border-oliva-hondo hover:bg-salvia"
             }`}
           >
             {texto} ({cantidad(valor)})
@@ -136,7 +136,7 @@ export function ListaProductos({ items }: { items: ItemProducto[] }) {
         ))}
       </div>
 
-      <p ref={conteo} role="status" tabIndex={-1} className={filtrando ? "mt-3 text-base text-musgo-suave" : "solo-lector"}>
+      <p ref={conteo} role="status" tabIndex={-1} className={filtrando ? `mt-3 ${ayuda}` : "solo-lector"}>
         Mostrando {visibles.length} de {items.length}
       </p>
 
@@ -152,26 +152,26 @@ export function ListaProductos({ items }: { items: ItemProducto[] }) {
           </button>
         </div>
       ) : (
-        <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+        <ul className="mt-5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
           {visibles.map((p) => (
             <li key={p.id}>
               <Link
                 href={p.href}
-                className="flex items-center gap-3 rounded-lg border-2 border-lino bg-white p-2.5 hover:border-rosa"
+                className="group flex h-full items-stretch gap-4 bg-lino hover:bg-crudo"
               >
                 {p.portada ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.portada} alt="" className="aspect-[4/5] w-14 shrink-0 rounded-md object-cover" />
+                  <img src={p.portada} alt="" className="aspect-[4/5] w-24 shrink-0 self-start object-cover" />
                 ) : (
-                  <span className="aspect-[4/5] w-14 shrink-0 rounded-md bg-lino" aria-hidden="true" />
+                  <span className="aspect-[4/5] w-24 shrink-0 self-start bg-arena" aria-hidden="true" />
                 )}
-                <span className="min-w-0">
-                  <span className="line-clamp-2 font-semibold">{nombre(p)}</span>
-                  <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className={`rounded-full px-2.5 py-0.5 text-[15px] font-semibold ${PUBLICACION[p.estado].etiqueta}`}>
+                <span className="min-w-0 self-center py-2 pr-3">
+                  <span className="line-clamp-2 text-xl leading-tight font-bold">{nombre(p)}</span>
+                  <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span className={`rounded-full px-3 text-base font-semibold ${PUBLICACION[p.estado].etiqueta}`}>
                       {PUBLICACION[p.estado].texto}
                     </span>{" "}
-                    <span className="text-base text-musgo-suave">{p.gratis ? "Gratis" : p.precio || "Sin precio"}</span>
+                    <span className={ayuda}>{p.gratis ? "Gratis" : p.precio || "Sin precio"}</span>
                   </span>
                 </span>
               </Link>

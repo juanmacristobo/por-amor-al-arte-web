@@ -2,35 +2,39 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { FONDO, type Seccion } from "./estilos";
 
-const SECCIONES = [
-  { ruta: "", texto: "Inicio" },
-  { ruta: "/pagos", texto: "Pagos" },
-  { ruta: "/horarios", texto: "Horarios" },
-  { ruta: "/patrones", texto: "Patrones" },
-  { ruta: "/cursos", texto: "Cursos" },
-  { ruta: "/ajustes", texto: "Ajustes" },
+const SECCIONES: { id: Seccion; ruta: string; texto: string }[] = [
+  { id: "inicio", ruta: "", texto: "Inicio" },
+  { id: "pagos", ruta: "/pagos", texto: "Pagos" },
+  { id: "horarios", ruta: "/horarios", texto: "Horarios" },
+  { id: "patrones", ruta: "/patrones", texto: "Patrones" },
+  { id: "cursos", ruta: "/cursos", texto: "Cursos" },
+  { id: "ajustes", ruta: "/ajustes", texto: "Ajustes" },
 ];
 
-// En celular ocupa dos renglones: todas las secciones a la vista, sin deslizar. En PC, columna a la izquierda.
-export function NavPanel({ idioma }: { idioma: string }) {
+// En PC las secciones van adentro del encabezado, como en el sitio ("barra"). En celular y tablet,
+// en bloques de color abajo del encabezado, todas a la vista ("bloques"). Siempre se ve uno solo de los dos.
+export function NavPanel({ idioma, forma }: { idioma: string; forma: "barra" | "bloques" }) {
   const actual = usePathname();
   const base = `/${idioma}/admin`;
+  const barra = forma === "barra";
 
   return (
-    <nav aria-label="Secciones del panel" className="-mx-4 border-b border-lino sm:-mx-6 lg:mx-0 lg:border-0 lg:pt-8">
-      <ul className="flex flex-wrap gap-1.5 px-4 py-2.5 sm:px-6 lg:sticky lg:top-24 lg:flex-col lg:gap-1 lg:p-0">
+    <nav aria-label="Secciones del panel" className={barra ? "hidden lg:block" : "lg:hidden"}>
+      <ul className={barra ? "flex items-center gap-0.5" : "grid grid-cols-3 gap-1.5 bg-white py-1.5 sm:grid-cols-6"}>
         {SECCIONES.map((s) => {
           const href = base + s.ruta;
           const activa = s.ruta === "" ? actual === base : actual.startsWith(href);
           return (
-            <li key={s.ruta} className="grow sm:grow-0">
+            <li key={s.id}>
               <Link
                 href={href}
                 aria-current={activa ? "page" : undefined}
                 className={
-                  "flex min-h-11 items-center justify-center rounded-lg px-3 font-medium sm:px-4 lg:min-h-12 lg:justify-start " +
-                  (activa ? "bg-oliva-hondo text-hilo" : "bg-rubor hover:bg-rosa lg:bg-transparent lg:hover:bg-rubor")
+                  "flex items-center text-base tracking-wide uppercase " +
+                  (barra ? "min-h-11 rounded-full px-3 xl:px-4 " : "min-h-12 justify-center ") +
+                  (activa ? "bg-oliva-hondo font-medium text-hilo" : barra ? "hover:bg-hilo" : `${FONDO[s.id]} hover:bg-salvia`)
                 }
               >
                 {s.texto}

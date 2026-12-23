@@ -2,31 +2,32 @@
 
 import { useEffect } from "react";
 import { useParams } from "next/navigation";
+import { CabeceraPanel } from "./CabeceraPanel";
+import { botonPrincipal, botonSecundario } from "./estilos";
 
 export default function ErrorEnElPanel({ error, retry }: { error: unknown; retry: () => void }) {
   const { lang } = useParams<{ lang: string }>();
   useEffect(() => console.error(error), [error]);
 
   return (
-    <section>
-      <h1 className="text-3xl font-semibold">Algo falló en el panel</h1>
+    <CabeceraPanel titulo="Algo falló en el panel" seccion="inicio">
       <p className="mt-3">Si estabas guardando o borrando algo, fijate si quedó hecho antes de repetirlo.</p>
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
         <button
           type="button"
           onClick={() => retry()}
-          className="min-h-12 rounded-full bg-oliva-hondo px-6 font-semibold text-hilo hover:bg-musgo"
+          className={botonPrincipal}
         >
           Probar de nuevo
         </button>
         {/* <a> y no <Link>: recarga todo, así sirve aunque el error haya sido en esta misma página. */}
         <a
           href={`/${lang}/admin`}
-          className="inline-flex min-h-12 items-center rounded-full border-2 border-oliva-hondo px-6 font-semibold hover:bg-rubor"
+          className={`inline-flex items-center ${botonSecundario}`}
         >
           Volver al panel
         </a>
       </div>
-    </section>
+    </CabeceraPanel>
   );
 }

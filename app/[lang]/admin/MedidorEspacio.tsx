@@ -8,7 +8,7 @@ export async function MedidorEspacio() {
   const aviso = usado >= UMBRAL_AVISO;
 
   return (
-    <div className={aviso ? "rounded-lg bg-rosa px-4 py-4 sm:px-5" : "text-base text-musgo-suave"}>
+    <div className={aviso ? "bg-rosa px-4 py-4 sm:px-5" : "text-[1.0625rem] text-musgo-suave"}>
       <p className={aviso ? "font-medium" : ""}>
         Archivos: usás {formatearBytes(usado)} de {formatearBytes(ESPACIO_GRATIS)} gratis.
       </p>
@@ -18,7 +18,7 @@ export async function MedidorEspacio() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(porcentaje)}
-        className="mt-2 h-2 max-w-md overflow-hidden rounded-full bg-lino"
+        className="mt-2 h-2 max-w-md overflow-hidden rounded-full bg-oliva/35"
       >
         <div className="h-full rounded-full bg-oliva-hondo" style={{ width: `${Math.max(porcentaje, 1)}%` }} />
       </div>

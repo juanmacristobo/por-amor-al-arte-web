@@ -162,7 +162,7 @@ export function FormClase({ valores }: { valores: ValoresClase }) {
         </div>
       </Desplegable>
 
-      <div className={`${barraGuardar} -mb-4 rounded-b-lg bg-white`}>
+      <div className={`${barraGuardar} -mb-4 bg-lino`}>
         <button type="submit" disabled={guardando} className={botonPrincipal}>
           {guardando ? "Guardando…" : "Guardar clase"}
         </button>

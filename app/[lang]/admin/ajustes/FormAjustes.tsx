@@ -25,9 +25,9 @@ export function FormAjustes({ ajustes }: { ajustes: Ajustes }) {
   const faltanLegales = LEGALES.some(({ id }) => id !== "legalDomicilio" && !ajustes[id]);
 
   return (
-    <form action={accion} className="mt-5 space-y-3">
+    <form action={accion} className="space-y-1.5">
       <div className={tarjeta}>
-        <label htmlFor="whatsapp" className="block text-xl font-semibold">
+        <label htmlFor="whatsapp" className="block text-xl font-bold">
           Número de WhatsApp
         </label>
         <p id="ayuda-whatsapp" className={ayuda}>
