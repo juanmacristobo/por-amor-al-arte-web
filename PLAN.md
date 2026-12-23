@@ -139,6 +139,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - Capturas en iPhone para revisar el diseño.
 - Hecho (2026-12-18), falta que Juanma lo revise en celular y PC. Fotos: las de `public/fotos/` salen de @poramoralartebb (en 640 px, lo máximo que da Instagram sin login) y de las que pasó Juanma. Hay que reemplazarlas por originales en alta calidad cuando estén. Pendiente: el número de WhatsApp en `lib/config.ts`. Las tarjetas de patrones y cursos todavía no llevan a ninguna página (Etapas 4 y 8).
 - **Rediseño (2026-12-22), falta que Juanma lo revise en celular, tablet y PC.** Sección 3 rehecha. Portada nueva con "Soy Silvina", Beneficios de tejer en grupo, Cómo comprar y Preguntas frecuentes (textos en los diccionarios, para que ella los revise); idiomas en una lista desplegable; pie con Instagram, Facebook y TikTok; WhatsApp con su logo en un botón redondo; páginas internas y panel con los colores nuevos. El login de Clerk se descarga recién cuando hace falta (`componentes/Sesion.tsx`). Lighthouse quedó sin medir después del rediseño.
+- Encabezado (2026-12-22, pedido de Juanma): en mayúsculas, con Patrones, Horarios (lleva a las clases presenciales) y Cómo comprar a la vista; el resto va en "Más", con "Mis compras" y "Panel" si hay sesión. Página `/contacto`: arma el mensaje y lo abre en WhatsApp; el sitio no recibe ni guarda nada.
 
 ### Etapa 2: base de datos y esqueleto del panel
 - Esquema de Drizzle y migraciones en D1, y rol admin en Clerk.

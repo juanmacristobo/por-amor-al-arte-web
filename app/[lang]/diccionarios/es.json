@@ -8,14 +8,15 @@
     "inicio": "Por Amor al Arte, inicio",
     "patrones": "Patrones",
     "cursos": "Cursos",
-    "clases": "Clases",
+    "horarios": "Horarios",
     "sobreMi": "Sobre mí",
     "menu": "Menú",
     "entrar": "Entrar",
     "panel": "Panel",
     "idioma": "Idioma",
     "misCompras": "Mis compras",
-    "comoComprar": "Cómo comprar"
+    "comoComprar": "Cómo comprar",
+    "mas": "Más"
   },
   "hero": {
     "titulo": "Por Amor al Arte",
@@ -199,6 +200,15 @@
         "verTerminos": false
       }
     ]
+  },
+  "contacto": {
+    "titulo": "Contacto",
+    "bajada": "Dejame tus dudas acá y te respondo por WhatsApp.",
+    "nombre": "Nombre",
+    "mensaje": "Mensaje",
+    "enviar": "Enviar por WhatsApp",
+    "ayuda": "Se abre WhatsApp con tu mensaje ya escrito: solo te falta mandarlo.",
+    "saludo": "Hola María Silvina, soy {nombre}. Te escribo desde la web."
   },
   "instagram": {
     "titulo": "En Instagram",

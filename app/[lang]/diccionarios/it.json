@@ -8,14 +8,15 @@
     "inicio": "Por Amor al Arte, home",
     "patrones": "Schemi",
     "cursos": "Corsi",
-    "clases": "Lezioni",
+    "horarios": "Orari",
     "sobreMi": "Chi sono",
     "menu": "Menu",
     "entrar": "Accedi",
     "panel": "Pannello",
     "idioma": "Lingua",
     "misCompras": "I miei acquisti",
-    "comoComprar": "Come acquistare"
+    "comoComprar": "Come acquistare",
+    "mas": "Altro"
   },
   "hero": {
     "titulo": "Por Amor al Arte",
@@ -199,6 +200,15 @@
         "verTerminos": false
       }
     ]
+  },
+  "contacto": {
+    "titulo": "Contatti",
+    "bajada": "Lasciami qui le tue domande e ti rispondo su WhatsApp.",
+    "nombre": "Nome",
+    "mensaje": "Messaggio",
+    "enviar": "Invia su WhatsApp",
+    "ayuda": "Si apre WhatsApp con il messaggio già scritto: devi solo inviarlo.",
+    "saludo": "Ciao María Silvina, sono {nombre}. Ti scrivo dal sito."
   },
   "instagram": {
     "titulo": "Su Instagram",

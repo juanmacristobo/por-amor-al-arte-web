@@ -7,6 +7,10 @@ export const enlace = "underline decoration-cuarzo decoration-2 underline-offset
 /** Para los links que van solos en un renglón: 44 px de alto, para tocarlos con el dedo. */
 export const enlaceSuelto = `inline-flex min-h-11 items-center ${enlace}`;
 
+/** Los campos de los formularios: 16 px de letra, para que Safari no haga zoom al tocarlos. */
+export const campo =
+  "mt-2 min-h-12 w-full rounded-md border-2 border-oliva bg-white px-4 text-base focus:border-musgo";
+
 const FONDOS = { rubor: "bg-rubor", lino: "bg-lino" };
 
 type PropsCabecera = {

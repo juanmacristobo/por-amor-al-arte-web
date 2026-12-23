@@ -4,7 +4,7 @@ import Link from "next/link";
 import { esAdmin } from "@/lib/admin";
 import type { Idioma } from "@/lib/idiomas";
 import type { Diccionario } from "../diccionarios";
-import { MenuDesplegable } from "./MenuDesplegable";
+import { Flecha, MenuDesplegable } from "./MenuDesplegable";
 import { ListaIdiomas, SelectorIdioma } from "./SelectorIdioma";
 import { BotonEntrar, BotonUsuario } from "./Sesion";
 
@@ -14,17 +14,37 @@ type Props = { idioma: Idioma; dic: Diccionario; conSesion: boolean };
 // las secciones van en el menú, porque al lado del nombre no entran.
 export function Encabezado({ idioma, dic, conSesion }: Props) {
   const t = dic.nav;
-  const secciones = [
-    { href: `/${idioma}#sobre-mi`, texto: t.sobreMi },
+  const principales = [
     { href: `/${idioma}/patrones`, texto: t.patrones },
-    { href: `/${idioma}/cursos`, texto: t.cursos },
-    { href: `/${idioma}#clases`, texto: t.clases },
+    { href: `/${idioma}#clases`, texto: t.horarios },
     { href: `/${idioma}#como-comprar`, texto: t.comoComprar },
+  ];
+  // Lo que en PC va adentro de "Más".
+  const resto = [
+    { href: `/${idioma}#sobre-mi`, texto: t.sobreMi },
+    { href: `/${idioma}/cursos`, texto: t.cursos },
+    { href: `/${idioma}#preguntas`, texto: dic.preguntas.titulo },
+    { href: `/${idioma}/contacto`, texto: dic.contacto.titulo },
     ...(conSesion ? [{ href: `/${idioma}/compras`, texto: t.misCompras }] : []),
   ];
 
-  const enPC = "inline-flex min-h-11 items-center rounded-full px-3 hover:bg-rubor";
-  const enMenu = "flex min-h-12 items-center rounded-sm px-3 text-lg hover:bg-rubor";
+  const enPC = "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-rubor";
+  const enMenu = "flex min-h-12 items-center rounded-sm px-3 hover:bg-rubor";
+
+  const lista = (secciones: typeof principales) => (
+    <ul>
+      {secciones.map((s) => (
+        <li key={s.href}>
+          <Link href={s.href} className={enMenu}>
+            {s.texto}
+          </Link>
+        </li>
+      ))}
+      <Suspense fallback={null}>
+        <EnlacePanel idioma={idioma} texto={t.panel} className={enMenu} />
+      </Suspense>
+    </ul>
+  );
 
   return (
     <header className="sticky top-0 z-30 bg-hilo pt-[env(safe-area-inset-top)]">
@@ -38,25 +58,36 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
       <div className="mx-auto flex max-w-[90rem] items-center gap-2 px-4 py-2 sm:px-6">
         <Link href={`/${idioma}`} aria-label={t.inicio} className="mr-auto flex min-w-0 items-center gap-2 rounded-full sm:gap-2.5">
           <Image src="/marca/logo-chico.webp" alt="" width={56} height={56} priority className="size-11 shrink-0 rounded-full sm:size-14" />
-          <span className="letra pr-1 text-[clamp(1.1rem,5.8vw,1.65rem)] whitespace-nowrap sm:text-4xl">{dic.sitio.titulo}</span>
+          <span className="letra pr-1 text-[clamp(1.1rem,5.8vw,1.65rem)] whitespace-nowrap sm:text-4xl lg:max-xl:text-3xl">{dic.sitio.titulo}</span>
         </Link>
 
-        <nav aria-label={t.menu} className="hidden xl:block">
+        <nav aria-label={t.menu} className="hidden text-base tracking-wide uppercase lg:block">
           <ul className="flex items-center">
-            {secciones.map((s) => (
+            {principales.map((s) => (
               <li key={s.href}>
                 <Link href={s.href} className={enPC}>
                   {s.texto}
                 </Link>
               </li>
             ))}
-            <Suspense fallback={null}>
-              <EnlacePanel idioma={idioma} texto={t.panel} className={enPC} />
-            </Suspense>
+            <li>
+              <MenuDesplegable
+                etiqueta={t.mas}
+                claseBoton={`${enPC} cursor-pointer`}
+                boton={
+                  <>
+                    {t.mas}
+                    <Flecha />
+                  </>
+                }
+              >
+                <div className="w-max min-w-52">{lista(resto)}</div>
+              </MenuDesplegable>
+            </li>
           </ul>
         </nav>
 
-        <div className="hidden xl:block">
+        <div className="hidden text-base tracking-wide lg:block">
           <SelectorIdioma actual={idioma} etiqueta={t.idioma} />
         </div>
 
@@ -65,14 +96,14 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
             <BotonUsuario />
           </span>
         ) : (
-          <BotonEntrar className="min-h-11 shrink-0 rounded-full bg-oliva-hondo px-4 font-medium! text-hilo hover:bg-musgo sm:px-5">
+          <BotonEntrar className="min-h-11 shrink-0 rounded-full bg-oliva-hondo px-4 text-base! font-medium! tracking-wide text-hilo uppercase hover:bg-musgo sm:px-5">
             {t.entrar}
           </BotonEntrar>
         )}
 
         <MenuDesplegable
           etiqueta={t.menu}
-          className="-mr-2 xl:hidden"
+          className="-mr-2 lg:hidden"
           claseBoton="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-rubor"
           boton={
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="size-7">
@@ -80,21 +111,10 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
             </svg>
           }
         >
-          <div className="w-60">
-            <ul>
-              {secciones.map((s) => (
-                <li key={s.href}>
-                  <Link href={s.href} className={enMenu}>
-                    {s.texto}
-                  </Link>
-                </li>
-              ))}
-              <Suspense fallback={null}>
-                <EnlacePanel idioma={idioma} texto={t.panel} className={enMenu} />
-              </Suspense>
-            </ul>
+          <div className="w-max min-w-60 text-base tracking-wide uppercase">
+            {lista([...principales, ...resto])}
             <div className="mt-2 border-t border-arena pt-2">
-              <p className="px-3 text-base text-musgo-suave">{t.idioma}</p>
+              <p className="px-3 text-musgo-suave">{t.idioma}</p>
               <ListaIdiomas actual={idioma} />
             </div>
           </div>

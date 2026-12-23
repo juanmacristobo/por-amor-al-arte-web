@@ -3,11 +3,9 @@
 import { useActionState } from "react";
 import { enlaceWhatsApp } from "@/lib/config";
 import type { Diccionario } from "../../diccionarios";
-import { enlaceSuelto } from "../../componentes/PaginaInterna";
+import { campo, enlaceSuelto } from "../../componentes/PaginaInterna";
 import { botonPrincipal } from "../../componentes/PantallaAviso";
 import { enviarArrepentimiento, type EstadoPedido } from "./acciones";
-
-const campo = "mt-2 min-h-12 w-full rounded-md border-2 border-oliva bg-white px-4 text-base focus:border-musgo";
 
 type Props = { idioma: string; email: string; producto: string; numero: string; whatsapp: string; textos: Diccionario["arrepentimiento"] };
 
