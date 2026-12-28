@@ -135,7 +135,7 @@ Los importes se guardan en **centavos, como enteros** (SQLite no tiene tipo deci
 Una por vez. Cada una termina con lint, tsc y build en verde, una prueba en celular y en PC (y en tablet si toca el panel) y un commit.
 
 ### Etapa 0: base técnica y prueba de humo ✅ (2026-12-18)
-Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura en D1 y panel con rol admin. Publicada en `https://por-amor-al-arte.por-amor-al-arte.workers.dev`. Se apagó `cacheComponents` porque OpenNext todavía no lo soporta en Cloudflare.
+Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura en D1 y panel con rol admin. Publicada en `https://poramoralarte.pages.dev` (dirección gratis, ver `puente/`) y en `https://por-amor-al-arte.por-amor-al-arte.workers.dev`. Se apagó `cacheComponents` porque OpenNext todavía no lo soporta en Cloudflare.
 - `create-next-app` con Next 16 en esta carpeta, y deploy a Cloudflare con OpenNext en una URL `*.workers.dev`.
 - Probar en el deploy real: rutas `/es`, `/en` y `/it`; login con Clerk (código por email y Google); una lectura y una escritura en D1; una página protegida para la admin.
 - **Criterio:** todo funciona en el iPhone. Si el proxy no anda en Cloudflare (ver el riesgo en la sección 2), frenar y decidir antes de seguir.
@@ -192,7 +192,8 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - Código hecho (2026-12-22). Falta la parte de cuentas (dominio, Email Routing, Resend) y que Juanma lo pruebe. Mientras no exista `RESEND_API_KEY`, los emails están apagados y el resto del sitio funciona igual.
   - `lib/resend.ts` (API con `fetch`), `lib/emails.ts` (plantilla y aviso de compra). Migración `0003_emails_y_novedades`.
   - Un solo email de compra: sale cuando la admin confirma el pago, en el idioma en el que compró (`compras.idioma`). Si falla, la compra queda aprobada igual y el error va a los logs. PayPal (Etapa 11) usa el mismo.
-  - Pendiente al conectar el dominio: cambiar `SITIO_URL` en `lib/config.ts` y agregar el dominio en `wrangler.jsonc`.
+  - Pendiente al conectar el dominio: cambiar `SITIO_URL` en `lib/config.ts`, agregar el dominio en `wrangler.jsonc` y hacer que `puente/` redirija al dominio nuevo (el código está comentado ahí).
+  - Para medir visitas más adelante: Cloudflare Web Analytics (gratis, sin cookies). Al sumarlo, revisar la política de privacidad.
 
 ### Etapa 10: Instagram
 - Conectar la cuenta con la app de Meta, guardar el token y refrescar los posteos con Cron, y avisar por email si falla.

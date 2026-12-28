@@ -41,6 +41,7 @@ Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigrav
 - `npm run lint`, `npx tsc --noEmit`, `npm run build`: verificación, en ese orden.
 - `npm run preview`: arma el Worker y lo corre en local con el motor de Cloudflare (workerd). Es la prueba más fiel antes de publicar.
 - `npm run deploy`: publica en Cloudflare desde tu compu. No hace falta en el día a día: cada push a `main` lo publica solo (Workers Builds, configurado en el panel de Cloudflare). La clave pública de Clerk está como variable de build y la secreta como secreto del Worker.
+- `npm run deploy:puente`: publica `puente/`, el proyecto de Cloudflare Pages que le da al sitio la dirección gratis `https://poramoralarte.pages.dev` y le pasa cada visita al Worker. Solo hace falta si cambia esa carpeta.
 - `npm run db:migrar:local` / `npm run db:migrar:remoto`: aplica las migraciones de `migraciones/` en la base local o en la real.
 - `npm run db:generar`: después de cambiar `db/esquema.ts`, genera la migración nueva en `migraciones/` (drizzle-kit).
 - `npm run cf-typegen`: regenera `cloudflare-env.d.ts` después de tocar `wrangler.jsonc`.

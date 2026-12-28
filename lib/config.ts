@@ -21,10 +21,10 @@ export function normalizarWhatsApp(texto: string): string {
   return texto.replace(/\D/g, "");
 }
 
-// Dirección del sitio para los links de los emails. Cuando el dominio esté conectado
-// pasa a ser https://poramoralartebb.com.
+// Dirección del sitio para los links de los emails. Es la gratis de Cloudflare Pages
+// (ver puente/). Cuando el dominio esté conectado pasa a ser https://poramoralartebb.com.
 export const SITIO_URL =
-  process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://por-amor-al-arte.por-amor-al-arte.workers.dev";
+  process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://poramoralarte.pages.dev";
 
 // Remitente de los emails. Resend solo lo acepta con el dominio verificado.
 export const EMAIL_REMITENTE = "Por Amor al Arte <silvi@poramoralartebb.com>";

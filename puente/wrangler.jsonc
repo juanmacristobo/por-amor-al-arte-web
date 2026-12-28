@@ -1,0 +1,13 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Proyecto de Cloudflare Pages que le da al sitio la dirección gratis
+  // https://poramoralarte.pages.dev mientras no haya dominio propio.
+  // Se publica con "npm run deploy:puente" (solo hace falta si cambia esta carpeta).
+  "name": "poramoralarte",
+  "pages_build_output_dir": "./publico",
+  "compatibility_date": "2026-12-18",
+  "services": [
+    // El Worker con el sitio. Tiene que coincidir con "name" del wrangler.jsonc de la raíz.
+    { "binding": "SITIO", "service": "por-amor-al-arte" }
+  ]
+}
