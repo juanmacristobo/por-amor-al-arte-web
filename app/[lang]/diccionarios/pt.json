@@ -23,8 +23,8 @@
   },
   "hero": {
     "titulo": "Por Amor al Arte",
-    "frase": "um espaço para tecer com calma, com as mãos e com o coração.",
-    "texto": "Com explicações simples, você vai poder criar roupas, acessórios e objetos de decoração.",
+    "frase": "Um espaço para tecer com calma,\ncom as mãos e com o coração.",
+    "texto": "Por meio de explicações simples, você vai poder criar roupas,\nacessórios e objetos de decoração.",
     "verPatrones": "Ver receitas",
     "verCursos": "Ver cursos",
     "altFoto": "Quadradinhos granny de crochê em rosa, menta, lilás e branco"
@@ -92,7 +92,7 @@
   },
   "clases": {
     "titulo": "Aulas presenciais",
-    "bajada": "Na oficina presencial de projetos livres, você pode aprender do zero ou aprimorar técnicas de crochê e/ou tricô.\nA oficina é mensal, com uma aula de duas horas por semana. Os materiais não estão incluídos; o lanche, sim.\nAs aulas são em grupo.",
+    "bajada": "Na oficina presencial de projetos livres, você pode aprender do zero\nou aprimorar técnicas de crochê e/ou tricô.\n\nA oficina é mensal, com uma aula por semana de uma hora e meia a duas horas. Os materiais não estão incluídos; o lanche, sim.\n\nAs aulas são em grupo.",
     "hayCupo": "Há vagas",
     "completo": "Lotada",
     "consultar": "Perguntar pelo WhatsApp",
@@ -126,12 +126,12 @@
   },
   "sobreMi": {
     "titulo": "Olá! Eu sou a Silvina",
-    "frase": "Professora de profissão, artesã do crochê e do tricô por vocação",
-    "texto": "Comigo você vai aprender crochê e tricô com explicações simples e descobrir o prazer de tecer por amor à arte.",
+    "frase": "Professora de profissão e artesã do crochê e do tricô por vocação.",
+    "texto": "Acompanho você em cada projeto, passo a passo, para que teça no seu ritmo do começo ao fim.",
     "lista": [
-      "Crochê e tricô, passo a passo",
-      "Aulas presenciais e cursos online",
-      "Receitas para tecer no seu ritmo",
+      "Crochê e tricô",
+      "Aulas presenciais, virtuais e cursos online",
+      "Receitas claras e simples",
       "Peças sob encomenda"
     ],
     "altFoto": "Silvina sorri diante da sua mesa, com um novelo, uma agulha de crochê e uma peça começada"

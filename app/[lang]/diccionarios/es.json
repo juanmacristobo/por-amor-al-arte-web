@@ -23,8 +23,8 @@
   },
   "hero": {
     "titulo": "Por Amor al Arte",
-    "frase": "Un espacio para tejer con calma, con las manos y con el corazón.",
-    "texto": "Con explicaciones sencillas podrás crear prendas, accesorios y objetos de decoración.",
+    "frase": "Un espacio para tejer con calma,\ncon las manos y con el corazón.",
+    "texto": "A través de explicaciones sencillas podrás crear prendas,\naccesorios y objetos de decoración.",
     "verPatrones": "Ver patrones",
     "verCursos": "Ver cursos",
     "altFoto": "Cuadraditos granny tejidos al crochet en rosa, menta, lila y blanco"
@@ -92,7 +92,7 @@
   },
   "clases": {
     "titulo": "Clases presenciales",
-    "bajada": "En el taller presencial de tejido libre se puede aprender de cero o afianzar técnicas de crochet y/o tricot.\nEl mismo es mensual y consta de una clase semanal de dos horas de duración sin materiales con refrigerio.\nLas clases son grupales.",
+    "bajada": "En el taller presencial de tejido libre se puede aprender de cero\no afianzar técnicas de crochet y/o tricot.\n\nEl mismo es mensual y consta de una clase semanal de entre una hora y media y dos horas de duración, sin materiales con refrigerio.\n\nLas clases son grupales.",
     "hayCupo": "Hay lugar",
     "completo": "Completo",
     "consultar": "Consultar por WhatsApp",
@@ -126,12 +126,12 @@
   },
   "sobreMi": {
     "titulo": "¡Hola! Soy Silvina",
-    "frase": "Docente de profesión, tejedora por vocación",
-    "texto": "Conmigo vas a aprender a tejer crochet y tricot con explicaciones simples, y a descubrir el placer de tejer por amor al arte.",
+    "frase": "Docente de profesión y tejedora por vocación.",
+    "texto": "Te acompaño en cada proyecto, paso a paso, para que tejas a tu ritmo de principio a fin.",
     "lista": [
-      "Crochet y tricot, paso a paso",
-      "Clases presenciales y cursos online",
-      "Patrones para tejer a tu ritmo",
+      "Crochet y tricot",
+      "Clases presenciales, virtuales y cursos online",
+      "Patrones claros y simples",
       "Tejidos por encargo"
     ],
     "altFoto": "Silvina sonríe frente a su mesa, con un ovillo, una aguja de crochet y un tejido empezado"

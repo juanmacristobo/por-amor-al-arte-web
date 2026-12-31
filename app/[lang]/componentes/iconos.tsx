@@ -20,6 +20,17 @@ export function LogoRed({ red, className }: { red: Red; className?: string }) {
   );
 }
 
+/** Un ovillo con la hebra suelta: la lista de "Sobre mí". */
+export function Ovillo({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <circle cx="11" cy="11" r="8" />
+      <path d="M4.200 7c4.800 0 10.400 4 12.400 9.600M7.800 3.800c4.800.8 9.600 5.200 10.800 9.600M3.400 12.200c3.200 0 6.800 2.400 8 6.400" />
+      <path d="M11 19c4 0 6 2.500 11 2" />
+    </svg>
+  );
+}
+
 /** Una bolsa con un ovillo asomado: "Cómo comprar". */
 export function BolsaConOvillo({ className }: { className?: string }) {
   return (

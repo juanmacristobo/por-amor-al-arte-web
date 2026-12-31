@@ -10,15 +10,15 @@ import { completar } from "@/lib/formato";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
 import { listarPatronesPublicos } from "@/lib/patrones";
 import { getDiccionario, idiomaActual } from "../diccionarios";
-import { BolsaConOvillo, LogoRed, OvilloPregunta, PantallaConOvillo } from "../componentes/iconos";
+import { BolsaConOvillo, LogoRed, Ovillo, OvilloPregunta, PantallaConOvillo } from "../componentes/iconos";
 import { Ondas } from "../componentes/Ondas";
 import { botonPrincipal, botonSecundario } from "../componentes/PantallaAviso";
 import { Carrusel } from "../componentes/Carrusel";
 import { TarjetaPatron } from "../componentes/TarjetaPatron";
 import { TarjetaCurso } from "../componentes/TarjetaCurso";
 
-// Los emojis de la presentación, en el mismo orden que `sobreMi.lista` del diccionario.
-const EMOJIS = ["🧶", "👩🏻‍🏫", "📖", "💝"];
+// Las frases grandes de la portada, "Sobre mí" y "Clases presenciales", siempre iguales entre sí.
+const FRASE = "text-2xl leading-snug min-[1440px]:text-[min(1.7vw,1.75rem)]";
 
 // La portada son bloques de color de lado a lado, separados por una línea blanca finita.
 export default async function Inicio() {
@@ -56,12 +56,14 @@ export default async function Inicio() {
       <section className="grid gap-1.5 md:min-h-[32rem] md:grid-cols-2 lg:min-h-[35rem]">
         <div className="relative grid place-items-center overflow-hidden bg-rubor px-5 pt-16 pb-32 text-center md:pb-24 lg:px-6 lg:py-14">
           <Ondas fondo="portada" />
-          <div className="relative max-w-[34rem]">
+          {/* Los renglones de las dos frases vienen cortados en el diccionario (\n); valen desde
+              1440 px, donde entran. El tamaño acompaña el ancho del bloque para que no se corten antes. */}
+          <div className={`relative max-w-[34rem] min-[1440px]:max-w-none min-[1440px]:whitespace-pre-line ${FRASE}`}>
             <h1>
               <span className="letra block text-[clamp(2.3rem,11.8vw,3.4rem)] sm:max-md:text-7xl md:max-lg:text-[2.9rem] lg:text-[4rem] xl:text-[4.85rem]">{dic.hero.titulo}</span>{" "}
-              <span className="mt-4 block text-2xl leading-snug text-balance sm:text-[1.75rem]">{dic.hero.frase}</span>
+              <span className="mt-4 block text-balance">{dic.hero.frase}</span>
             </h1>
-            <p className="mt-4 text-pretty text-musgo-suave">{dic.hero.texto}</p>
+            <p className="mt-4 text-balance text-musgo-suave">{dic.hero.texto}</p>
           </div>
         </div>
         <div className="relative aspect-[5/4] sm:max-md:aspect-[16/9] md:aspect-auto">
@@ -81,19 +83,18 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section id="sobre-mi" aria-labelledby="t-sobre-mi" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[29rem] md:grid-cols-[37fr_63fr] lg:min-h-[33rem]">
-        <div className="grid place-items-center bg-arena px-5 py-14 text-center sm:px-10">
-          <div className="max-w-[42rem]">
+      <section id="sobre-mi" aria-labelledby="t-sobre-mi" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[29rem] md:grid-cols-[37fr_63fr] lg:min-h-[33rem] lg:grid-cols-[calc(37%+85px)_1fr]">
+        <div className="grid place-items-center bg-arena px-5 py-14 text-center sm:px-10 xl:px-6">
+          <div className="max-w-[36rem] xl:max-w-[47rem]">
             <Titulo id="t-sobre-mi">{dic.sobreMi.titulo}</Titulo>
-            <p className="mt-3 text-xl font-bold">{dic.sobreMi.frase}</p>
-            <p className="mx-auto mt-4 max-w-[36rem] text-pretty">{dic.sobreMi.texto}</p>
-            <ul className="mx-auto mt-6 grid w-fit gap-x-8 gap-y-2 text-left sm:max-md:grid-cols-[auto_auto] lg:grid-cols-[auto_auto]">
-              {dic.sobreMi.lista.map((texto, i) => (
+            <p className={`mt-4 text-balance ${FRASE}`}>{dic.sobreMi.frase}</p>
+            <p className={`mt-4 text-balance ${FRASE}`}>{dic.sobreMi.texto}</p>
+            {/* En PC la letra acompaña el ancho de la pantalla, para que las dos columnas entren sin cortar renglones. */}
+            <ul className="mx-auto mt-7 grid w-fit gap-x-[3.25rem] gap-y-3 text-left text-xl xl:grid-cols-[auto_auto] xl:text-[clamp(1.1875rem,1.5vw,1.375rem)]">
+              {dic.sobreMi.lista.map((texto) => (
                 <li key={texto} className="flex items-center gap-3">
-                  <span aria-hidden="true" className="text-2xl leading-none">
-                    {EMOJIS[i]}
-                  </span>
-                  {texto}
+                  <Ovillo className="size-[1.6em] shrink-0" />
+                  <span className="text-balance">{texto}</span>
                 </li>
               ))}
             </ul>
@@ -106,7 +107,7 @@ export default async function Inicio() {
             src="/fotos/silvina.webp"
             alt={dic.sobreMi.altFoto}
             fill
-            sizes="(min-width: 768px) 37vw, 100vw"
+            sizes="(min-width: 768px) 45vw, 100vw"
             className="object-cover object-[50%_24%]"
           />
         </div>
@@ -122,13 +123,19 @@ export default async function Inicio() {
             className="object-cover object-[50%_65%]"
           />
         </div>
-        <div className="sobre-oscuro grid place-items-center bg-oliva-hondo px-4 py-14 text-hilo sm:px-10">
-          <div className="w-full max-w-[36rem] text-center">
-            <Encabezado id="t-clases" titulo={dic.clases.titulo} bajada={dic.clases.bajada} />
+        <div className="sobre-oscuro grid place-items-center bg-chenille px-4 py-14 text-hilo sm:px-10">
+          <div className="w-full text-center">
+            <Titulo id="t-clases">{dic.clases.titulo}</Titulo>
+            {/* En el diccionario, una línea en blanco separa párrafos y un salto simple corta el renglón solo en PC. */}
+            {dic.clases.bajada.split("\n\n").map((parrafo) => (
+              <p key={parrafo} className={`mx-auto mt-4 max-w-[45rem] text-balance xl:whitespace-pre-line ${FRASE}`}>
+                {parrafo}
+              </p>
+            ))}
             {horarios.length === 0 ? (
               <p className="mt-6 text-pretty">{dic.clases.sinHorarios}</p>
             ) : (
-              <ul className="mt-6 text-left">
+              <ul className="mx-auto mt-6 max-w-[36rem] text-left">
                 {horarios.map((h, i) => (
                   <li
                     key={h.id}
@@ -380,12 +387,7 @@ function Encabezado({ id, titulo, bajada }: { id: string; titulo: string; bajada
   return (
     <div className="mx-auto max-w-[40rem] text-center">
       <Titulo id={id}>{titulo}</Titulo>
-      {/* Cada renglón del diccionario es un párrafo. */}
-      {bajada.split("\n").map((parrafo) => (
-        <p key={parrafo} className="mt-3 text-pretty">
-          {parrafo}
-        </p>
-      ))}
+      <p className="mt-3 text-pretty">{bajada}</p>
     </div>
   );
 }
