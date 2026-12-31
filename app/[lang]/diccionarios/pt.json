@@ -129,15 +129,15 @@
   },
   "personalizadas": {
     "titulo": "Aulas personalizadas",
-    "texto": "Em breve você vai encontrar aqui todas as informações\nsobre as aulas personalizadas.",
+    "texto": "Encontros individuais com orientação exclusiva, pensados para os seus projetos, o seu tempo e aquelas ideias que você quer tornar realidade.",
     "coordinar": "Combinar pelo WhatsApp",
-    "mensaje": "Olá, María Silvina! Gostaria de informações sobre as aulas personalizadas."
+    "mensaje": "Olá, Silvina! Quero combinar aulas personalizadas."
   },
   "virtuales": {
     "titulo": "Aulas online",
     "texto": "A gente se conecta uma hora por semana para você aprender crochê ou tricô do zero,\nou para eu acompanhar seus projetos livres.",
     "coordinar": "Combinar pelo WhatsApp",
-    "mensaje": "Olá, María Silvina! Gostaria de combinar uma aula online."
+    "mensaje": "Olá, Silvina! Quero combinar aulas online."
   },
   "sobreMi": {
     "titulo": "Olá! Eu sou a Silvina",
@@ -152,15 +152,16 @@
     "altFoto": "Silvina sorri diante da sua mesa, com um novelo, uma agulha de crochê e uma peça começada"
   },
   "beneficios": {
-    "titulo": "Benefícios de tecer em grupo",
+    "titulo": "Benefícios de tecer",
     "lista": [
       "Reduz o estresse e a ansiedade",
       "Melhora a concentração e a memória",
       "Favorece a coordenação motora fina",
       "Estimula a criatividade",
       "Aumenta a autoestima",
-      "Cria vínculos",
-      "Constrói comunidade"
+      "Mantém a mente ágil",
+      "Reforça a paciência e a constância",
+      "Desconecta das telas"
     ]
   },
   "comoComprar": {
@@ -239,8 +240,8 @@
     "titulo": "No Instagram",
     "seguir": "Seguir @poramoralartebb",
     "verPosteo": "Ver no Instagram",
-    "anterior": "Posts anteriores",
-    "siguiente": "Próximos posts"
+    "anterior": "Post anterior",
+    "siguiente": "Próximo post"
   },
   "pie": {
     "contacto": "Vamos manter contato",

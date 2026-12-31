@@ -129,15 +129,15 @@
   },
   "personalizadas": {
     "titulo": "Clases personalizadas",
-    "texto": "Muy pronto vas a encontrar acá toda la información\nsobre las clases personalizadas.",
+    "texto": "Encuentros individuales con guía exclusiva, pensados para tus proyectos, tus tiempos y esas ideas que querés hacer realidad.",
     "coordinar": "Coordinar por WhatsApp",
-    "mensaje": "Hola María Silvina, quiero consultar por las clases personalizadas."
+    "mensaje": "Hola, Silvina! Quiero coordinar clases personalizadas."
   },
   "virtuales": {
     "titulo": "Clases virtuales",
     "texto": "Nos conectamos una hora semanal para aprender crochet o tricot desde cero\no para acompañar tus proyectos libres.",
     "coordinar": "Coordinar por WhatsApp",
-    "mensaje": "Hola María Silvina, quiero coordinar una clase virtual."
+    "mensaje": "Hola, Silvina! Quiero coordinar clases virtuales."
   },
   "sobreMi": {
     "titulo": "¡Hola! Soy Silvina",
@@ -152,15 +152,16 @@
     "altFoto": "Silvina sonríe frente a su mesa, con un ovillo, una aguja de crochet y un tejido empezado"
   },
   "beneficios": {
-    "titulo": "Beneficios de tejer en grupo",
+    "titulo": "Beneficios de tejer",
     "lista": [
       "Reduce el estrés y la ansiedad",
       "Mejora la concentración y la memoria",
       "Favorece la motricidad fina",
       "Estimula la creatividad",
       "Aumenta la autoestima",
-      "Crea vínculos",
-      "Construye comunidad"
+      "Mantiene la mente ágil",
+      "Refuerza la paciencia y la constancia",
+      "Desconecta de las pantallas"
     ]
   },
   "comoComprar": {
@@ -239,8 +240,8 @@
     "titulo": "En Instagram",
     "seguir": "Seguir a @poramoralartebb",
     "verPosteo": "Ver en Instagram",
-    "anterior": "Posteos anteriores",
-    "siguiente": "Posteos siguientes"
+    "anterior": "Posteo anterior",
+    "siguiente": "Posteo siguiente"
   },
   "pie": {
     "contacto": "Sigamos en contacto",

@@ -129,15 +129,15 @@
   },
   "personalizadas": {
     "titulo": "Personalized classes",
-    "texto": "You’ll find all the details about\npersonalized classes here very soon.",
+    "texto": "One-to-one sessions with dedicated guidance, designed around your projects, your schedule and the ideas you want to bring to life.",
     "coordinar": "Arrange it on WhatsApp",
-    "mensaje": "Hi María Silvina, I'd like to ask about personalized classes."
+    "mensaje": "Hi, Silvina! I'd like to arrange personalized classes."
   },
   "virtuales": {
     "titulo": "Online classes",
     "texto": "We meet online for one hour a week to learn crochet or knitting from scratch,\nor to work on your own projects together.",
     "coordinar": "Arrange it on WhatsApp",
-    "mensaje": "Hi María Silvina, I'd like to arrange an online class."
+    "mensaje": "Hi, Silvina! I'd like to arrange online classes."
   },
   "sobreMi": {
     "titulo": "Hi! I’m Silvina",
@@ -152,15 +152,16 @@
     "altFoto": "Silvina smiling at her table, with a ball of yarn, a crochet hook and a piece in progress"
   },
   "beneficios": {
-    "titulo": "The benefits of crafting together",
+    "titulo": "The benefits of crochet and knitting",
     "lista": [
       "Reduces stress and anxiety",
       "Improves focus and memory",
       "Helps fine motor skills",
       "Sparks creativity",
       "Boosts self-esteem",
-      "Creates bonds",
-      "Builds community"
+      "Keeps the mind sharp",
+      "Builds patience and perseverance",
+      "Takes you away from screens"
     ]
   },
   "comoComprar": {
@@ -239,8 +240,8 @@
     "titulo": "On Instagram",
     "seguir": "Follow @poramoralartebb",
     "verPosteo": "View on Instagram",
-    "anterior": "Previous posts",
-    "siguiente": "Next posts"
+    "anterior": "Previous post",
+    "siguiente": "Next post"
   },
   "pie": {
     "contacto": "Let’s keep in touch",

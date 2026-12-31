@@ -31,6 +31,17 @@ export function Ovillo({ className }: { className?: string }) {
   );
 }
 
+/** Una flor de crochet: "Beneficios de tejer". */
+export function FlorCrochet({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M9.2 7.15A3.7 3.7 0 1 1 14.8 7.15A3.7 3.7 0 1 1 17.6 12A3.7 3.7 0 1 1 14.8 16.85A3.7 3.7 0 1 1 9.2 16.85A3.7 3.7 0 1 1 6.4 12A3.7 3.7 0 1 1 9.2 7.15Z" />
+      <circle cx="12" cy="12" r="2.200" />
+      <path d="M12 7.4L12 4.6M15.98 9.7L18.41 8.3M15.98 14.3L18.41 15.7M12 16.6L12 19.4M8.02 14.3L5.59 15.7M8.02 9.7L5.59 8.3" />
+    </svg>
+  );
+}
+
 /** Una bolsa con un ovillo asomado: "Cómo comprar". */
 export function BolsaConOvillo({ className }: { className?: string }) {
   return (

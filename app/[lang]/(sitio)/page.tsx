@@ -10,14 +10,14 @@ import { completar } from "@/lib/formato";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
 import { listarPatronesPublicos } from "@/lib/patrones";
 import { getDiccionario, idiomaActual } from "../diccionarios";
-import { BolsaConOvillo, LogoRed, Ovillo, OvilloPregunta, PantallaConOvillo } from "../componentes/iconos";
+import { BolsaConOvillo, FlorCrochet, LogoRed, Ovillo, OvilloPregunta, PantallaConOvillo } from "../componentes/iconos";
 import { Ondas } from "../componentes/Ondas";
 import { botonPrincipal, botonSecundario } from "../componentes/PantallaAviso";
 import { Carrusel } from "../componentes/Carrusel";
 import { TarjetaPatron } from "../componentes/TarjetaPatron";
 import { TarjetaCurso } from "../componentes/TarjetaCurso";
 
-// Las frases grandes de la portada, "Sobre mí" y las clases, siempre iguales entre sí.
+// Las frases grandes de la portada, "Sobre mí", las clases y los beneficios, siempre iguales entre sí.
 const FRASE = "text-2xl leading-snug min-[1440px]:text-[min(1.7vw,1.75rem)]";
 
 // La portada son bloques de color de lado a lado, separados por una línea blanca finita.
@@ -185,16 +185,18 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section aria-labelledby="t-beneficios" className="relative grid place-items-center overflow-hidden bg-rubor px-5 py-16 lg:min-h-[26rem]">
-        <Ondas fondo="beneficios" />
-        <div className="relative">
+      <section aria-labelledby="t-beneficios" className="@container relative grid place-items-center bg-rubor py-24 md:py-16 lg:min-h-[26rem]">
+        {/* La puntilla va a los costados; en celular, girada, arriba y abajo. */}
+        <div aria-hidden="true" className="guarda absolute top-0 left-0 w-16.5 max-md:h-[100cqw] max-md:origin-top-left max-md:translate-x-[100cqw] max-md:rotate-90 md:h-full" />
+        <div aria-hidden="true" className="guarda absolute bottom-0 w-16.5 max-md:left-0 max-md:h-[100cqw] max-md:origin-bottom-left max-md:translate-x-[100cqw] max-md:-rotate-90 md:right-0 md:h-full md:-scale-x-100" />
+        <div className="px-5 md:px-20">
           <Titulo id="t-beneficios" className="text-center">
             {dic.beneficios.titulo}
           </Titulo>
-          <ul className="mx-auto mt-8 w-fit gap-x-14 text-xl sm:columns-2">
+          <ul className={`mx-auto mt-8 w-fit gap-x-14 lg:columns-2 ${FRASE}`}>
             {dic.beneficios.lista.map((texto) => (
-              <li key={texto} className="flex gap-3 py-1.5">
-                <span aria-hidden="true">+</span>
+              <li key={texto} className="flex break-inside-avoid gap-3 py-1.5">
+                <FlorCrochet className="h-[1lh] w-[1.2em] shrink-0" />
                 {texto}
               </li>
             ))}
@@ -205,7 +207,7 @@ export default async function Inicio() {
       {/* Tres cuadrados iguales: personalizadas, la foto y virtuales. */}
       <div className="grid gap-1.5 lg:grid-cols-3">
         {/* Lugar de la foto, que Juanma va a pasar más adelante. Cuando llegue, va un <Image fill> como el de las clases presenciales. */}
-        <div className="order-2 grid aspect-[4/3] place-items-center bg-lino sm:max-lg:aspect-[16/9] lg:aspect-auto xl:aspect-square">
+        <div className="order-2 grid aspect-[4/3] place-items-center bg-lino sm:max-lg:aspect-[16/9] lg:aspect-auto min-[1360px]:aspect-square">
           <PantallaConOvillo className="w-[min(60%,17rem)]" />
         </div>
         {[
@@ -216,7 +218,7 @@ export default async function Inicio() {
             key={id}
             id={id}
             aria-labelledby={`t-${id}`}
-            className={`${orden} scroll-mt-[4.4rem] grid place-items-center bg-salvia px-4 py-14 text-center sm:px-10 lg:px-6 lg:py-6 xl:aspect-square`}
+            className={`${orden} scroll-mt-[4.4rem] grid place-items-center bg-salvia px-4 py-14 text-center sm:px-10 lg:px-6 lg:py-6 min-[1360px]:aspect-square`}
           >
             <div>
               <Titulo id={`t-${id}`}>{titulo}</Titulo>
@@ -236,27 +238,21 @@ export default async function Inicio() {
         ))}
       </div>
 
-      <section aria-labelledby="t-instagram" className="bg-hilo px-4 py-14 sm:px-6">
+      <section aria-labelledby="t-instagram" className="bg-hilo overflow-x-clip px-4 py-14 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <Titulo id="t-instagram" className="text-center">
             {dic.instagram.titulo}
           </Titulo>
-          <Carrusel anterior={dic.instagram.anterior} siguiente={dic.instagram.siguiente} etiqueta={dic.instagram.titulo}>
-            {posteos.map((p) => (
-              <li key={p.url} className="w-[70%] shrink-0 snap-start sm:w-[calc((100%-0.75rem)/3)] lg:w-[calc((100%-1.125rem)/4)]">
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
-                  <Image
-                    src={p.foto}
-                    alt={p.alt ? `${p.alt}. ${dic.instagram.verPosteo}` : dic.instagram.verPosteo}
-                    width={360}
-                    height={640}
-                    sizes="(min-width: 1024px) 18rem, (min-width: 640px) 33vw, 70vw"
-                    className="aspect-[4/5] w-full object-cover hover:opacity-90"
-                  />
-                </a>
-              </li>
-            ))}
-          </Carrusel>
+          <Carrusel
+            anterior={dic.instagram.anterior}
+            siguiente={dic.instagram.siguiente}
+            etiqueta={dic.instagram.titulo}
+            fotos={posteos.map((p) => ({
+              url: p.url,
+              foto: p.foto,
+              alt: p.alt ? `${p.alt}. ${dic.instagram.verPosteo}` : dic.instagram.verPosteo,
+            }))}
+          />
           <p className="mt-8 text-center">
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`${botonSecundario} gap-2.5`}>
               <LogoRed red="instagram" className="size-5" />

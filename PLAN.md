@@ -101,9 +101,9 @@ Bloques de color lisos, de lado a lado, separados por una línea blanca finita. 
 1. Portada: "Por Amor al Arte" manuscrito sobre rubor, con las hebras de sus placas, y la foto de los grannys.
 2. Soy Silvina (arena), con su foto a la izquierda.
 3. Clases presenciales: horarios sobre oliva hondo y la foto a la derecha.
-4. Beneficios de tejer en grupo.
+4. Beneficios de tejer (rosa liso).
 5. Tres cuadrados en fila: clases personalizadas (salvia), un dibujo hasta que Juanma pase la foto, y clases virtuales (salvia). Las dos se coordinan por WhatsApp.
-6. Instagram: últimos 8 posteos, en carrusel.
+6. Instagram: últimos 8 posteos, en carrusel (uno al frente y dos a cada lado, cada vez más atrás). Usa la librería Embla (`embla-carousel-react`), aprobada por Juanma.
 7. Patrones. 8. Cursos grabados.
 9. Cómo comprar, sobre las rayas del logo. 10. Preguntas frecuentes, hasta el borde derecho.
 11. Pie con las redes, los links legales y la ciudad.
@@ -233,6 +233,5 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 Lista que va armando Juanma; se tacha cuando llega.
 - [x] **Foto de ella** en buena calidad, para "Soy Silvina" (llegó el 2026-12-22: `public/fotos/silvina.webp`).
 - [ ] **Foto para el medio de "Clases personalizadas" y "Clases virtuales"** (hoy hay un dibujo de una compu con un ovillo).
-- [ ] **Texto para "Clases personalizadas"** (hoy hay uno provisorio en los tres idiomas).
 - [ ] **Fotos de sus tejidos** en buena calidad, los originales del teléfono (las de Instagram llegan a 640 px).
 - [ ] **Datos bancarios para recibir transferencias:** alias, titular y, si quiere, CBU. Los carga ella en Panel → Ajustes.
