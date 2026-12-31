@@ -1,11 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { and, eq, inArray, isNull } from "drizzle-orm";
+import { redirect } from "next/navigation";
+import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 import { arrepentimientos, compras } from "@/db/esquema";
 import { exigirAdmin } from "@/lib/admin";
 import { getDB } from "@/lib/db";
 import { avisarCompraAprobada } from "@/lib/emails";
+import { esIdioma, IDIOMA_BASE } from "@/lib/idiomas";
 
 // El acceso al contenido depende solo del estado de la compra (ver lib/acceso.ts):
 // con "aprobada" entra, con cualquier otro no.
@@ -21,7 +23,7 @@ async function cambiarEstado(datos: FormData, desde: Estado[], cambios: Partial<
     .update(compras)
     .set(cambios)
     .where(and(eq(compras.id, id), inArray(compras.estado, desde)))
-    .returning({ id: compras.id, idioma: compras.idioma });
+    .returning({ id: compras.id, idioma: compras.idioma, clave: compras.clave, enviadoEn: compras.enviadoEn });
   return compra ?? null;
 }
 
@@ -34,7 +36,30 @@ export async function confirmarPago(datos: FormData) {
     aprobadaEn: new Date().toISOString(),
   });
   // Solo si esta vez cambió de estado: tocar dos veces el botón no manda dos emails.
-  if (compra) await avisarCompraAprobada(compra.id, compra.idioma);
+  const avisada = compra ? await avisarCompraAprobada(compra.id, compra.idioma) : false;
+  if (compra?.clave && avisada) await anotarEnvio(compra.id);
+  revalidatePath("/", "layout");
+  // Compró sin cuenta y no salió un email automático: la lleva a mandárselo.
+  if (compra?.clave && !avisada && !compra.enviadoEn) {
+    const idioma = String(datos.get("idioma") ?? "");
+    redirect(`/${esIdioma(idioma) ? idioma : IDIOMA_BASE}/admin/pagos#mandar`);
+  }
+}
+
+async function anotarEnvio(id: number) {
+  const db = await getDB();
+  await db
+    .update(compras)
+    .set({ enviadoEn: new Date().toISOString() })
+    .where(and(eq(compras.id, id), eq(compras.estado, "aprobada"), isNotNull(compras.clave), isNull(compras.enviadoEn)));
+}
+
+/** La admin ya le mandó el link por email a quien compró sin cuenta. */
+export async function marcarEnviada(datos: FormData) {
+  await exigirAdmin();
+  const id = Number(datos.get("id"));
+  if (!Number.isInteger(id)) return;
+  await anotarEnvio(id);
   revalidatePath("/", "layout");
 }
 

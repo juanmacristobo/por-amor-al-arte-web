@@ -66,6 +66,18 @@ export function OvilloPregunta({ className }: { className?: string }) {
   );
 }
 
+/** Un ovillito con la hebra recogida; adentro de un <details> abierto, la hebra se suelta. Preguntas frecuentes. */
+export function OvilloQueSeSuelta({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <circle cx="13" cy="13" r="10" />
+      <path d="M5 7.500c6-.5 12.500 4 15.500 12M9.500 3.800c6 .8 11 5.200 13 11M3.500 14.500c4-1.500 9 1.500 11 8" />
+      <path d="M20 20c1.800 1.800 4 2 5.500.8" className="group-open:hidden" />
+      <path d="M20 20c3 3.500 9 1 9 4.500 0 3-5 1-5 3.500 0 2 3 2.500 5.500 2" className="hidden group-open:inline" />
+    </svg>
+  );
+}
+
 /** Un cartel de aviso hecho con una hebra; el signo es una aguja de crochet y un ovillo: "Patrones y Cursos". */
 export function AvisoTejido({ className }: { className?: string }) {
   return (

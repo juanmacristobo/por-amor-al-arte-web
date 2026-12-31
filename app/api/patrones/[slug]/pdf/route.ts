@@ -1,18 +1,20 @@
 import { accesoA, registrarUso } from "@/lib/acceso";
 import { getArchivos } from "@/lib/archivos";
+import { leerClave } from "@/lib/compras";
 import { IDIOMA_BASE, esIdioma } from "@/lib/idiomas";
 import { crearSlug, leerPatronPorSlug, pdfParaIdioma } from "@/lib/patrones";
 
 // Entrega el PDF de un patrón solo a quien tiene acceso:
-// la admin, cualquiera con sesión si es gratis, o quien lo compró (Etapa 6).
-// ?idioma=es|en|it elige el idioma; ?descargar=1 lo baja como archivo.
-// (La marca de agua con el email llega en la Etapa 7.)
+// la admin, cualquiera con sesión si es gratis, o quien lo compró.
+// ?idioma=es|en|pt elige el idioma; ?descargar=1 lo baja como archivo;
+// ?clave= es la del link de una compra sin cuenta.
 export async function GET(request: Request, { params }: RouteContext<"/api/patrones/[slug]/pdf">) {
   const { slug } = await params;
   const patron = await leerPatronPorSlug(slug);
   if (!patron) return new Response("No encontrado", { status: 404 });
 
-  const acceso = await accesoA(patron);
+  const url = new URL(request.url);
+  const acceso = await accesoA(patron, leerClave(url.searchParams.get("clave")));
   // Los borradores solo los ve la admin; para el resto, como si no existieran.
   if (patron.estado !== "publicado" && !(acceso.puede && acceso.motivo === "admin")) {
     return new Response("No encontrado", { status: 404 });
@@ -23,7 +25,6 @@ export async function GET(request: Request, { params }: RouteContext<"/api/patro
     });
   }
 
-  const url = new URL(request.url);
   const pedido = url.searchParams.get("idioma") ?? "";
   const pdf = pdfParaIdioma(patron, esIdioma(pedido) ? pedido : IDIOMA_BASE);
   if (!pdf) return new Response("Este patrón todavía no tiene PDF", { status: 404 });

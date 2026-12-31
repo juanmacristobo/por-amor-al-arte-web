@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { pedirArrepentimiento } from "@/lib/arrepentimientos";
+import { emailValido } from "@/lib/formato";
 import { esIdioma, IDIOMA_BASE } from "@/lib/idiomas";
 
 export type EstadoPedido = { resultado: "ok"; codigo: string } | ({ resultado: "email" | "producto" | "telefono" | "error" } & Record<"email" | "producto" | "telefono", string>) | null;
@@ -19,7 +20,7 @@ export async function enviarArrepentimiento(_previo: EstadoPedido, datos: FormDa
   const escrito = { email, producto, telefono };
 
   if (datos.get("sitio_web")) return { resultado: "error", ...escrito };
-  if (email.length > 254 || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>".]{2,}$/.test(email)) return { resultado: "email", ...escrito };
+  if (!emailValido(email)) return { resultado: "email", ...escrito };
   if (!producto) return { resultado: "producto", ...escrito };
   const digitos = telefono.replace(/\D/g, "").length;
   if (telefono && (!/^[\d\s()+.-]+$/.test(telefono) || digitos < 6 || digitos > 15)) return { resultado: "telefono", ...escrito };

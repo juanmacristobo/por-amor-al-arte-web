@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { compras, productos, textosProducto } from "@/db/esquema";
 import { getDB } from "./db";
 import type { Idioma } from "./idiomas";
@@ -11,6 +11,53 @@ export type CompraConProducto = Compra & { titulo: string; slug: string; tipo: "
 /** Dirección pública de un producto, según sea patrón o curso. */
 export function urlProducto(tipo: "patron" | "curso", slug: string, idioma: Idioma) {
   return `/${idioma}/${tipo === "patron" ? "patrones" : "cursos"}/${slug}`;
+}
+
+// ---------- Compras sin cuenta ----------
+// Quien compra un patrón sin iniciar sesión recibe un link con una clave secreta. Tener el link
+// es tener el acceso, así que la clave es imposible de adivinar (128 bits al azar) y nunca se
+// muestra a nadie más que a quien compró y a la admin.
+
+export const claveNueva = () => [...crypto.getRandomValues(new Uint8Array(16))].map((n) => n.toString(16).padStart(2, "0")).join("");
+
+/** La clave que llega del navegador, o null si no tiene la forma de una. */
+export const leerClave = (valor: unknown) => (typeof valor === "string" && /^[0-9a-f]{32}$/.test(valor) ? valor : null);
+
+/** La página de una compra sin cuenta. Va como "?clave=" porque así las estadísticas de visitas no la guardan. */
+export const urlCompraSinCuenta = (clave: string, idioma: Idioma) => `/${idioma}/compra?clave=${clave}`;
+
+export async function compraPorClave(clave: string | null, idioma: Idioma): Promise<CompraConProducto | null> {
+  if (!clave) return null;
+  const db = await getDB();
+  const [compra] = await db.select().from(compras).where(eq(compras.clave, clave));
+  return compra ? (await conProducto([compra], idioma))[0] : null;
+}
+
+// Freno para robots, porque para esto no hace falta cuenta. Es alto a propósito: nunca tiene que molestar a una clienta.
+const SIN_CUENTA_POR_DIA = 200;
+
+export async function topeSinCuenta(): Promise<boolean> {
+  const db = await getDB();
+  const [{ n }] = await db
+    .select({ n: count() })
+    .from(compras)
+    .where(and(isNotNull(compras.clave), eq(compras.estado, "pendiente"), gte(compras.creadoEn, sql`datetime('now', '-1 day')`)));
+  if (n >= SIN_CUENTA_POR_DIA) console.error("Compras sin cuenta: se llegó al tope diario");
+  return n >= SIN_CUENTA_POR_DIA;
+}
+
+const faltaMandar = and(eq(compras.estado, "aprobada"), isNotNull(compras.clave), isNull(compras.enviadoEn));
+
+/** Para el panel: pagos confirmados de compras sin cuenta a los que falta mandarles el link. La más vieja primero. */
+export async function comprasPorMandar() {
+  const db = await getDB();
+  return conProducto(await db.select().from(compras).where(faltaMandar).orderBy(asc(compras.aprobadaEn)), "es");
+}
+
+export async function contarPorMandar() {
+  const db = await getDB();
+  const [{ n }] = await db.select({ n: count() }).from(compras).where(faltaMandar);
+  return n;
 }
 
 /** Compra pendiente de esta clienta para este producto, si tiene una. */

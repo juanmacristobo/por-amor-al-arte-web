@@ -1,7 +1,7 @@
 import "server-only";
 import { diccionarioDe } from "@/app/[lang]/diccionarios";
 import { EMAIL_REMITENTE, SITIO_URL } from "./config";
-import { leerCompra, urlProducto } from "./compras";
+import { leerCompra, urlCompraSinCuenta, urlProducto, type CompraConProducto } from "./compras";
 import { completar } from "./formato";
 import type { Idioma } from "./idiomas";
 import { resend, type Respuesta } from "./resend";
@@ -76,24 +76,52 @@ function enviarEmail({ para, asunto, html, clave }: Envio): Promise<Respuesta> {
   );
 }
 
+/** El asunto y el texto de "tu pago está confirmado", en el idioma en el que compró. */
+async function textosCompraAprobada(compra: CompraConProducto) {
+  const t = (await diccionarioDe(compra.idioma)).emails;
+  const url = SITIO_URL + (compra.clave ? urlCompraSinCuenta(compra.clave, compra.idioma) : urlProducto(compra.tipo, compra.slug, compra.idioma));
+  const cuerpo = compra.clave ? t.compraSinCuenta : compra.tipo === "curso" ? t.compraCurso : t.compraPatron;
+  return {
+    url,
+    asunto: completar(t.compraAsunto, { titulo: compra.titulo }),
+    texto: completar(cuerpo, { titulo: compra.titulo, link: url }),
+    pie: completar(t.compraPie, { email: compra.email, n: compra.id }),
+  };
+}
+
+/**
+ * Mientras no haya dominio propio, el email de las compras sin cuenta lo manda la admin desde su
+ * correo: esto le arma el mensaje y el link que lo abre ya escrito.
+ */
+export async function emailParaMandar(compraId: number, idioma: Idioma) {
+  const compra = await leerCompra(compraId, idioma);
+  if (!compra?.clave || compra.estado !== "aprobada") return null;
+  const { asunto, texto, pie } = await textosCompraAprobada(compra);
+  const mensaje = `${texto}\n\n${pie}`;
+  // El formato mailto pide los saltos de línea como \r\n.
+  const href = `mailto:${encodeURIComponent(compra.email)}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje.replace(/\n/g, "\r\n"))}`;
+  return { mensaje, href };
+}
+
 /** "Tu pago está confirmado". Nunca tira error: la compra ya quedó aprobada aunque el email falle. */
 export async function avisarCompraAprobada(compraId: number, idioma: Idioma): Promise<boolean> {
   try {
     const compra = await leerCompra(compraId, idioma);
     if (!compra?.email || compra.estado !== "aprobada") return false;
     const t = (await diccionarioDe(idioma)).emails;
+    const { url, asunto, texto, pie } = await textosCompraAprobada(compra);
     const { ok } = await enviarEmail({
       para: compra.email,
-      asunto: completar(t.compraAsunto, { titulo: compra.titulo }),
+      asunto,
       html: plantilla({
         idioma,
         titulo: t.compraTitulo,
-        cuerpo: aParrafos(completar(compra.tipo === "curso" ? t.compraCurso : t.compraPatron, { titulo: compra.titulo })),
+        cuerpo: aParrafos(texto),
         boton: {
           texto: compra.tipo === "curso" ? t.botonCurso : t.botonPatron,
-          url: SITIO_URL + urlProducto(compra.tipo, compra.slug, idioma),
+          url,
         },
-        pie: escapar(completar(t.compraPie, { email: compra.email, n: compra.id })),
+        pie: escapar(pie),
       }),
       clave: `compra-aprobada/${compra.id}`,
     });

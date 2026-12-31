@@ -177,8 +177,8 @@
         "texto": "Open the pattern or course you like and tap “Buy”."
       },
       {
-        "titulo": "Sign in",
-        "texto": "That way your purchase is saved in your account."
+        "titulo": "Account or email",
+        "texto": "Sign in and your purchase is saved in your account. If it’s a pattern, you can also buy it with just your email."
       },
       {
         "titulo": "Pay",
@@ -186,10 +186,9 @@
       },
       {
         "titulo": "Let me know",
-        "texto": "Once I confirm your payment, I’ll unlock your purchase. You’ll find it in “My purchases”."
+        "texto": "Once I confirm your payment, you’ll find it in “My purchases”. If you bought without an account, I’ll email you a link."
       }
     ],
-    "encargos": "Classes and custom-made pieces are arranged over WhatsApp.",
     "escribir": "Message me on WhatsApp"
   },
   "preguntas": {
@@ -201,8 +200,13 @@
         "verTerminos": false
       },
       {
-        "pregunta": "How do I receive what I bought?",
-        "respuesta": "Nothing is shipped: patterns and courses are digital. You’ll find them in “My purchases”, signed in with the same account you used to buy. You can read the pattern on the page or download the PDF; courses are watched on the site.",
+        "pregunta": "Where are the in-person classes?",
+        "respuesta": "In Bahía Blanca, Argentina, at Oveja Reina or near Terrada 2500. Message me on WhatsApp and I’ll tell you more.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "How can I pay?",
+        "respuesta": "From outside Argentina, with PayPal, in US dollars. In Argentina, by bank transfer or cash, in pesos.",
         "verTerminos": false
       },
       {
@@ -211,8 +215,8 @@
         "verTerminos": false
       },
       {
-        "pregunta": "How can I pay?",
-        "respuesta": "From outside Argentina, with PayPal, in US dollars. In Argentina, by bank transfer or cash, in pesos.",
+        "pregunta": "How do I receive what I bought?",
+        "respuesta": "Nothing is shipped: patterns and courses are digital. Once I confirm your payment, you’ll find them in “My purchases”, signed in with the same account you used to buy. You can read the pattern on the page or download the PDF; courses are watched on the site. If you bought a pattern without an account, I’ll email you a personal link to view it and download the PDF, no sign-in needed.",
         "verTerminos": false
       },
       {
@@ -224,11 +228,6 @@
         "pregunta": "Can I return a purchase?",
         "respuesta": "Yes, within 10 calendar days and as long as you haven’t opened or downloaded the product. If it is faulty, you can ask for a correction, an equivalent product or your money back, even if you have opened it.",
         "verTerminos": true
-      },
-      {
-        "pregunta": "Where are the in-person classes?",
-        "respuesta": "In Bahía Blanca, Argentina, at Oveja Reina or near Terrada 2500. Message me on WhatsApp and I’ll tell you more.",
-        "verTerminos": false
       }
     ]
   },
@@ -264,6 +263,15 @@
     "efectivo": "Cash",
     "efectivoAyuda": "We'll arrange where and when on WhatsApp.",
     "continuar": "Continue",
+    "conCuenta": "With your account",
+    "conCuentaTexto": "Your purchase is saved in “My purchases” and you can come back whenever you like.",
+    "sinCuenta": "Without an account, by email",
+    "sinCuentaTexto": "Once I confirm your payment, I’ll send you a personal link to view and download the pattern.",
+    "email": "Your email",
+    "errorEmail": "Check your email address: something seems to be missing.",
+    "errorTope": "I can’t take purchases without an account right now. Sign in or message me on WhatsApp.",
+    "sinCuentaPendiente": "Once I confirm your payment, I’ll send the pattern link to that email. You’ll also be able to open it from this page.",
+    "cambiarSinCuenta": "Change the email or payment method",
     "entrarParaComprar": "To buy, please sign in first. That way your purchase stays in your account.",
     "entrar": "Sign in",
     "desdeAfuera": "Outside Argentina? To arrange your payment, message me on",
@@ -319,6 +327,7 @@
     "compraAsunto": "Your purchase is confirmed: {titulo}",
     "compraTitulo": "Thank you for your purchase!",
     "compraPatron": "I've confirmed your payment, so “{titulo}” is yours. Sign in with this same email to view it on the site or download the PDF.\n\nHappy crocheting!\nMaría Silvina",
+    "compraSinCuenta": "I’ve confirmed your payment, so “{titulo}” is yours. With this link you can view it on the site or download the PDF, no sign-in needed:\n\n{link}\n\nThe link is personal: keep this email and please don’t share it.\n\nEnjoy your crochet.\nMaría Silvina",
     "compraCurso": "I've confirmed your payment, so you now have access to “{titulo}”. Sign in with this same email and watch the classes whenever you like, as many times as you need.\n\nHappy crocheting!\nMaría Silvina",
     "botonPatron": "View the pattern",
     "botonCurso": "Start the course",
@@ -381,6 +390,10 @@
     "compra": {
       "titulo": "We couldn't find that purchase",
       "texto": "Check that the number is right and that you're signed in with the account you used to buy."
+    },
+    "link": {
+      "titulo": "This link doesn’t work",
+      "texto": "Check that it’s complete: it has to match the one I sent you. If it still doesn’t work, message me on WhatsApp and I’ll send it again."
     },
     "sinSesion": {
       "titulo": "Sign in to see the purchase",

@@ -177,8 +177,8 @@
         "texto": "Abra a receita ou o curso de que você gostou e toque em “Comprar”."
       },
       {
-        "titulo": "Inicie sessão",
-        "texto": "Assim sua compra fica salva na sua conta."
+        "titulo": "Com ou sem conta",
+        "texto": "Inicie sessão e sua compra fica salva na sua conta. Se for uma receita, você também pode comprar só com seu e-mail."
       },
       {
         "titulo": "Pague",
@@ -186,10 +186,9 @@
       },
       {
         "titulo": "Me avise",
-        "texto": "Quando eu confirmar seu pagamento, libero o acesso. Você encontra tudo em “Minhas compras”."
+        "texto": "Quando eu confirmar seu pagamento, você encontra tudo em “Minhas compras”. Se comprou sem conta, eu mando um link por e-mail."
       }
     ],
-    "encargos": "As aulas e as peças sob encomenda a gente combina pelo WhatsApp.",
     "escribir": "Me escreva pelo WhatsApp"
   },
   "preguntas": {
@@ -201,8 +200,13 @@
         "verTerminos": false
       },
       {
-        "pregunta": "Como recebo o que comprei?",
-        "respuesta": "Não há envio: as receitas e os cursos são digitais. Você encontra tudo em “Minhas compras”, entrando com a mesma conta que usou para comprar. A receita você vê na página ou baixa em PDF; o curso você assiste no próprio site.",
+        "pregunta": "Onde são as aulas presenciais?",
+        "respuesta": "Em Bahía Blanca, na Argentina, na Oveja Reina ou na região de Terrada 2500. Me escreva pelo WhatsApp e eu conto os detalhes.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Quais são as formas de pagamento?",
+        "respuesta": "Se você está fora da Argentina, pode pagar com PayPal, em dólares. Na Argentina, por transferência bancária ou em dinheiro, em pesos.",
         "verTerminos": false
       },
       {
@@ -211,8 +215,8 @@
         "verTerminos": false
       },
       {
-        "pregunta": "Quais são as formas de pagamento?",
-        "respuesta": "Se você está fora da Argentina, pode pagar com PayPal, em dólares. Na Argentina, por transferência bancária ou em dinheiro, em pesos.",
+        "pregunta": "Como recebo o que comprei?",
+        "respuesta": "Não há envio: as receitas e os cursos são digitais. Quando eu confirmar seu pagamento, você encontra tudo em “Minhas compras”, entrando com a mesma conta que usou para comprar. A receita você vê na página ou baixa em PDF; o curso você assiste no próprio site. Se você comprou uma receita sem conta, eu mando um e-mail com um link pessoal para ver a receita e baixar o PDF, sem iniciar sessão.",
         "verTerminos": false
       },
       {
@@ -224,11 +228,6 @@
         "pregunta": "Posso devolver uma compra?",
         "respuesta": "Sim, em até 10 dias corridos e desde que você não tenha aberto nem baixado o produto. Se ele tiver um defeito, você pode pedir a correção, um produto equivalente ou o dinheiro de volta, mesmo que já tenha aberto.",
         "verTerminos": true
-      },
-      {
-        "pregunta": "Onde são as aulas presenciais?",
-        "respuesta": "Em Bahía Blanca, na Argentina, na Oveja Reina ou na região de Terrada 2500. Me escreva pelo WhatsApp e eu conto os detalhes.",
-        "verTerminos": false
       }
     ]
   },
@@ -264,6 +263,15 @@
     "efectivo": "Dinheiro",
     "efectivoAyuda": "A gente combina pelo WhatsApp onde e quando.",
     "continuar": "Continuar",
+    "conCuenta": "Com a sua conta",
+    "conCuentaTexto": "A compra fica salva em “Minhas compras” e você entra quando quiser.",
+    "sinCuenta": "Sem conta, por e-mail",
+    "sinCuentaTexto": "Quando eu confirmar o seu pagamento, envio um link pessoal para você ver e baixar a receita.",
+    "email": "Seu e-mail",
+    "errorEmail": "Confira o e-mail: parece que falta alguma coisa.",
+    "errorTope": "Agora não consigo receber compras sem conta. Entre na sua conta ou me escreva pelo WhatsApp.",
+    "sinCuentaPendiente": "Quando eu confirmar o seu pagamento, envio o link da receita para esse e-mail. Você também vai poder abrir por esta mesma página.",
+    "cambiarSinCuenta": "Mudar o e-mail ou a forma de pagamento",
     "entrarParaComprar": "Para comprar, primeiro inicie sessão. Assim sua compra fica salva na sua conta.",
     "entrar": "Iniciar sessão",
     "desdeAfuera": "Está fora da Argentina? Para combinar o pagamento, me escreva pelo",
@@ -319,6 +327,7 @@
     "compraAsunto": "Sua compra está confirmada: {titulo}",
     "compraTitulo": "Obrigada pela sua compra!",
     "compraPatron": "Já confirmei seu pagamento, então “{titulo}” é sua. Entre com este mesmo e-mail para ver a receita no site ou baixar o PDF.\n\nAproveite cada ponto!\nMaría Silvina",
+    "compraSinCuenta": "Já confirmei o seu pagamento, então “{titulo}” é sua. Com este link você vê a receita no site ou baixa o PDF, sem entrar em uma conta:\n\n{link}\n\nO link é pessoal: guarde este e-mail e não compartilhe.\n\nAproveite e bom crochê.\nMaría Silvina",
     "compraCurso": "Já confirmei seu pagamento, então você tem acesso a “{titulo}”. Entre com este mesmo e-mail e assista às aulas quando quiser, quantas vezes precisar.\n\nAproveite cada ponto!\nMaría Silvina",
     "botonPatron": "Ver a receita",
     "botonCurso": "Começar o curso",
@@ -381,6 +390,10 @@
     "compra": {
       "titulo": "Não encontramos essa compra",
       "texto": "Confira se o número está certo e se você entrou com a conta que usou para comprar."
+    },
+    "link": {
+      "titulo": "Este link não funciona",
+      "texto": "Confira se ele está completo: tem que ser igual ao que eu enviei. Se continuar sem funcionar, me escreva pelo WhatsApp e eu envio de novo."
     },
     "sinSesion": {
       "titulo": "Inicie sessão para ver a compra",

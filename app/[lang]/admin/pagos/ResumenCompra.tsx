@@ -15,6 +15,7 @@ export function ResumenCompra({ compra: c }: { compra: CompraConProducto }) {
       <p className="break-all">{c.email}</p>
       <p className={ayuda}>
         Compra n.º {c.id}, {METODO[c.metodo]}, {formatearFecha(c.creadoEn)}
+        {c.clave && ", sin cuenta"}
       </p>
     </>
   );

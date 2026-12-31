@@ -57,7 +57,7 @@ Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigrav
 ## Seguridad y plata (no negociable)
 
 - El rol admin vive en `publicMetadata.role = "admin"` de Clerk y **se verifica en cada Server Action y route handler**, no solo en el proxy ni escondiendo botones.
-- Una clienta solo ve sus propias compras. Los PDFs pagos y las clases de los cursos se sirven solo después de verificar la compra en el servidor. Nunca se expone una URL pública de R2 para un PDF pago.
+- Una clienta solo ve sus propias compras. Los patrones (no los cursos) se pueden comprar sin cuenta: esa compra se ve con un link que lleva una clave secreta al azar (`compras.clave`). La clave nunca se muestra ni se busca a partir del email, y abre solo el producto de esa compra. Los PDFs pagos y las clases de los cursos se sirven solo después de verificar la compra en el servidor. Nunca se expone una URL pública de R2 para un PDF pago.
 - Los importes se guardan en centavos, como enteros, y se calculan siempre en el servidor. Nunca se confía en un precio que manda el navegador.
 - No hay Mercado Pago. Todos los pagos son manuales: transferencia, efectivo o PayPal (la clienta le manda los dólares a la cuenta de la mamá). El sitio no se conecta con PayPal.
 - La compra nace `pendiente` y **solo la admin** puede pasarla a `aprobada` desde el panel. Nada que haga la clienta ("Ya pagué") habilita contenido.

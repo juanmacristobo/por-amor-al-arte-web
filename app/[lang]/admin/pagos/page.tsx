@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { asegurarAdmin } from "@/lib/admin";
 import { arrepentimientosPendientes } from "@/lib/arrepentimientos";
-import { comprasPanel, formatearFecha, type CompraConProducto } from "@/lib/compras";
+import { comprasPanel, comprasPorMandar, formatearFecha, type CompraConProducto } from "@/lib/compras";
 import { idiomaActual } from "../../diccionarios";
 import { enlaceSuelto } from "../../componentes/PaginaInterna";
 import { BotonConfirmar } from "../BotonConfirmar";
@@ -9,8 +9,9 @@ import { CabeceraPanel } from "../CabeceraPanel";
 import { FranjaEstado } from "../FranjaEstado";
 import { ayuda, botonPrincipal, botonSecundario, campo, contenido, titulo2, vacio } from "../estilos";
 import { Arrepentimientos } from "./Arrepentimientos";
+import { MandarPorEmail } from "./MandarPorEmail";
 import { ResumenCompra } from "./ResumenCompra";
-import { confirmarPago, devolverAcceso, marcarReembolsada, rechazarPago } from "./acciones";
+import { confirmarPago, devolverAcceso, marcarEnviada, marcarReembolsada, rechazarPago } from "./acciones";
 
 // Cada estado tiene su color, y siempre va con la palabra: no hay que adivinar por el color.
 const ESTADO = {
@@ -26,19 +27,47 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
   const pedido = (await searchParams).buscar;
   const buscar = (typeof pedido === "string" ? pedido : "").trim().slice(0, 120);
   const { pendientes, resueltas } = await comprasPanel(buscar);
-  const pedidos = await arrepentimientosPendientes();
+  const [pedidos, porMandar] = await Promise.all([arrepentimientosPendientes(), comprasPorMandar()]);
   const url = `/${idioma}/admin/pagos`;
 
   return (
     <>
       <CabeceraPanel titulo="Pagos" seccion="pagos">
         <p className="mt-2 text-pretty">
-          Cuando te llegue la plata, tocá «Confirmar pago» y la clienta recibe el acceso al instante.
+          Cuando te llegue la plata, tocá «Confirmar pago» y la clienta recibe el acceso al instante. Si compró sin cuenta, después le mandás el link por email.
         </p>
       </CabeceraPanel>
 
       <div className={`${contenido} space-y-10`}>
         <Arrepentimientos pedidos={pedidos} url={url} />
+
+        {porMandar.length > 0 && (
+          <div id="mandar" className="scroll-mt-24">
+            <h2 className={titulo2}>Falta mandar por email</h2>
+            <p className="mt-1 text-musgo-suave">
+              Compraron sin cuenta. Tocá «Mandar por email», enviá el mensaje que se abre y después tocá «Ya se lo mandé».
+            </p>
+            <ul className="mt-3 space-y-3">
+              {porMandar.map((c) => (
+                <li key={c.id} className="bg-sky-100">
+                  <FranjaEstado texto="Falta mandarlo" detalle="Pago confirmado" className="bg-sky-700 text-white" />
+                  <div className="px-4 pt-3 pb-4 sm:px-5">
+                    <ResumenCompra compra={c} />
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
+                      <MandarPorEmail compra={c} />
+                      <form action={marcarEnviada}>
+                        <input type="hidden" name="id" value={c.id} />
+                        <BotonConfirmar borde peligro={false} pregunta={`¿Ya le mandaste el email a ${c.email}? La compra n.º ${c.id} sale de esta lista.`}>
+                          Ya se lo mandé
+                        </BotonConfirmar>
+                      </form>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div>
           <h2 id="pendientes" className={`scroll-mt-24 ${titulo2}`}>
@@ -64,6 +93,7 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
                   <div className="flex flex-wrap gap-3 pt-2">
                     <form action={confirmarPago}>
                       <input type="hidden" name="id" value={c.id} />
+                      <input type="hidden" name="idioma" value={idioma} />
                       <button type="submit" className={botonPrincipal}>
                         Confirmar pago
                       </button>
@@ -124,8 +154,14 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
                   {c.estado !== "rechazada" && (
                     <p className={ayuda}>
                       {c.aprobadaEn && `Confirmaste el pago el ${formatearFecha(c.aprobadaEn)}. `}
+                      {c.enviadoEn && `Le mandaste el link el ${formatearFecha(c.enviadoEn)}. `}
                       {uso(c)}
                     </p>
+                  )}
+                  {c.estado === "aprobada" && c.enviadoEn && (
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                      <MandarPorEmail compra={c} otraVez />
+                    </div>
                   )}
                   {c.estado === "aprobada" && (
                     <form action={marcarReembolsada} className="pt-2">
@@ -149,6 +185,7 @@ export default async function PaginaPagos({ searchParams }: PageProps<"/[lang]/a
                   {c.estado === "rechazada" && (
                     <form action={confirmarPago} className="pt-2">
                       <input type="hidden" name="id" value={c.id} />
+                      <input type="hidden" name="idioma" value={idioma} />
                       <BotonConfirmar borde peligro={false} pregunta={`¿Confirmar igual el pago de la compra n.º ${c.id}?`}>
                         Confirmar igual
                       </BotonConfirmar>

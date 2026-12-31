@@ -8,7 +8,7 @@ import { posteosGuardados, urlFoto } from "@/lib/instagram";
 import { completar } from "@/lib/formato";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
 import { getDiccionario, idiomaActual } from "../diccionarios";
-import { AvisoTejido, BolsaConOvillo, FlorCrochet, LogoRed, Ovillo, OvilloPregunta, PantallaConOvillo } from "../componentes/iconos";
+import { AvisoTejido, BolsaConOvillo, FlorCrochet, LogoRed, Ovillo, OvilloPregunta, OvilloQueSeSuelta, PantallaConOvillo } from "../componentes/iconos";
 import { Ondas } from "../componentes/Ondas";
 import { botonPrincipal } from "../componentes/PantallaAviso";
 import { Carrusel } from "../componentes/Carrusel";
@@ -232,7 +232,7 @@ export default async function Inicio() {
         ))}
       </div>
 
-      <section aria-labelledby="t-instagram" className="bg-hilo overflow-x-clip px-4 py-14 sm:px-6">
+      <section aria-labelledby="t-instagram" className="bg-[color-mix(in_srgb,var(--color-salvia)_50%,var(--color-hilo))] overflow-x-clip px-4 py-14 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <Titulo id="t-instagram" className="text-center">
             {dic.instagram.titulo}
@@ -263,7 +263,7 @@ export default async function Inicio() {
         <p className={`text-balance ${FRASE}`}>{dic.patronesYCursos.novedades}</p>
       </section>
 
-      <section id="como-comprar" aria-labelledby="t-como-comprar" className="scroll-mt-[4.4rem] rayas px-4 py-10 sm:px-6">
+      <section id="como-comprar" aria-labelledby="t-como-comprar" className="scroll-mt-[4.4rem] rayas px-4 py-16 sm:px-6 sm:py-24">
         {/* La línea de puntos de adentro es la del borde del logo. */}
         <div className="mx-auto max-w-6xl bg-hilo px-6 py-9 outline-2 -outline-offset-10 outline-cuarzo outline-dotted sm:px-12">
           <div className="flex flex-col items-center gap-x-5 sm:flex-row sm:justify-center">
@@ -283,18 +283,6 @@ export default async function Inicio() {
               </li>
             ))}
           </ol>
-          <div className="mt-7 flex flex-col items-center justify-center gap-x-6 gap-y-4 border-t border-arena pt-6 text-center md:flex-row">
-            <p className="text-pretty">{dic.comoComprar.encargos}</p>
-            <a
-              href={enlaceWhatsApp(whatsapp, dic.whatsapp.mensaje)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${botonPrincipal} shrink-0 gap-2.5`}
-            >
-              <LogoRed red="whatsapp" className="size-5" />
-              {dic.comoComprar.escribir}
-            </a>
-          </div>
         </div>
       </section>
 
@@ -310,14 +298,11 @@ export default async function Inicio() {
         <div className="bg-hilo px-5 py-6 sm:px-10 lg:py-9">
           {dic.preguntas.lista.map((p, i) => (
             <details key={p.pregunta} className={"group" + (i > 0 ? " border-t border-arena" : "")}>
-              <summary className="flex min-h-13 cursor-pointer items-center justify-between gap-4 py-2 text-xl leading-snug font-medium">
+              <summary className="flex min-h-13 cursor-pointer items-center gap-3 py-2 text-xl leading-snug font-medium">
+                <OvilloQueSeSuelta className="size-8 shrink-0" />
                 {p.pregunta}
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="w-4 shrink-0">
-                  <path d="M2 8h12" />
-                  <path d="M8 2v12" className="group-open:hidden" />
-                </svg>
               </summary>
-              <div className="pb-4 text-pretty">
+              <div className="pb-4 pl-11 text-pretty">
                 <p>{p.respuesta}</p>
                 {p.verTerminos && (
                   <Link

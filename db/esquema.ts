@@ -120,7 +120,11 @@ export const compras = sqliteTable(
   "compras",
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
-    usuarioId: text("usuario_id").notNull(), // id de Clerk
+    usuarioId: text("usuario_id").notNull(), // id de Clerk; vacío si compró sin cuenta
+    // Solo en las compras sin cuenta: la clave secreta del link con el que la clienta la ve.
+    clave: text("clave"),
+    // Cuándo se le mandó ese link por email (null si falta mandarlo).
+    enviadoEn: text("enviado_en"),
     email: text("email").notNull(), // para la marca de agua y para avisarle
     productoId: integer("producto_id")
       .notNull()
@@ -147,6 +151,7 @@ export const compras = sqliteTable(
   },
   (t) => [
     index("compras_usuario").on(t.usuarioId),
+    uniqueIndex("compras_clave").on(t.clave),
     index("compras_estado").on(t.estado),
   ],
 );

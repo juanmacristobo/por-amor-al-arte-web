@@ -177,8 +177,8 @@
         "texto": "Entrá al patrón o al curso que te guste y tocá «Comprar»."
       },
       {
-        "titulo": "Iniciá sesión",
-        "texto": "Así tu compra queda guardada en tu cuenta."
+        "titulo": "Con o sin cuenta",
+        "texto": "Iniciá sesión y tu compra queda guardada en tu cuenta. Si es un patrón, también podés comprarlo solo con tu email."
       },
       {
         "titulo": "Pagá",
@@ -186,10 +186,9 @@
       },
       {
         "titulo": "Avisame",
-        "texto": "Cuando confirmo tu pago, te habilito el acceso. Lo encontrás en «Mis compras»."
+        "texto": "Cuando confirmo tu pago, lo encontrás en «Mis compras». Si compraste sin cuenta, te mando un link por email."
       }
     ],
-    "encargos": "Las clases y los tejidos por encargo los coordinamos por WhatsApp.",
     "escribir": "Escribime por WhatsApp"
   },
   "preguntas": {
@@ -201,8 +200,13 @@
         "verTerminos": false
       },
       {
-        "pregunta": "¿Cómo recibo lo que compré?",
-        "respuesta": "No hay envíos: los patrones y los cursos son digitales. Los encontrás en «Mis compras», entrando con la misma cuenta con la que compraste. El patrón lo ves en la página o lo descargás en PDF; el curso lo mirás desde el sitio.",
+        "pregunta": "¿Dónde son las clases presenciales?",
+        "respuesta": "En Bahía Blanca, en Oveja Reina o en la zona de Terrada 2500. Escribime por WhatsApp y te cuento los detalles.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "¿Qué formas de pago hay?",
+        "respuesta": "Transferencia bancaria o efectivo, en pesos. Si estás fuera de Argentina podés pagar con PayPal, en dólares.",
         "verTerminos": false
       },
       {
@@ -211,8 +215,8 @@
         "verTerminos": false
       },
       {
-        "pregunta": "¿Qué formas de pago hay?",
-        "respuesta": "Transferencia bancaria o efectivo, en pesos. Si estás fuera de Argentina podés pagar con PayPal, en dólares.",
+        "pregunta": "¿Cómo recibo lo que compré?",
+        "respuesta": "No hay envíos: los patrones y los cursos son digitales. Cuando confirmo tu pago, los encontrás en «Mis compras», entrando con la misma cuenta con la que compraste. El patrón lo ves en la página o lo descargás en PDF; el curso lo mirás desde el sitio. Si compraste un patrón sin cuenta, te mando un email con un link personal para verlo y descargar el PDF, sin iniciar sesión.",
         "verTerminos": false
       },
       {
@@ -224,11 +228,6 @@
         "pregunta": "¿Puedo devolver una compra?",
         "respuesta": "Sí, dentro de los 10 días corridos y siempre que no hayas abierto ni descargado el producto. Si tiene una falla, podés pedir que lo corrija, un producto equivalente o la devolución de la plata, aunque lo hayas abierto.",
         "verTerminos": true
-      },
-      {
-        "pregunta": "¿Dónde son las clases presenciales?",
-        "respuesta": "En Bahía Blanca, en Oveja Reina o en la zona de Terrada 2500. Escribime por WhatsApp y te cuento los detalles.",
-        "verTerminos": false
       }
     ]
   },
@@ -264,6 +263,15 @@
     "efectivo": "Efectivo",
     "efectivoAyuda": "Coordinamos por WhatsApp dónde y cuándo.",
     "continuar": "Continuar",
+    "conCuenta": "Con tu cuenta",
+    "conCuentaTexto": "La compra queda guardada en «Mis compras» y entrás cuando quieras.",
+    "sinCuenta": "Sin cuenta, por email",
+    "sinCuentaTexto": "Cuando confirme tu pago, te mando un link personal para ver el patrón y descargarlo.",
+    "email": "Tu email",
+    "errorEmail": "Revisá el email: parece que falta algo.",
+    "errorTope": "Ahora no puedo tomar compras sin cuenta. Iniciá sesión o escribime por WhatsApp.",
+    "sinCuentaPendiente": "Cuando confirme tu pago, te mando el link del patrón a ese email. También lo vas a poder abrir desde esta misma página.",
+    "cambiarSinCuenta": "Cambiar el email o la forma de pago",
     "entrarParaComprar": "Para comprar, primero iniciá sesión. Así tu compra queda guardada en tu cuenta.",
     "entrar": "Iniciar sesión",
     "desdeAfuera": "¿Estás fuera de Argentina? Para coordinar el pago, escribime por",
@@ -319,6 +327,7 @@
     "compraAsunto": "Tu compra está confirmada: {titulo}",
     "compraTitulo": "¡Gracias por tu compra!",
     "compraPatron": "Ya confirmé tu pago, así que «{titulo}» es tuyo. Entrá con este mismo email para verlo en el sitio o descargar el PDF.\n\nQue lo disfrutes tejiendo.\nMaría Silvina",
+    "compraSinCuenta": "Ya confirmé tu pago, así que «{titulo}» es tuyo. Con este link lo ves en el sitio o descargás el PDF, sin iniciar sesión:\n\n{link}\n\nEl link es personal: guardá este email y no lo compartas.\n\nQue lo disfrutes tejiendo.\nMaría Silvina",
     "compraCurso": "Ya confirmé tu pago, así que tenés acceso a «{titulo}». Entrá con este mismo email y mirá las clases cuando quieras, todas las veces que necesites.\n\nQue lo disfrutes tejiendo.\nMaría Silvina",
     "botonPatron": "Ver el patrón",
     "botonCurso": "Empezar el curso",
@@ -381,6 +390,10 @@
     "compra": {
       "titulo": "No encontramos esa compra",
       "texto": "Fijate que el número esté bien y que hayas entrado con la cuenta que usaste para comprar."
+    },
+    "link": {
+      "titulo": "Este link no funciona",
+      "texto": "Fijate que esté completo: tiene que ser igual al que te mandé. Si sigue sin andar, escribime por WhatsApp y te lo mando de nuevo."
     },
     "sinSesion": {
       "titulo": "Iniciá sesión para ver la compra",

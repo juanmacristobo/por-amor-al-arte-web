@@ -1,8 +1,8 @@
 // Cambiar las dos cada vez que cambien los términos: cada compra guarda con qué versión se aceptó.
-export const VERSION_TERMINOS = "2026-12-22-b";
-export const FECHA_LEGALES = "2026-12-22";
+export const VERSION_TERMINOS = "2026-12-31";
+export const FECHA_LEGALES = "2026-12-31";
 /** Última actualización de la política de privacidad, que cambia aparte de los términos. */
-export const FECHA_PRIVACIDAD = "2026-12-30";
+export const FECHA_PRIVACIDAD = "2026-12-31";
 
 /** Plazo legal para arrepentirse, en días corridos (Ley 24.240, art. 34). */
 export const DIAS_ARREPENTIMIENTO = 10;

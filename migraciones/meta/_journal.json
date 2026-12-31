@@ -71,6 +71,13 @@
       "when": 1798684035176,
       "tag": "0009_hora_fin",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798687790000,
+      "tag": "0010_compra_sin_cuenta",
+      "breakpoints": true
     }
   ]
 }

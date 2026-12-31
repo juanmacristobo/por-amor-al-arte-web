@@ -3,7 +3,7 @@ import { count, eq } from "drizzle-orm";
 import { compras, horarios, productos } from "@/db/esquema";
 import { asegurarAdmin } from "@/lib/admin";
 import { contarArrepentimientos } from "@/lib/arrepentimientos";
-import { primerasPendientes } from "@/lib/compras";
+import { contarPorMandar, primerasPendientes } from "@/lib/compras";
 import { getDB } from "@/lib/db";
 import { estadoInstagram } from "@/lib/instagram";
 import { Ondas } from "../componentes/Ondas";
@@ -34,7 +34,7 @@ export default async function InicioPanel() {
   ]);
 
   const instagram = await estadoInstagram(db);
-  const arrepentidas = await contarArrepentimientos();
+  const [arrepentidas, porMandar] = await Promise.all([contarArrepentimientos(), contarPorMandar()]);
 
   const base = `/${idioma}/admin`;
   const resumen = [
@@ -60,6 +60,18 @@ export default async function InicioPanel() {
             Respondé dentro de las 24 horas.
           </span>
           <span className={boton + "bg-white text-musgo group-hover:bg-rubor"}>Ver pedidos</span>
+        </Link>
+      )}
+
+      {porMandar > 0 && (
+        <Link href={`${base}/pagos#mandar`} className={"group bg-sky-700 text-white " + aviso}>
+          <span>
+            <span className="block text-2xl font-bold">
+              {porMandar === 1 ? "Falta mandar 1 patrón por email" : `Falta mandar ${porMandar} patrones por email`}
+            </span>
+            Compraron sin cuenta y ya confirmaste el pago.
+          </span>
+          <span className={boton + "bg-white text-musgo group-hover:bg-rubor"}>Mandar</span>
         </Link>
       )}
 

@@ -71,13 +71,14 @@ function ultimoDia(desde: string) {
 export type Veredicto = "corresponde" | "abierta" | "vencido" | "pendiente" | "reembolsada";
 
 /** Qué dice la política de devoluciones sobre esta compra, según cuándo se hizo el pedido. */
-export function evaluar(compra: Pick<CompraConProducto, "estado" | "vistoEn" | "descargadoEn" | "aprobadaEn" | "creadoEn">, pedidoEn: string): Veredicto {
+export function evaluar(compra: Pick<CompraConProducto, "estado" | "vistoEn" | "descargadoEn" | "enviadoEn" | "aprobadaEn" | "creadoEn">, pedidoEn: string): Veredicto {
   if (compra.estado === "reembolsada") return "reembolsada";
   if (compra.estado !== "aprobada") return "pendiente";
   const pedido = fechaIso(pedidoEn);
   // Cuenta solo si la abrió antes de pedirlo.
   if ([compra.vistoEn, compra.descargadoEn].some((f) => f && fechaIso(f) <= pedido)) return "abierta";
-  return diaArgentino(pedidoEn) > ultimoDia(compra.aprobadaEn ?? compra.creadoEn) ? "vencido" : "corresponde";
+  // Sin cuenta, el plazo empieza cuando se le mandó el link.
+  return diaArgentino(pedidoEn) > ultimoDia(compra.enviadoEn ?? compra.aprobadaEn ?? compra.creadoEn) ? "vencido" : "corresponde";
 }
 
 /** Los pedidos sin resolver, cada uno con las compras de ese email (o la del número, si coincide). */

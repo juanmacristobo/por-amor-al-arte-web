@@ -16,7 +16,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Traducción del contenido | Botón "Traducir" en el panel (DeepL) que completa inglés y portugués; alguien revisa antes de publicar. Si falta una traducción, se muestra en español. |
 | Quién carga | La mamá, desde Safari en iPhone y iPad. El panel tiene que ser simple y cómodo con el dedo. |
 | Dispositivos | Celular primero, pero todo (sitio público y panel) tiene que verse y funcionar bien en celular, tablet y PC. |
-| Login | Clerk, sin contraseña: código o link por email, y Google. |
+| Login | Clerk, sin contraseña: código o link por email, y Google. Para comprar un patrón es opcional (2026-12-31); para los cursos y los patrones gratis, obligatorio. |
 | Pagos | **Sin Mercado Pago** (descartado el 2026-12-18). Todos los pagos son manuales: PayPal (dólares), transferencia o efectivo (pesos). Se muestran los datos de la cuenta y la compra queda pendiente hasta que la mamá confirme en su panel que le llegó la plata; recién ahí se habilita el contenido. |
 | Compra | Directa: un producto por compra, sin carrito (se puede sumar después). |
 | Patrones | Se ven en la página (visor de PDF) con botón para descargar. El PDF lleva marca de agua con el email de la compradora. Puede haber patrones gratis. |
@@ -175,6 +175,11 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 - Panel "Pagos": lista de pendientes (clienta, producto, monto, método, fecha y nota) con dos botones, "Confirmar pago" (habilita el contenido) y "Rechazar". También muestra el historial de pagos confirmados.
 - Sección "Mis compras" para la clienta, con el estado de cada compra ("Esperando confirmación del pago" o "Listo").
 - Hecha (2026-12-19), falta que Juanma la pruebe. Etapa 4 probada por Juanma en PC y celular. Rutas: `/comprar/[slug]` (elegir método), `/compras/[id]` (datos para pagar, "Ya pagué" con nota, WhatsApp con el número de compra), `/compras` (Mis compras). Panel → Pagos confirma o rechaza; un rechazo se puede corregir con "Confirmar igual". Si ya hay una compra pendiente del mismo producto, se reusa. El monto sale siempre de la base. Columna nueva `compras.aviso_pago_en` (migración 0002, aplicada en local y remoto).
+
+- **Compra sin cuenta, solo patrones (2026-12-31).** La clienta deja su email y recibe un link personal: `/compra?clave=…`. Ahí ve los datos para pagar, avisa que pagó y, con el pago confirmado, abre el patrón. No vence; se corta si la compra se marca como reembolsada.
+  - Hasta tener dominio, el email lo manda la mamá: al confirmar el pago, Panel → Pagos muestra «Falta mandar por email», con un botón que abre su correo con el mensaje escrito. Con `RESEND_API_KEY` sale solo y se anota en `compras.enviado_en`.
+  - `usuario_id` queda vacío en esas compras. Código: `lib/compras.ts`, `lib/acceso.ts` y `lib/emails.ts`. Migración `0010_compra_sin_cuenta`.
+  - Los 10 días para arrepentirse corren desde que se mandó el link.
 
 ### Etapa 7: marca de agua y descarga
 - El PDF se genera con el email de la compradora (pdf-lib), detrás de una ruta que verifica la compra. Lo usan tanto el visor como el botón de descarga.

@@ -22,13 +22,14 @@ export const en: TextosLegales = {
         titulo: "3. Delivery",
         parrafos: [
           "The Seller verifies each payment. Once receipt has been confirmed, the Seller enables access to the product in the Customer's account, in the “My purchases” section. The product is deemed delivered at the time access is enabled.",
+          "Patterns may also be purchased without an account. In that case, access is granted through a personal link sent to the email address provided by the Customer, and the product is deemed delivered at the time that link is sent.",
           "Access is personal and has no expiry date. Patterns include the Customer's email address as a watermark.",
         ],
       },
       {
         titulo: "4. Licence of use",
         parrafos: [
-          "The purchase grants a personal, non-exclusive and non-transferable licence of use. Reselling, publishing, distributing or transferring the product, in whole or in part, and sharing the account with third parties are prohibited.",
+          "The purchase grants a personal, non-exclusive and non-transferable licence of use. Reselling, publishing, distributing or transferring the product, in whole or in part, and sharing the account or the personal link with third parties are prohibited.",
         ],
       },
       {
@@ -36,7 +37,7 @@ export const en: TextosLegales = {
         titulo: "5. Right to cancel",
         destacada: true,
         parrafos: [
-          "The Customer has the right to cancel the purchase within 10 calendar days from the time access to the product is enabled, without giving any reason and at no cost (Argentine Law 24,240, art. 34, and Argentine Civil and Commercial Code, art. 1110). If the period ends on a non-business day in Argentina, it is extended to the next business day. This right is exercised through the “BOTÓN DE ARREPENTIMIENTO” (Cancel a purchase) link on the Site.",
+          "The Customer has the right to cancel the purchase within 10 calendar days from delivery of the product, without giving any reason and at no cost (Argentine Law 24,240, art. 34, and Argentine Civil and Commercial Code, art. 1110). If the period ends on a non-business day in Argentina, it is extended to the next business day. This right is exercised through the “BOTÓN DE ARREPENTIMIENTO” (Cancel a purchase) link on the Site.",
           "This right does not apply if the Customer opened or downloaded the product before requesting the cancellation (Argentine Disposición 954/2025, art. 3, and Civil and Commercial Code, art. 1116). The Site records the date and time of the first opening and of the first download.",
         ],
       },
@@ -67,7 +68,7 @@ export const en: TextosLegales = {
       {
         titulo: "1. Data and purpose",
         parrafos: [
-          "The personal data collected on this site (the “Site”) form part of a database under the responsibility of the person identified under “Data controller”. They consist of data on the account, on purchases and their use and on cancellation requests, and technical connection data.",
+          "The personal data collected on this site (the “Site”) form part of a database under the responsibility of the person identified under “Data controller”. They consist of data on the account or the email address provided when purchasing without an account, data on purchases and their use and on cancellation requests, and technical connection data.",
           "They are used solely to manage the account, payments, access to products, refunds and complaints, and to obtain visit statistics that do not identify individuals. The Site does not request or store card details or bank passwords.",
         ],
       },

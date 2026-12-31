@@ -2,6 +2,7 @@ import "server-only";
 import { and, eq, isNull } from "drizzle-orm";
 import { compras } from "@/db/esquema";
 import { usuarioActual } from "./admin";
+import { compraPorClave } from "./compras";
 import { getDB } from "./db";
 import type { Producto } from "./patrones";
 
@@ -12,12 +13,18 @@ export type Acceso =
   | { puede: true; motivo: "compra"; email: string; compraId: number }
   | { puede: false; motivo: "sin-sesion" | "sin-compra" };
 
-export async function accesoA(producto: Pick<Producto, "id" | "gratis">): Promise<Acceso> {
+/** `clave`: la del link de una compra sin cuenta (ver lib/compras.ts). Abre solo el producto de esa compra. */
+export async function accesoA(producto: Pick<Producto, "id" | "gratis">, clave: string | null = null): Promise<Acceso> {
   const usuario = await usuarioActual();
-  if (!usuario) return { puede: false, motivo: "sin-sesion" };
-  const email = usuario.primaryEmailAddress?.emailAddress ?? "";
+  const email = usuario?.primaryEmailAddress?.emailAddress ?? "";
+  if (usuario?.publicMetadata?.role === "admin") return { puede: true, motivo: "admin", email };
 
-  if (usuario.publicMetadata?.role === "admin") return { puede: true, motivo: "admin", email };
+  const porLink = await compraPorClave(clave, "es");
+  if (porLink?.estado === "aprobada" && porLink.productoId === producto.id) {
+    return { puede: true, motivo: "compra", email: porLink.email, compraId: porLink.id };
+  }
+
+  if (!usuario) return { puede: false, motivo: "sin-sesion" };
   if (producto.gratis) return { puede: true, motivo: "gratis", email };
 
   const db = await getDB();

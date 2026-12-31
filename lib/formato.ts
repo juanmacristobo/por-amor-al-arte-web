@@ -15,6 +15,11 @@ export function formatearPrecio(monto: number, moneda: "ARS" | "USD", idioma: Id
   }).format(monto);
 }
 
+/** Un control básico: que tenga forma de email. */
+export function emailValido(email: string): boolean {
+  return email.length <= 254 && /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>".]{2,}$/.test(email);
+}
+
 // Reemplaza {clave} en un texto del diccionario: "{n} clases" -> "8 clases".
 export function completar(texto: string, valores: Record<string, string | number>): string {
   return texto.replace(/\{(\w+)\}/g, (_, clave: string) => String(valores[clave] ?? ""));

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { accesoA } from "@/lib/acceso";
 import { usuarioActual } from "@/lib/admin";
-import { compraPendiente } from "@/lib/compras";
+import { compraPendiente, leerClave } from "@/lib/compras";
 import { completar, formatearPrecio } from "@/lib/formato";
 import type { Idioma } from "@/lib/idiomas";
 import { crearSlug, leerPatronPorSlug, pdfParaIdioma, urlPortada, type BloqueExtra, type DatosPatron, type PatronCompleto } from "@/lib/patrones";
@@ -28,14 +28,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${texto?.titulo} | ${dic.sitio.titulo}`, description: texto?.descripcion.slice(0, 160) || dic.patrones.bajada };
 }
 
-export default async function PaginaPatron({ params }: Props) {
+export default async function PaginaPatron({ params, searchParams }: Props) {
   const idioma = await idiomaActual();
   const dic = await getDiccionario();
   const t = dic.patrones;
   const patron = await leerPatronPorSlug((await params).slug);
   if (!patron) notFound();
 
-  const acceso = await accesoA(patron);
+  const clave = leerClave((await searchParams).clave);
+  const acceso = await accesoA(patron, clave);
   const esAdmin = acceso.puede && acceso.motivo === "admin";
   // Los borradores solo los ve la admin, para revisar antes de publicar.
   if (patron.estado !== "publicado" && !esAdmin) notFound();
@@ -45,7 +46,7 @@ export default async function PaginaPatron({ params }: Props) {
   const portada = urlPortada(patron.portada);
   const pdf = pdfParaIdioma(patron, idioma);
   const marca = completar(t.marca, { email: acceso.puede ? acceso.email : "" });
-  const urlPdf = pdf ? `/api/patrones/${patron.slug}/pdf?idioma=${pdf.idioma}` : null;
+  const urlPdf = pdf ? `/api/patrones/${patron.slug}/pdf?idioma=${pdf.idioma}${clave ? `&clave=${clave}` : ""}` : null;
   const usuario = await usuarioActual();
   const pendiente = !acceso.puede && usuario ? await compraPendiente(usuario.id, patron.id) : null;
 

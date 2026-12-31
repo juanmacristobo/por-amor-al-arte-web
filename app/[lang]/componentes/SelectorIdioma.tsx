@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { IDIOMAS, type Idioma } from "@/lib/idiomas";
 import { Flecha, MenuDesplegable } from "./MenuDesplegable";
 
@@ -10,6 +10,7 @@ const NOMBRES: Record<Idioma, string> = { es: "Español", en: "English", pt: "Po
 /** Los idiomas, cada uno con el link a esta misma página: /es/algo -> /en/algo. */
 export function ListaIdiomas({ actual }: { actual: Idioma }) {
   const ruta = usePathname();
+  const router = useRouter();
   const resto = ruta.split("/").slice(2).join("/");
 
   return (
@@ -18,6 +19,12 @@ export function ListaIdiomas({ actual }: { actual: Idioma }) {
         <li key={idioma}>
           <Link
             href={`/${idioma}${resto ? `/${resto}` : ""}`}
+            // Sin esto se perdería, por ejemplo, la clave del link de una compra.
+            onClick={(e) => {
+              if (!window.location.search || e.ctrlKey || e.metaKey || e.shiftKey) return;
+              e.preventDefault();
+              router.push(e.currentTarget.getAttribute("href") + window.location.search);
+            }}
             hrefLang={idioma}
             lang={idioma}
             aria-current={idioma === actual ? "true" : undefined}

@@ -22,13 +22,14 @@ export const pt: TextosLegales = {
         titulo: "3. Entrega",
         parrafos: [
           "A Vendedora verifica cada pagamento. Uma vez confirmado o seu recebimento, libera o produto na conta do Cliente, na seção “Minhas compras”. O produto considera-se entregue no momento da sua liberação.",
+          "As receitas também podem ser compradas sem conta. Nesse caso, o acesso é concedido por meio de um link pessoal enviado ao e-mail indicado pelo Cliente, e o produto considera-se entregue no momento desse envio.",
           "O acesso é pessoal e não tem prazo de validade. As receitas incluem o e-mail do Cliente como marca d'água.",
         ],
       },
       {
         titulo: "4. Licença de uso",
         parrafos: [
-          "A compra concede uma licença de uso pessoal, não exclusiva e intransferível. É proibido revender, publicar, distribuir ou ceder o produto, total ou parcialmente, bem como compartilhar a conta com terceiros.",
+          "A compra concede uma licença de uso pessoal, não exclusiva e intransferível. É proibido revender, publicar, distribuir ou ceder o produto, total ou parcialmente, bem como compartilhar a conta ou o link pessoal com terceiros.",
         ],
       },
       {
@@ -36,7 +37,7 @@ export const pt: TextosLegales = {
         titulo: "5. Direito de arrependimento",
         destacada: true,
         parrafos: [
-          "O Cliente tem o direito de cancelar a compra no prazo de 10 dias corridos contados da liberação do produto, sem indicar o motivo e sem custo (Lei argentina 24.240, art. 34, e Código Civil e Comercial argentino, art. 1110). Se o prazo vencer em dia não útil na Argentina, será prorrogado até o primeiro dia útil seguinte. O direito é exercido por meio do link “BOTÓN DE ARREPENTIMIENTO” (Cancelar uma compra) do Site.",
+          "O Cliente tem o direito de cancelar a compra no prazo de 10 dias corridos contados da entrega do produto, sem indicar o motivo e sem custo (Lei argentina 24.240, art. 34, e Código Civil e Comercial argentino, art. 1110). Se o prazo vencer em dia não útil na Argentina, será prorrogado até o primeiro dia útil seguinte. O direito é exercido por meio do link “BOTÓN DE ARREPENTIMIENTO” (Cancelar uma compra) do Site.",
           "Este direito não se aplica se o Cliente tiver aberto ou baixado o produto antes de solicitar o cancelamento (Disposición 954/2025 argentina, art. 3, e Código Civil e Comercial, art. 1116). O Site registra a data e a hora da primeira abertura e do primeiro download.",
         ],
       },
@@ -67,7 +68,7 @@ export const pt: TextosLegales = {
       {
         titulo: "1. Dados e finalidade",
         parrafos: [
-          "Os dados pessoais coletados neste site (o “Site”) integram um banco de dados a cargo da pessoa identificada em “Responsável pelos dados”. São os dados da conta, das compras e do seu uso e das solicitações de cancelamento, e os dados técnicos da conexão.",
+          "Os dados pessoais coletados neste site (o “Site”) integram um banco de dados a cargo da pessoa identificada em “Responsável pelos dados”. São os dados da conta ou o e-mail indicado ao comprar sem conta, os dados das compras e do seu uso e das solicitações de cancelamento, e os dados técnicos da conexão.",
           "São utilizados unicamente para gerir a conta, os pagamentos, o acesso aos produtos, as devoluções e as reclamações, e para obter estatísticas de visitas que não identificam as pessoas. O Site não solicita nem armazena dados de cartões nem senhas bancárias.",
         ],
       },
