@@ -119,9 +119,15 @@
       "zona_terrada": "la zona de Terrada 2500"
     }
   },
+  "personalizadas": {
+    "titulo": "Clases personalizadas",
+    "texto": "Muy pronto vas a encontrar acá toda la información\nsobre las clases personalizadas.",
+    "coordinar": "Coordinar por WhatsApp",
+    "mensaje": "Hola María Silvina, quiero consultar por las clases personalizadas."
+  },
   "virtuales": {
     "titulo": "Clases virtuales",
-    "texto": "Nos conectamos una hora semanal para aprender crochet o tricot desde cero o para acompañar tus proyectos libres.",
+    "texto": "Nos conectamos una hora semanal para aprender crochet o tricot desde cero\no para acompañar tus proyectos libres.",
     "coordinar": "Coordinar por WhatsApp",
     "mensaje": "Hola María Silvina, quiero coordinar una clase virtual."
   },

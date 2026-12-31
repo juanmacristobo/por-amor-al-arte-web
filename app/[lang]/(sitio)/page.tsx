@@ -10,14 +10,14 @@ import { completar } from "@/lib/formato";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
 import { listarPatronesPublicos } from "@/lib/patrones";
 import { getDiccionario, idiomaActual } from "../diccionarios";
-import { BolsaConOvillo, LogoRed, Ovillo, OvilloPregunta, PantallaConOvillo } from "../componentes/iconos";
+import { BolsaConOvillo, LogoRed, Ovillo, OvilloPregunta } from "../componentes/iconos";
 import { Ondas } from "../componentes/Ondas";
 import { botonPrincipal, botonSecundario } from "../componentes/PantallaAviso";
 import { Carrusel } from "../componentes/Carrusel";
 import { TarjetaPatron } from "../componentes/TarjetaPatron";
 import { TarjetaCurso } from "../componentes/TarjetaCurso";
 
-// Las frases grandes de la portada, "Sobre mí" y "Clases presenciales", siempre iguales entre sí.
+// Las frases grandes de la portada, "Sobre mí" y las clases, siempre iguales entre sí.
 const FRASE = "text-2xl leading-snug min-[1440px]:text-[min(1.7vw,1.75rem)]";
 
 // La portada son bloques de color de lado a lado, separados por una línea blanca finita.
@@ -203,26 +203,29 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section id="clases-virtuales" aria-labelledby="t-virtuales" className="scroll-mt-[4.4rem] grid gap-1.5 md:min-h-[26rem] md:grid-cols-[47fr_53fr]">
-        {/* Lugar de la foto, que Juanma va a pasar más adelante. Cuando llegue, va un <Image fill> como el de las clases presenciales. */}
-        <div className="grid aspect-[4/3] place-items-center bg-lino sm:max-md:aspect-[16/9] md:aspect-auto">
-          <PantallaConOvillo className="w-[min(60%,17rem)]" />
-        </div>
-        <div className="grid place-items-center bg-salvia px-4 py-14 text-center sm:px-10">
-          <div className="max-w-[36rem]">
-            <Encabezado id="t-virtuales" titulo={dic.virtuales.titulo} bajada={dic.virtuales.texto} />
-            <a
-              href={enlaceWhatsApp(whatsapp, dic.virtuales.mensaje)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`mt-7 gap-2.5 ${botonPrincipal}`}
-            >
-              <LogoRed red="whatsapp" className="size-5" />
-              {dic.virtuales.coordinar}
-            </a>
-          </div>
-        </div>
-      </section>
+      <div className="grid gap-1.5 md:min-h-[26rem] md:grid-cols-[47fr_53fr]">
+        {[
+          { id: "clases-personalizadas", ...dic.personalizadas },
+          { id: "clases-virtuales", ...dic.virtuales },
+        ].map(({ id, titulo, texto, coordinar, mensaje }) => (
+          <section key={id} id={id} aria-labelledby={`t-${id}`} className="scroll-mt-[4.4rem] grid place-items-center bg-salvia px-4 py-14 text-center sm:px-10 xl:px-6">
+            <div>
+              <Titulo id={`t-${id}`}>{titulo}</Titulo>
+              <p className={`mx-auto mt-4 max-w-[36rem] text-balance min-[1440px]:max-w-[42rem] min-[1700px]:max-w-none min-[1700px]:whitespace-pre-line ${FRASE}`}>{texto}</p>
+              <a
+                href={enlaceWhatsApp(whatsapp, mensaje)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${coordinar}: ${titulo}`}
+                className={`mt-7 gap-2.5 ${botonPrincipal}`}
+              >
+                <LogoRed red="whatsapp" className="size-5" />
+                {coordinar}
+              </a>
+            </div>
+          </section>
+        ))}
+      </div>
 
       <section aria-labelledby="t-instagram" className="bg-hilo px-4 py-14 sm:px-6">
         <div className="mx-auto max-w-6xl">

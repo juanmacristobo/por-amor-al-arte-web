@@ -119,9 +119,15 @@
       "zona_terrada": "the Terrada 2500 area"
     }
   },
+  "personalizadas": {
+    "titulo": "Personalized classes",
+    "texto": "You’ll find all the details about\npersonalized classes here very soon.",
+    "coordinar": "Arrange it on WhatsApp",
+    "mensaje": "Hi María Silvina, I'd like to ask about personalized classes."
+  },
   "virtuales": {
     "titulo": "Online classes",
-    "texto": "We meet online for one hour a week to learn crochet or knitting from scratch, or to work on your own projects together.",
+    "texto": "We meet online for one hour a week to learn crochet or knitting from scratch,\nor to work on your own projects together.",
     "coordinar": "Arrange it on WhatsApp",
     "mensaje": "Hi María Silvina, I'd like to arrange an online class."
   },
