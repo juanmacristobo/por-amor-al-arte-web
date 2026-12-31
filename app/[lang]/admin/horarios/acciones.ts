@@ -6,30 +6,39 @@ import { eq, not } from "drizzle-orm";
 import { horarios } from "@/db/esquema";
 import { exigirAdmin, SinPermiso } from "@/lib/admin";
 import { getDB } from "@/lib/db";
-import { DIAS, LUGARES, type Dia, type Lugar } from "@/lib/horarios";
+import { DIAS, LUGARES, minutos, type Dia, type Lugar } from "@/lib/horarios";
 import { esIdioma } from "@/lib/idiomas";
 
 export type EstadoHorario = { ok: boolean; mensaje: string } | null;
 
-type DatosHorario = { dia: Dia; hora: string; lugar: Lugar; hayCupo: boolean; nota: string | null };
+type DatosHorario = { dia: Dia; hora: string; horaFin: string; lugar: Lugar; hayCupo: boolean; nota: string | null };
+
+// "09:30" -> "9:30". Devuelve null si no es una hora.
+function leerHora(valor: FormDataEntryValue | null): string | null {
+  const coincide = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(valor ?? "").trim());
+  return coincide && `${Number(coincide[1])}:${coincide[2]}`;
+}
 
 // Revisa lo que llega del formulario. Nunca confiar en el navegador:
 // los valores se validan acá, en el servidor.
 function leerFormulario(datos: FormData): DatosHorario | string {
   const dia = String(datos.get("dia") ?? "");
   const lugar = String(datos.get("lugar") ?? "");
-  const hora = String(datos.get("hora") ?? "").trim();
+  const hora = leerHora(datos.get("hora"));
+  const horaFin = leerHora(datos.get("horaFin"));
   const nota = String(datos.get("nota") ?? "").trim().slice(0, 300);
 
   if (!DIAS.includes(dia as Dia)) return "Elegí el día.";
   if (!LUGARES.includes(lugar as Lugar)) return "Elegí el lugar.";
-  const coincide = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(hora);
-  if (!coincide) return "Escribí la hora, por ejemplo 14:00.";
+  if (!hora) return "Escribí a qué hora empieza, por ejemplo 14:00.";
+  if (!horaFin) return "Escribí a qué hora termina, por ejemplo 18:00.";
+  if (minutos(horaFin) <= minutos(hora)) return "La hora en que termina tiene que ser después de la hora en que empieza.";
 
   return {
     dia: dia as Dia,
     lugar: lugar as Lugar,
-    hora: `${Number(coincide[1])}:${coincide[2]}`, // "09:30" -> "9:30"
+    hora,
+    horaFin,
     hayCupo: datos.get("hayCupo") === "on",
     nota: nota || null,
   };

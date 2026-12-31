@@ -9,12 +9,13 @@ export type Dia = (typeof DIAS)[number];
 export type Lugar = (typeof LUGARES)[number];
 export type Horario = typeof horarios.$inferSelect;
 
+export function minutos(hora: string): number {
+  const [h, m] = hora.split(":").map(Number);
+  return h * 60 + (m || 0);
+}
+
 // Ordena de lunes a sábado y, dentro del día, por hora ("9:30" antes que "14:00").
 function ordenar(lista: Horario[]): Horario[] {
-  const minutos = (hora: string) => {
-    const [h, m] = hora.split(":").map(Number);
-    return h * 60 + (m || 0);
-  };
   return [...lista].sort((a, b) => DIAS.indexOf(a.dia) - DIAS.indexOf(b.dia) || minutos(a.hora) - minutos(b.hora));
 }
 

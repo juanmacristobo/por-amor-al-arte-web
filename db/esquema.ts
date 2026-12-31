@@ -178,6 +178,7 @@ export const horarios = sqliteTable("horarios", {
   lugar: text("lugar", { enum: ["oveja_reina", "zona_terrada"] }).notNull(),
   dia: text("dia", { enum: ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado"] }).notNull(),
   hora: text("hora").notNull(), // "14:00"
+  horaFin: text("hora_fin"), // "18:00". Obligatoria en el panel; vacía solo en los horarios cargados antes de que existiera.
   hayCupo: integer("hay_cupo", { mode: "boolean" }).notNull().default(true),
   nota: text("nota"),
   activo: integer("activo", { mode: "boolean" }).notNull().default(true),

@@ -1,0 +1,1 @@
+ALTER TABLE `horarios` ADD `hora_fin` text;

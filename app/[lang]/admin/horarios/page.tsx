@@ -31,7 +31,8 @@ export default async function PaginaHorarios() {
         ) : (
           <ul className="mt-5 space-y-1.5">
             {lista.map((h) => {
-              const descripcion = `${NOMBRE_DIA[h.dia].toLowerCase()} ${h.hora}`;
+              const horas = h.horaFin ? `de ${h.hora} a ${h.horaFin}` : h.hora;
+              const descripcion = `${NOMBRE_DIA[h.dia].toLowerCase()} ${horas}`;
               return (
                 <li
                   key={h.id}
@@ -40,7 +41,7 @@ export default async function PaginaHorarios() {
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-xl leading-snug font-bold">
-                        {NOMBRE_DIA[h.dia]} {h.hora}
+                        {NOMBRE_DIA[h.dia]} {horas}
                       </p>
                       <p className={ayuda}>{NOMBRE_LUGAR[h.lugar]}</p>
                     </div>
@@ -59,6 +60,7 @@ export default async function PaginaHorarios() {
                       </button>
                     </form>
                   </div>
+                  {!h.horaFin && <p className="mt-1 font-semibold">Falta a qué hora termina: tocá «Editar».</p>}
                   {!h.activo && <p className="mt-1 font-semibold">Oculto: no se ve en el sitio.</p>}
                   {h.nota && <p className={`mt-1 ${ayuda}`}>Nota: {h.nota}</p>}
 

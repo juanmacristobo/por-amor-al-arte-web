@@ -111,6 +111,7 @@
     },
     "mensajeClase": "Hola María Silvina, quiero consultar por la clase del {dia} a las {hora} en {lugar}.",
     "mensajeClaseOveja": "Hola, quiero consultar por la clase de tejido de María Silvina del {dia} a las {hora} en {lugar}.",
+    "deHasta": "de {hora} a {fin}",
     "consultarClase": "Consultar",
     "sinHorarios": "Por ahora no hay horarios publicados. Escribime por WhatsApp y te cuento cuándo arranca el próximo grupo.",
     "lugaresMensaje": {

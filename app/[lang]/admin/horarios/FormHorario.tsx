@@ -5,7 +5,7 @@ import { crearHorario, editarHorario, type EstadoHorario } from "./acciones";
 import { botonPrincipal, campo, opcion } from "../estilos";
 import { NOMBRE_DIA, NOMBRE_LUGAR } from "./textos";
 
-type Valores = { id: number; dia: string; hora: string; lugar: string; hayCupo: boolean; nota: string | null };
+type Valores = { id: number; dia: string; hora: string; horaFin: string | null; lugar: string; hayCupo: boolean; nota: string | null };
 
 // Sirve para agregar (sin `horario`) y para editar (con `horario`).
 export function FormHorario({ horario, idioma }: { horario?: Valores; idioma: string }) {
@@ -25,7 +25,7 @@ export function FormHorario({ horario, idioma }: { horario?: Valores; idioma: st
       {horario && <input type="hidden" name="id" value={horario.id} />}
       <input type="hidden" name="idioma" value={idioma} />
 
-      <div>
+      <div className="col-span-2">
         <label htmlFor="dia" className="block font-medium">
           Día
         </label>
@@ -43,7 +43,7 @@ export function FormHorario({ horario, idioma }: { horario?: Valores; idioma: st
 
       <div>
         <label htmlFor="hora" className="block font-medium">
-          Hora
+          Empieza
         </label>
         <input
           id="hora"
@@ -51,7 +51,22 @@ export function FormHorario({ horario, idioma }: { horario?: Valores; idioma: st
           type="time"
           required
           step={300}
-          defaultValue={horario ? horario.hora.padStart(5, "0") : ""}
+          defaultValue={horario?.hora.padStart(5, "0") ?? ""}
+          className={campo}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="horaFin" className="block font-medium">
+          Termina
+        </label>
+        <input
+          id="horaFin"
+          name="horaFin"
+          type="time"
+          required
+          step={300}
+          defaultValue={horario?.horaFin?.padStart(5, "0") ?? ""}
           className={campo}
         />
       </div>

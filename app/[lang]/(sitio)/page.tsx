@@ -40,6 +40,7 @@ export default async function Inicio() {
 
   // "Hola María Silvina, quiero consultar por la clase del lunes a las 9:30 en la zona de Terrada 2500."
   // Las clases en Oveja Reina se consultan al WhatsApp de ese lugar, y el mensaje aclara de quién son.
+  const horasClase = (h: Horario) => (h.horaFin ? completar(dic.clases.deHasta, { hora: h.hora, fin: h.horaFin }) : h.hora);
   const enlaceClase = (h: Horario) => {
     const enOveja = h.lugar === "oveja_reina";
     const dia = dic.clases.dias[h.dia];
@@ -145,7 +146,7 @@ export default async function Inicio() {
                   >
                     <div>
                       <p className="text-xl font-medium">
-                        {dic.clases.dias[h.dia]} {h.hora}
+                        {dic.clases.dias[h.dia]} {horasClase(h)}
                       </p>
                       <p className="flex flex-wrap items-center gap-x-3">
                         {dic.clases.lugares[h.lugar]}
@@ -163,7 +164,7 @@ export default async function Inicio() {
                       href={enlaceClase(h)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${dic.clases.consultarClase}: ${dic.clases.dias[h.dia]} ${h.hora}, ${dic.clases.lugares[h.lugar]}`}
+                      aria-label={`${dic.clases.consultarClase}: ${dic.clases.dias[h.dia]} ${horasClase(h)}, ${dic.clases.lugares[h.lugar]}`}
                       className="inline-flex min-h-11 items-center rounded-full px-3 font-medium underline decoration-rosa decoration-2 underline-offset-4 hover:bg-musgo"
                     >
                       {dic.clases.consultarClase}
