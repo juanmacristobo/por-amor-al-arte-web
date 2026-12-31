@@ -86,7 +86,7 @@ Los verdes van en las letras; los rosados y arenas, en los fondos. Cuarzo y oliv
 
 ### Tipografía
 
-- **Oooh Baby** (manuscrita de trazo fino, parecida a la de sus placas) para los títulos grandes del sitio público: clase `letra`. Nunca en formularios, precios, datos bancarios ni textos legales.
+- **Sacramento** (manuscrita de trazo fino y continuo, elegida por Juanma el 2026-12-30; antes era Oooh Baby) para los títulos grandes del sitio público: clase `letra`. Nunca en formularios, precios, datos bancarios ni textos legales.
 - **Alegreya** para todo lo demás, también en el panel (a 18 px, con los números a la misma altura).
 - En el panel, la manuscrita va solo en los títulos de cada pantalla y en los números del Inicio.
 

@@ -73,7 +73,7 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
       <div className="mx-auto flex max-w-[90rem] items-center gap-2 px-4 py-2 sm:px-6">
         <Link href={`/${idioma}`} aria-label={t.inicio} className="mr-auto flex min-w-0 items-center gap-2 rounded-full sm:gap-2.5">
           <Image src="/marca/logo-chico.webp" alt="" width={56} height={56} priority className="size-11 shrink-0 rounded-full sm:size-14" />
-          <span className="letra pr-1 text-[clamp(1.1rem,5.8vw,1.65rem)] whitespace-nowrap sm:text-4xl lg:max-xl:text-3xl">{dic.sitio.titulo}</span>
+          <span className="letra pr-1 text-[min(5.2vw,1.65rem)] whitespace-nowrap max-[359px]:hidden sm:text-4xl lg:max-xl:text-3xl">{dic.sitio.titulo}</span>
         </Link>
 
         <nav aria-label={t.menu} className="hidden text-base tracking-wide uppercase lg:block">

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Alegreya, Oooh_Baby } from "next/font/google";
+import { Alegreya, Sacramento } from "next/font/google";
 import { IDIOMAS } from "@/lib/idiomas";
 import { ClerkEnElPanel } from "./componentes/Sesion";
 import { getDiccionario, idiomaActual } from "./diccionarios";
@@ -8,15 +8,15 @@ import "../globals.css";
 // Layout raíz: solo <html>, <body> y, en el panel, Clerk. El sitio público y el panel
 // tienen cada uno su propio layout: app/[lang]/(sitio) y app/[lang]/admin.
 
-// Alegreya para leer y Oooh Baby (la manuscrita, parecida a la de sus placas de Instagram) para
-// los títulos: clase `letra` en globals.css. Queda abierto cambiarlas más adelante.
+// Alegreya para leer y Sacramento (la manuscrita que eligió Juanma) para los títulos: clase
+// `letra` en globals.css. Queda abierto cambiarlas más adelante.
 const alegreya = Alegreya({
   subsets: ["latin"],
   variable: "--fuente-alegreya",
   display: "swap",
 });
 
-const letra = Oooh_Baby({
+const letra = Sacramento({
   weight: "400",
   subsets: ["latin"],
   variable: "--fuente-letra",
