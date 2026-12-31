@@ -69,7 +69,7 @@ export const es: TextosLegales = {
         titulo: "1. Datos y finalidad",
         parrafos: [
           "Los datos personales que se recolectan en este sitio (el «Sitio») integran una base de datos a cargo de la persona identificada en «Responsable de los datos». Son los datos de la cuenta, de las compras y de su uso y de las solicitudes de arrepentimiento, y los datos técnicos de la conexión.",
-          "Se utilizan únicamente para gestionar la cuenta, los pagos, el acceso a los productos, las devoluciones y los reclamos. El Sitio no solicita ni almacena datos de tarjetas ni claves bancarias.",
+          "Se utilizan únicamente para gestionar la cuenta, los pagos, el acceso a los productos, las devoluciones y los reclamos, y para obtener estadísticas de visitas que no identifican a las personas. El Sitio no solicita ni almacena datos de tarjetas ni claves bancarias.",
         ],
       },
       {

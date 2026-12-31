@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { leerAjustes } from "@/lib/ajustes";
 import { completar } from "@/lib/formato";
-import { TEXTOS_LEGALES, FECHA_LEGALES, LEYENDA_AAIP } from "@/lib/legales";
+import { TEXTOS_LEGALES, FECHA_PRIVACIDAD, LEYENDA_AAIP } from "@/lib/legales";
 import { DocumentoLegal } from "../../componentes/DocumentoLegal";
 import { getDiccionario, idiomaActual } from "../../diccionarios";
 
@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PaginaPrivacidad() {
   const idioma = await idiomaActual();
   const t = (await getDiccionario()).legales;
-  const fecha = new Intl.DateTimeFormat(idioma, { dateStyle: "long", timeZone: "UTC" }).format(new Date(FECHA_LEGALES));
+  const fecha = new Intl.DateTimeFormat(idioma, { dateStyle: "long", timeZone: "UTC" }).format(new Date(FECHA_PRIVACIDAD));
 
   return (
     <DocumentoLegal

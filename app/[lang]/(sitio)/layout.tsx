@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { auth } from "@clerk/nextjs/server";
 import { leerAjustes } from "@/lib/ajustes";
 import { getDiccionario, idiomaActual } from "../diccionarios";
@@ -23,6 +24,13 @@ export default async function LayoutSitio({ children }: { children: React.ReactN
         <Pie idioma={idioma} dic={dic} />
         <BotonWhatsApp numero={whatsapp} etiqueta={dic.whatsapp.etiqueta} mensaje={dic.whatsapp.mensaje} />
       </div>
+      {/* Cloudflare Web Analytics: cuenta visitas, sin cookies. Solo mide la dirección cargada en Cloudflare
+          (hoy poramoralarte.pages.dev). El token no es secreto: viaja en la página. */}
+      <Script
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token":"8f9523318c8349208a55265911b5b5e4"}'
+      />
     </ProveedorEntrar>
   );
 }

@@ -68,7 +68,7 @@ export const it: TextosLegales = {
         titulo: "1. Dati e finalità",
         parrafos: [
           "I dati personali raccolti su questo sito (il «Sito») fanno parte di una banca dati sotto la responsabilità della persona identificata in «Titolare del trattamento». Si tratta dei dati dell'account, degli acquisti e del loro utilizzo, delle richieste di recesso e dei dati tecnici della connessione.",
-          "Sono utilizzati unicamente per gestire l'account, i pagamenti, l'accesso ai prodotti, i rimborsi e i reclami. Il Sito non richiede né conserva dati di carte né password bancarie.",
+          "Sono utilizzati unicamente per gestire l'account, i pagamenti, l'accesso ai prodotti, i rimborsi e i reclami, e per ottenere statistiche sulle visite che non identificano le persone. Il Sito non richiede né conserva dati di carte né password bancarie.",
         ],
       },
       {

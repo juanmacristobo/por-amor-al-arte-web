@@ -193,7 +193,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
   - `lib/resend.ts` (API con `fetch`), `lib/emails.ts` (plantilla y aviso de compra). Migración `0003_emails_y_novedades`.
   - Un solo email de compra: sale cuando la admin confirma el pago, en el idioma en el que compró (`compras.idioma`). Si falla, la compra queda aprobada igual y el error va a los logs. PayPal (Etapa 11) usa el mismo.
   - Pendiente al conectar el dominio: cambiar `SITIO_URL` en `lib/config.ts`, agregar el dominio en `wrangler.jsonc` y hacer que `puente/` redirija al dominio nuevo (el código está comentado ahí).
-  - Para medir visitas más adelante: Cloudflare Web Analytics (gratis, sin cookies). Al sumarlo, revisar la política de privacidad.
+  - Visitas: Cloudflare Web Analytics (gratis, sin cookies), con el código en `app/[lang]/(sitio)/layout.tsx`. Mide solo `poramoralarte.pages.dev`. Al conectar el dominio, agregarlo como sitio nuevo en Web Analytics y cambiar el token.
 
 ### Etapa 10: Instagram
 - Conectar la cuenta con la app de Meta, guardar el token y refrescar los posteos con Cron, y avisar por email si falla.

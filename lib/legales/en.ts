@@ -68,7 +68,7 @@ export const en: TextosLegales = {
         titulo: "1. Data and purpose",
         parrafos: [
           "The personal data collected on this site (the “Site”) form part of a database under the responsibility of the person identified under “Data controller”. They consist of data on the account, on purchases and their use and on cancellation requests, and technical connection data.",
-          "They are used solely to manage the account, payments, access to products, refunds and complaints. The Site does not request or store card details or bank passwords.",
+          "They are used solely to manage the account, payments, access to products, refunds and complaints, and to obtain visit statistics that do not identify individuals. The Site does not request or store card details or bank passwords.",
         ],
       },
       {
