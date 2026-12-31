@@ -104,9 +104,9 @@ Bloques de color lisos, de lado a lado, separados por una línea blanca finita. 
 4. Beneficios de tejer (rosa liso).
 5. Tres cuadrados en fila: clases personalizadas (salvia), un dibujo hasta que Juanma pase la foto, y clases virtuales (salvia). Las dos se coordinan por WhatsApp.
 6. Instagram: últimos 8 posteos, en carrusel (uno al frente y dos a cada lado, cada vez más atrás). Usa la librería Embla (`embla-carousel-react`), aprobada por Juanma.
-7. Patrones. 8. Cursos grabados.
-9. Cómo comprar, sobre las rayas del logo. 10. Preguntas frecuentes, hasta el borde derecho.
-11. Pie con las redes, los links legales y la ciudad.
+7. Patrones y Cursos: una sola sección que avisa que muy pronto habrá novedades; el menú lleva ahí. Reemplaza a las dos secciones con tarjetas, ocultas el 2026-12-31 (están en el commit `2f97861`). Los catálogos `/patrones` y `/cursos` siguen andando, pero la portada y el menú no los enlazan.
+8. Cómo comprar, sobre las rayas del logo. 9. Preguntas frecuentes, hasta el borde derecho.
+10. Pie con las redes, los links legales y la ciudad.
 
 ### Principios
 
@@ -233,5 +233,6 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 Lista que va armando Juanma; se tacha cuando llega.
 - [x] **Foto de ella** en buena calidad, para "Soy Silvina" (llegó el 2026-12-22: `public/fotos/silvina.webp`).
 - [ ] **Foto para el medio de "Clases personalizadas" y "Clases virtuales"** (hoy hay un dibujo de una compu con un ovillo).
+- [ ] **Reabrir "Patrones y Cursos"** (hoy dice que muy pronto habrá novedades) y decidir cómo llega la clienta a los catálogos.
 - [ ] **Fotos de sus tejidos** en buena calidad, los originales del teléfono (las de Instagram llegan a 640 px).
 - [ ] **Datos bancarios para recibir transferencias:** alias, titular y, si quiere, CBU. Los carga ella en Panel → Ajustes.

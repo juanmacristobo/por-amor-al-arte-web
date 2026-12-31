@@ -3,19 +3,15 @@ import Link from "next/link";
 import { INSTAGRAM_URL, WHATSAPP_OVEJA_REINA, enlaceWhatsApp } from "@/lib/config";
 import { leerAjustes } from "@/lib/ajustes";
 import { POSTEOS_DEMO } from "@/lib/contenido-demo";
-import { listarCursosPublicos } from "@/lib/cursos";
 import { getDB } from "@/lib/db";
 import { posteosGuardados, urlFoto } from "@/lib/instagram";
 import { completar } from "@/lib/formato";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
-import { listarPatronesPublicos } from "@/lib/patrones";
 import { getDiccionario, idiomaActual } from "../diccionarios";
-import { BolsaConOvillo, FlorCrochet, LogoRed, Ovillo, OvilloPregunta, PantallaConOvillo } from "../componentes/iconos";
+import { AvisoTejido, BolsaConOvillo, FlorCrochet, LogoRed, Ovillo, OvilloPregunta, PantallaConOvillo } from "../componentes/iconos";
 import { Ondas } from "../componentes/Ondas";
-import { botonPrincipal, botonSecundario } from "../componentes/PantallaAviso";
+import { botonPrincipal } from "../componentes/PantallaAviso";
 import { Carrusel } from "../componentes/Carrusel";
-import { TarjetaPatron } from "../componentes/TarjetaPatron";
-import { TarjetaCurso } from "../componentes/TarjetaCurso";
 
 // Las frases grandes de la portada, "Sobre mí", las clases y los beneficios, siempre iguales entre sí.
 const FRASE = "text-2xl leading-snug min-[1440px]:text-[min(1.7vw,1.75rem)]";
@@ -25,11 +21,9 @@ export default async function Inicio() {
   const idioma = await idiomaActual();
   const dic = await getDiccionario();
   // Las consultas salen juntas: una detrás de otra, la página tardaba la suma de todas.
-  const [{ whatsapp }, horarios, patrones, cursos, guardados] = await Promise.all([
+  const [{ whatsapp }, horarios, guardados] = await Promise.all([
     leerAjustes(),
     leerHorariosPublicos(),
-    listarPatronesPublicos(idioma, 4),
-    listarCursosPublicos(idioma, 4),
     getDB().then(posteosGuardados),
   ]);
   // Los últimos posteos, o los fijos si la cuenta todavía no está conectada.
@@ -254,7 +248,7 @@ export default async function Inicio() {
             }))}
           />
           <p className="mt-8 text-center">
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`${botonSecundario} gap-2.5`}>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`gap-2.5 ${botonPrincipal}`}>
               <LogoRed red="instagram" className="size-5" />
               {dic.instagram.seguir}
             </a>
@@ -262,53 +256,11 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section id="patrones" aria-labelledby="t-patrones" className="scroll-mt-[4.4rem] bg-lino px-4 py-14 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <Encabezado id="t-patrones" titulo={dic.patrones.titulo} bajada={dic.patrones.bajada} />
-          {patrones.length === 0 ? (
-            <p className="mt-6 text-center">{dic.patrones.vacio}</p>
-          ) : (
-            <>
-              {/* Con pocos patrones quedan centrados, en vez de dejar un hueco a la derecha. */}
-              <ul className="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-6">
-                {patrones.map((p) => (
-                  <li key={p.id} className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]">
-                    <TarjetaPatron patron={p} idioma={idioma} dic={dic} />
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-10 text-center">
-                <Link href={`/${idioma}/patrones`} className={botonSecundario}>
-                  {dic.patrones.verTodos}
-                </Link>
-              </p>
-            </>
-          )}
-        </div>
-      </section>
-
-      <section id="cursos" aria-labelledby="t-cursos" className="scroll-mt-[4.4rem] bg-hilo px-4 py-14 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <Encabezado id="t-cursos" titulo={dic.cursos.titulo} bajada={dic.cursos.bajada} />
-          {cursos.length === 0 ? (
-            <p className="mt-6 text-center">{dic.cursos.vacio}</p>
-          ) : (
-            <>
-              <ul className="mt-10 flex flex-wrap justify-center gap-10 lg:gap-12">
-                {cursos.map((c) => (
-                  <li key={c.id} className="w-full lg:w-[calc(50%-1.5rem)]">
-                    <TarjetaCurso curso={c} idioma={idioma} dic={dic} />
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-10 text-center">
-                <Link href={`/${idioma}/cursos`} className={botonSecundario}>
-                  {dic.cursos.verTodos}
-                </Link>
-              </p>
-            </>
-          )}
-        </div>
+      <section id="patrones-y-cursos" aria-labelledby="t-patrones-y-cursos" className="scroll-mt-[4.4rem] bg-lino px-4 py-14 text-center sm:px-6">
+        <Titulo id="t-patrones-y-cursos">{dic.patronesYCursos.titulo}</Titulo>
+        <AvisoTejido className="mx-auto my-4 w-24" />
+        <p className={`text-balance ${FRASE}`}>{dic.patronesYCursos.texto}</p>
+        <p className={`text-balance ${FRASE}`}>{dic.patronesYCursos.novedades}</p>
       </section>
 
       <section id="como-comprar" aria-labelledby="t-como-comprar" className="scroll-mt-[4.4rem] rayas px-4 py-10 sm:px-6">
@@ -323,8 +275,8 @@ export default async function Inicio() {
           <ol className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             {dic.comoComprar.pasos.map((paso, i) => (
               <li key={paso.titulo}>
-                <h3 className="flex items-baseline gap-2 text-2xl font-medium">
-                  <span className="letra text-4xl">{i + 1}</span>
+                <h3 className="letra flex items-baseline gap-2 text-2xl">
+                  <span className="text-4xl">{i + 1}</span>
                   {paso.titulo}
                 </h3>
                 <p className="mt-1 text-pretty">{paso.texto}</p>
@@ -389,14 +341,5 @@ function Titulo({ id, className = "", children }: { id: string; className?: stri
     <h2 id={id} className={`letra text-5xl text-balance sm:text-6xl ${className}`}>
       {children}
     </h2>
-  );
-}
-
-function Encabezado({ id, titulo, bajada }: { id: string; titulo: string; bajada: string }) {
-  return (
-    <div className="mx-auto max-w-[40rem] text-center">
-      <Titulo id={id}>{titulo}</Titulo>
-      <p className="mt-3 text-pretty">{bajada}</p>
-    </div>
   );
 }

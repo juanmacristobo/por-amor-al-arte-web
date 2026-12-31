@@ -66,6 +66,18 @@ export function OvilloPregunta({ className }: { className?: string }) {
   );
 }
 
+/** Un cartel de aviso hecho con una hebra; el signo es una aguja de crochet y un ovillo: "Patrones y Cursos". */
+export function AvisoTejido({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 72 64" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M54 56H11c-4.500 0-7-4.500-4.800-8.300L27.500 9.500c2-3.600 7-3.600 9 0L57.800 47.700c2 3.700-.3 8.300-3.800 8.300 5 0 6.500 4.500 10 4.500s5.500-4 3-6-6 1-4 3.500" />
+      <path d="M30.500 38.500V22.500c0-4.500 6-4.500 6-.8 0 1.900-1.500 2.800-3 2.600v14.200a1.500 1.500 0 0 1-3 0z" />
+      <circle cx="32" cy="47.500" r="4.500" />
+      <path d="M28.300 45.500c3 0 5.700 2 6.500 5M31 43.200c2.800.5 5 2.300 5.400 4.800" />
+    </svg>
+  );
+}
+
 /** Una compu con un ovillo en la pantalla: "Clases virtuales", hasta que esté la foto. */
 export function PantallaConOvillo({ className }: { className?: string }) {
   return (

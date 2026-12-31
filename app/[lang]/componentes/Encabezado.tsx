@@ -15,8 +15,7 @@ type Props = { idioma: Idioma; dic: Diccionario; conSesion: boolean };
 // las secciones van en el menú, porque al lado del nombre no entran.
 export function Encabezado({ idioma, dic, conSesion }: Props) {
   const t = dic.nav;
-  const patrones = { href: `/${idioma}/patrones`, texto: t.patrones };
-  const cursos = { href: `/${idioma}/cursos`, texto: t.cursos };
+  const patronesYCursos = { href: `/${idioma}#patrones-y-cursos`, texto: t.patronesYCursos };
   const presenciales = `/${idioma}#clases`;
   const virtuales = `/${idioma}#clases-virtuales`;
   // Lo que en PC va adentro de "Más".
@@ -88,7 +87,7 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
                 enMenu,
               ),
             )}
-            {desplegable(t.patronesYCursos, items([patrones, cursos], enMenu))}
+            {items([patronesYCursos], enPC)}
             {desplegable(
               t.mas,
               <>
@@ -131,8 +130,7 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
                 [
                   { href: presenciales, texto: dic.clases.titulo },
                   { href: virtuales, texto: dic.virtuales.titulo },
-                  patrones,
-                  cursos,
+                  patronesYCursos,
                   ...resto,
                 ],
                 enMenu,
