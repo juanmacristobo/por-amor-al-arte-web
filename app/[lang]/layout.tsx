@@ -24,6 +24,9 @@ const letra = Sacramento({
   display: "swap",
 });
 
+// Para marcar cambios sobre la página y pasárselos al agente. Solo con `npm run dev`: no se publica.
+const Agentation = process.env.NODE_ENV === "development" ? (await import("agentation")).Agentation : null;
+
 export async function generateStaticParams() {
   return IDIOMAS.map((lang) => ({ lang }));
 }
@@ -46,6 +49,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html lang={idioma} className={`${alegreya.variable} ${letra.variable}`}>
       <body className="min-h-dvh antialiased">
         <ClerkEnElPanel>{children}</ClerkEnElPanel>
+        {Agentation && <Agentation />}
       </body>
     </html>
   );

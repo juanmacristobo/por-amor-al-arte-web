@@ -37,7 +37,7 @@ Este archivo es la fuente de verdad para cualquier agente (Claude Code, Antigrav
 
 ## Comandos
 
-- `npm run dev`: desarrollo local (D1 y demás recursos de Cloudflare simulados en `.wrangler/`).
+- `npm run dev`: desarrollo local (D1 y demás recursos de Cloudflare simulados en `.wrangler/`). Muestra la barra de Agentation para marcar cambios sobre la página.
 - `npm run lint`, `npx tsc --noEmit`, `npm run build`: verificación, en ese orden.
 - `npm run preview`: arma el Worker y lo corre en local con el motor de Cloudflare (workerd). Es la prueba más fiel antes de publicar.
 - `npm run deploy`: publica en Cloudflare desde tu compu. No hace falta en el día a día: cada push a `main` lo publica solo (Workers Builds, configurado en el panel de Cloudflare). La clave pública de Clerk está como variable de build y la secreta como secreto del Worker.
