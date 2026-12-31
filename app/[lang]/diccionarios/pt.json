@@ -109,8 +109,16 @@
       "viernes": "Sexta-feira",
       "sabado": "Sábado"
     },
-    "mensajeClase": "Olá, María Silvina! Gostaria de informações sobre a aula de {dia}, às {hora}, {lugar}.",
-    "mensajeClaseOveja": "Olá! Gostaria de informações sobre a aula de crochê e tricô da María Silvina de {dia}, às {hora}, {lugar}.",
+    "diasMensaje": {
+      "lunes": "às segundas-feiras",
+      "martes": "às terças-feiras",
+      "miercoles": "às quartas-feiras",
+      "jueves": "às quintas-feiras",
+      "viernes": "às sextas-feiras",
+      "sabado": "aos sábados"
+    },
+    "mensajeClase": "Olá, Silvina! Gostaria de informações sobre as aulas {dia}, às {hora}, {lugar}.",
+    "mensajeClaseOveja": "Olá! Gostaria de informações sobre as aulas de crochê e tricô com a Silvina {dia}, às {hora}, {lugar}.",
     "deHasta": "das {hora} às {fin}",
     "consultarClase": "Perguntar",
     "sinHorarios": "No momento não há horários publicados. Me escreva pelo WhatsApp e eu conto quando começa o próximo grupo.",

@@ -109,14 +109,22 @@
       "viernes": "Viernes",
       "sabado": "Sábado"
     },
-    "mensajeClase": "Hola María Silvina, quiero consultar por la clase del {dia} a las {hora} en {lugar}.",
-    "mensajeClaseOveja": "Hola, quiero consultar por la clase de tejido de María Silvina del {dia} a las {hora} en {lugar}.",
+    "diasMensaje": {
+      "lunes": "lunes",
+      "martes": "martes",
+      "miercoles": "miércoles",
+      "jueves": "jueves",
+      "viernes": "viernes",
+      "sabado": "sábados"
+    },
+    "mensajeClase": "Hola, Silvina! Quiero consultar por las clases de los {dia} a las {hora} en {lugar}.",
+    "mensajeClaseOveja": "Hola! Quiero consultar por las clases de tejido con Silvina de los {dia} a las {hora} en {lugar}.",
     "deHasta": "de {hora} a {fin}",
     "consultarClase": "Consultar",
     "sinHorarios": "Por ahora no hay horarios publicados. Escribime por WhatsApp y te cuento cuándo arranca el próximo grupo.",
     "lugaresMensaje": {
       "oveja_reina": "Oveja Reina",
-      "zona_terrada": "la zona de Terrada 2500"
+      "zona_terrada": "zona Terrada 2500"
     }
   },
   "personalizadas": {

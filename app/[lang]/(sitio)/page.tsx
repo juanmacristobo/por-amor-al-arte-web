@@ -10,7 +10,7 @@ import { completar } from "@/lib/formato";
 import { leerHorariosPublicos, type Horario } from "@/lib/horarios";
 import { listarPatronesPublicos } from "@/lib/patrones";
 import { getDiccionario, idiomaActual } from "../diccionarios";
-import { BolsaConOvillo, LogoRed, Ovillo, OvilloPregunta } from "../componentes/iconos";
+import { BolsaConOvillo, LogoRed, Ovillo, OvilloPregunta, PantallaConOvillo } from "../componentes/iconos";
 import { Ondas } from "../componentes/Ondas";
 import { botonPrincipal, botonSecundario } from "../componentes/PantallaAviso";
 import { Carrusel } from "../componentes/Carrusel";
@@ -38,14 +38,13 @@ export default async function Inicio() {
       ? guardados.map((p) => ({ url: p.url, foto: urlFoto(p.id), alt: p.texto }))
       : POSTEOS_DEMO.map((p) => ({ url: p.url, foto: p.foto, alt: p.alt[idioma] }));
 
-  // "Hola María Silvina, quiero consultar por la clase del lunes a las 9:30 en la zona de Terrada 2500."
+  // "Hola, Silvina! Quiero consultar por las clases de los lunes a las 9:30 en zona Terrada 2500."
   // Las clases en Oveja Reina se consultan al WhatsApp de ese lugar, y el mensaje aclara de quién son.
   const horasClase = (h: Horario) => (h.horaFin ? completar(dic.clases.deHasta, { hora: h.hora, fin: h.horaFin }) : h.hora);
   const enlaceClase = (h: Horario) => {
     const enOveja = h.lugar === "oveja_reina";
-    const dia = dic.clases.dias[h.dia];
     const mensaje = completar(enOveja ? dic.clases.mensajeClaseOveja : dic.clases.mensajeClase, {
-      dia: idioma === "en" ? dia : dia.toLocaleLowerCase(idioma),
+      dia: dic.clases.diasMensaje[h.dia],
       hora: h.hora,
       lugar: dic.clases.lugaresMensaje[h.lugar],
     });
@@ -124,8 +123,8 @@ export default async function Inicio() {
             className="object-cover object-[50%_65%]"
           />
         </div>
-        <div className="sobre-oscuro grid place-items-center bg-chenille px-4 py-14 text-hilo sm:px-10">
-          <div className="w-full text-center">
+        <div className="sobre-oscuro grid place-items-center bg-chenille px-4 py-14 text-hilo sm:px-10 xl:px-6">
+          <div className="@container w-full text-center">
             <Titulo id="t-clases">{dic.clases.titulo}</Titulo>
             {/* En el diccionario, una línea en blanco separa párrafos y un salto simple corta el renglón solo en PC. */}
             {dic.clases.bajada.split("\n\n").map((parrafo) => (
@@ -136,36 +135,36 @@ export default async function Inicio() {
             {horarios.length === 0 ? (
               <p className="mt-6 text-pretty">{dic.clases.sinHorarios}</p>
             ) : (
-              <ul className="mx-auto mt-6 max-w-[36rem] text-left">
+              <ul className="mx-auto mt-6 grid max-w-[36rem] grid-cols-[1fr_auto] gap-x-4 text-left @lg:grid-cols-[1fr_auto_auto] @[41rem]:max-w-[45rem] @[41rem]:grid-cols-[repeat(4,auto)] @[41rem]:justify-between">
                 {horarios.map((h, i) => (
                   <li
                     key={h.id}
                     className={
-                      "grid grid-cols-[1fr_auto] items-center gap-x-4 py-2.5" + (i > 0 ? " border-t border-hilo/35" : "")
+                      "col-span-full grid grid-cols-subgrid items-center py-2.5" + (i > 0 ? " border-t border-hilo/35" : "")
                     }
                   >
-                    <div>
+                    {/* Con lugar de sobra son cuatro columnas. Si no entran, la dirección va debajo del horario;
+                        y en el celular, además, "Hay lugar" queda arriba de "Consultar". */}
+                    <div className="row-span-2 @lg:row-span-1 @[41rem]:contents">
                       <p className="text-xl font-medium">
                         {dic.clases.dias[h.dia]} {horasClase(h)}
                       </p>
-                      <p className="flex flex-wrap items-center gap-x-3">
-                        {dic.clases.lugares[h.lugar]}
-                        <span
-                          className={
-                            "rounded-full px-2.5 text-base text-musgo text-shadow-none " +
-                            (h.hayCupo ? "bg-salvia" : "bg-arena")
-                          }
-                        >
-                          {h.hayCupo ? dic.clases.hayCupo : dic.clases.completo}
-                        </span>
-                      </p>
+                      <p className="text-balance">{dic.clases.lugares[h.lugar]}</p>
                     </div>
+                    <span
+                      className={
+                        "rounded-full px-2.5 text-center text-base text-musgo text-shadow-none " +
+                        (h.hayCupo ? "bg-salvia" : "bg-arena")
+                      }
+                    >
+                      {h.hayCupo ? dic.clases.hayCupo : dic.clases.completo}
+                    </span>
                     <a
                       href={enlaceClase(h)}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${dic.clases.consultarClase}: ${dic.clases.dias[h.dia]} ${horasClase(h)}, ${dic.clases.lugares[h.lugar]}`}
-                      className="inline-flex min-h-11 items-center rounded-full px-3 font-medium underline decoration-rosa decoration-2 underline-offset-4 hover:bg-musgo"
+                      className="col-start-2 inline-flex min-h-11 items-center justify-center rounded-full px-3 font-medium underline @lg:col-start-3 @[41rem]:col-start-4 decoration-rosa decoration-2 underline-offset-4 hover:bg-musgo"
                     >
                       {dic.clases.consultarClase}
                     </a>
@@ -203,15 +202,25 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <div className="grid gap-1.5 md:min-h-[26rem] md:grid-cols-[47fr_53fr]">
+      {/* Tres cuadrados iguales: personalizadas, la foto y virtuales. */}
+      <div className="grid gap-1.5 lg:grid-cols-3">
+        {/* Lugar de la foto, que Juanma va a pasar más adelante. Cuando llegue, va un <Image fill> como el de las clases presenciales. */}
+        <div className="order-2 grid aspect-[4/3] place-items-center bg-lino sm:max-lg:aspect-[16/9] lg:aspect-auto xl:aspect-square">
+          <PantallaConOvillo className="w-[min(60%,17rem)]" />
+        </div>
         {[
-          { id: "clases-personalizadas", ...dic.personalizadas },
-          { id: "clases-virtuales", ...dic.virtuales },
-        ].map(({ id, titulo, texto, coordinar, mensaje }) => (
-          <section key={id} id={id} aria-labelledby={`t-${id}`} className="scroll-mt-[4.4rem] grid place-items-center bg-salvia px-4 py-14 text-center sm:px-10 xl:px-6">
+          { id: "clases-personalizadas", orden: "order-1", ...dic.personalizadas },
+          { id: "clases-virtuales", orden: "order-3", ...dic.virtuales },
+        ].map(({ id, orden, titulo, texto, coordinar, mensaje }) => (
+          <section
+            key={id}
+            id={id}
+            aria-labelledby={`t-${id}`}
+            className={`${orden} scroll-mt-[4.4rem] grid place-items-center bg-salvia px-4 py-14 text-center sm:px-10 lg:px-6 lg:py-6 xl:aspect-square`}
+          >
             <div>
               <Titulo id={`t-${id}`}>{titulo}</Titulo>
-              <p className={`mx-auto mt-4 max-w-[36rem] text-balance min-[1440px]:max-w-[42rem] min-[1700px]:max-w-none min-[1700px]:whitespace-pre-line ${FRASE}`}>{texto}</p>
+              <p className={`mx-auto mt-4 max-w-[36rem] text-balance min-[1440px]:whitespace-pre-line ${FRASE}`}>{texto}</p>
               <a
                 href={enlaceWhatsApp(whatsapp, mensaje)}
                 target="_blank"

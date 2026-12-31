@@ -109,8 +109,16 @@
       "viernes": "Friday",
       "sabado": "Saturday"
     },
-    "mensajeClase": "Hi María Silvina, I'd like to ask about the {dia} class at {hora} at {lugar}.",
-    "mensajeClaseOveja": "Hi, I'd like to ask about María Silvina's crochet and knitting class on {dia} at {hora} at {lugar}.",
+    "diasMensaje": {
+      "lunes": "Mondays",
+      "martes": "Tuesdays",
+      "miercoles": "Wednesdays",
+      "jueves": "Thursdays",
+      "viernes": "Fridays",
+      "sabado": "Saturdays"
+    },
+    "mensajeClase": "Hi, Silvina! I'd like to ask about the classes on {dia} at {hora} in {lugar}.",
+    "mensajeClaseOveja": "Hi! I'd like to ask about Silvina's crochet and knitting classes on {dia} at {hora} at {lugar}.",
     "deHasta": "from {hora} to {fin}",
     "consultarClase": "Ask",
     "sinHorarios": "There are no classes scheduled right now. Message me on WhatsApp and I'll let you know when the next group starts.",
