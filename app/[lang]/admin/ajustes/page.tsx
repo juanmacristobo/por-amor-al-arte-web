@@ -28,7 +28,7 @@ export default async function PaginaAjustes() {
             falta={Boolean(instagram.error) || !instagram.conectado}
             abierto={Boolean(instagram.error)}
           >
-            <p className={ayuda}>El inicio del sitio muestra tus últimos 4 posteos. Se actualizan solos cada 6 horas.</p>
+            <p className={ayuda}>El inicio del sitio muestra tus últimos 8 posteos. Se actualizan solos cada 6 horas.</p>
             {instagram.conectado && (
               <p className="mt-3">
                 <span className="font-medium">Conectada: @{instagram.usuario}.</span>

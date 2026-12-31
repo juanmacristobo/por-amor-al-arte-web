@@ -12,21 +12,21 @@ export const POSTEOS_DEMO: PosteoDemo[] = [
   {
     url: "https://www.instagram.com/poramoralartebb/reel/DhECoe6SO1l/",
     foto: "/fotos/chal-calado.jpg",
-    alt: { es: "Chal calado color cobre", en: "Copper lace shawl", it: "Scialle traforato color rame" },
+    alt: { es: "Chal calado color cobre", en: "Copper lace shawl", pt: "Xale rendado cor de cobre" },
   },
   {
     url: "https://www.instagram.com/poramoralartebb/reel/DhBypjqS2bW/",
     foto: "/fotos/mitones-rosa.jpg",
-    alt: { es: "Mitones rosa", en: "Pink fingerless mitts", it: "Manicotti rosa" },
+    alt: { es: "Mitones rosa", en: "Pink fingerless mitts", pt: "Luvas sem dedos cor-de-rosa" },
   },
   {
     url: "https://www.instagram.com/poramoralartebb/reel/Dg-UktLxxIL/",
     foto: "/fotos/ovillo-y-mate.jpg",
-    alt: { es: "Tejido blanco con mate", en: "White crochet with mate", it: "Lavoro bianco con mate" },
+    alt: { es: "Tejido blanco con mate", en: "White crochet with mate", pt: "Crochê branco com chimarrão" },
   },
   {
     url: "https://www.instagram.com/poramoralartebb/p/DgtkdWZRL0M/",
     foto: "/fotos/pesebre-amigurumi.jpg",
-    alt: { es: "Pesebre amigurumi", en: "Amigurumi nativity", it: "Presepe amigurumi" },
+    alt: { es: "Pesebre amigurumi", en: "Amigurumi nativity", pt: "Presépio de amigurumi" },
   },
 ];

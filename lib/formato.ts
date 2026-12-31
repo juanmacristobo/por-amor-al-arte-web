@@ -1,6 +1,6 @@
 import type { Idioma } from "./idiomas";
 
-const LOCALES: Record<Idioma, string> = { es: "es-AR", en: "en-US", it: "it-IT" };
+const LOCALES: Record<Idioma, string> = { es: "es-AR", en: "en-US", pt: "pt-BR" };
 
 // "ARS 9.500" / "USD 10". Se muestra el código de moneda (y no "$") porque
 // el sitio tiene visitantes de varios países y "$" es ambiguo.

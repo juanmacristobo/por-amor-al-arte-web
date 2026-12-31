@@ -12,8 +12,8 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 |---|---|
 | Enfoque | Hecho a mano con Next.js: es también un proyecto personal de Juanma. |
 | Repo | `juanmacristobo/por-amor-al-arte-web`. El código viejo (tienda física con stock y envíos) quedó obsoleto y se borró; queda solo en el historial de git. |
-| Idiomas | Español (principal), inglés e italiano. Agregar otro idioma tiene que ser fácil. |
-| Traducción del contenido | Botón "Traducir" en el panel (DeepL) que completa inglés e italiano; alguien revisa antes de publicar. Si falta una traducción, se muestra en español. |
+| Idiomas | Español (principal), inglés y portugués de Brasil (reemplazó al italiano el 2026-12-30). Agregar otro idioma tiene que ser fácil. |
+| Traducción del contenido | Botón "Traducir" en el panel (DeepL) que completa inglés y portugués; alguien revisa antes de publicar. Si falta una traducción, se muestra en español. |
 | Quién carga | La mamá, desde Safari en iPhone y iPad. El panel tiene que ser simple y cómodo con el dedo. |
 | Dispositivos | Celular primero, pero todo (sitio público y panel) tiene que verse y funcionar bien en celular, tablet y PC. |
 | Login | Clerk, sin contraseña: código o link por email, y Google. |
@@ -29,7 +29,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Hosting | Cloudflare Workers con el adaptador OpenNext. No Vercel: el plan gratis no permite uso comercial. |
 | Dominio | **`poramoralartebb.com`** (igual al Instagram), para llegar también al público de afuera. Se compra en la Etapa 9. |
 | Email | Casilla con el dominio para los emails automáticos. |
-| Instagram | La cuenta es profesional. Últimos 4 posteos con la API oficial; el token se renueva solo y, si falla, llega un aviso a Juanma. |
+| Instagram | La cuenta es profesional. Últimos 8 posteos, en carrusel, con la API oficial; el token se renueva solo y, si falla, llega un aviso a Juanma. |
 | Extras primera versión | Botón flotante de WhatsApp. Nada más. El newsletter se sacó el 2026-12-22 por pedido de Juanma, al menos por ahora (ver Etapa 9). |
 | Commits | Solo de Juanma, sin `Co-authored-by`. |
 
@@ -42,7 +42,7 @@ Este archivo dice qué falta hacer y en qué orden. Las reglas de trabajo están
 | Base de datos | Cloudflare D1 (SQLite) + Drizzle ORM | Vive al lado del sitio, gratis, y Drizzle es liviano (el plan gratis limita el tamaño del Worker a 3 MiB comprimido). |
 | Archivos (PDFs, fotos) | Cloudflare R2 | 10 GB gratis y sin costo por descarga. |
 | Login y roles | Clerk | Ya lo usaste. El rol admin va en `publicMetadata.role`. |
-| Idiomas | Rutas `/es`, `/en`, `/it` con diccionarios JSON (el patrón oficial de Next, sin librería) | Una dependencia menos. |
+| Idiomas | Rutas `/es`, `/en`, `/pt` con diccionarios JSON (el patrón oficial de Next, sin librería) | Una dependencia menos. |
 | PDF | `pdfjs-dist` (visor) y `pdf-lib` (marca de agua) | En iPhone, Safari muestra mal los PDF dentro de la página; pdf.js los dibuja bien. |
 | Pagos | Todos manuales: transferencia, efectivo o PayPal (envío a la cuenta de la mamá), confirmados desde el panel | Sin integraciones ni claves. |
 | Emails | Resend (envío) + Cloudflare Email Routing (recibir en `silvi@poramoralartebb.com` y reenviar al Gmail) | Gratis en este volumen. |
@@ -87,7 +87,7 @@ Los verdes van en las letras; los rosados y arenas, en los fondos. Cuarzo y oliv
 ### Tipografía
 
 - **Sacramento** (manuscrita de trazo fino y continuo, elegida por Juanma el 2026-12-30; antes era Oooh Baby) para los títulos grandes del sitio público: clase `letra`. Nunca en formularios, precios, datos bancarios ni textos legales.
-- **Alegreya** para todo lo demás, también en el panel (a 18 px, con los números a la misma altura).
+- **Alegreya Sans** para todo lo demás, también en el panel (a 18 px, con los números a la misma altura).
 - En el panel, la manuscrita va solo en los títulos de cada pantalla y en los números del Inicio.
 
 ### Panel
@@ -103,7 +103,7 @@ Bloques de color lisos, de lado a lado, separados por una línea blanca finita. 
 3. Clases presenciales: horarios sobre oliva hondo y la foto a la derecha.
 4. Beneficios de tejer en grupo.
 5. Clases virtuales (salvia): se coordinan por WhatsApp; en lugar de la foto hay un dibujo hasta que Juanma la pase.
-6. Instagram: últimos 4 posteos.
+6. Instagram: últimos 8 posteos, en carrusel.
 7. Patrones. 8. Cursos grabados.
 9. Cómo comprar, sobre las rayas del logo. 10. Preguntas frecuentes, hasta el borde derecho.
 11. Pie con las redes, los links legales y la ciudad.
@@ -137,7 +137,7 @@ Una por vez. Cada una termina con lint, tsc y build en verde, una prueba en celu
 ### Etapa 0: base técnica y prueba de humo ✅ (2026-12-18)
 Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura en D1 y panel con rol admin. Publicada en `https://poramoralarte.pages.dev` (dirección gratis, ver `puente/`) y en `https://por-amor-al-arte.por-amor-al-arte.workers.dev`. Se apagó `cacheComponents` porque OpenNext todavía no lo soporta en Cloudflare.
 - `create-next-app` con Next 16 en esta carpeta, y deploy a Cloudflare con OpenNext en una URL `*.workers.dev`.
-- Probar en el deploy real: rutas `/es`, `/en` y `/it`; login con Clerk (código por email y Google); una lectura y una escritura en D1; una página protegida para la admin.
+- Probar en el deploy real: rutas `/es`, `/en` y `/pt`; login con Clerk (código por email y Google); una lectura y una escritura en D1; una página protegida para la admin.
 - **Criterio:** todo funciona en el iPhone. Si el proxy no anda en Cloudflare (ver el riesgo en la sección 2), frenar y decidir antes de seguir.
 
 ### Etapa 1: diseño y home con contenido provisorio
@@ -166,7 +166,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 
 ### Etapa 5: traducción automática
 - Botón "Traducir" en el panel (DeepL) y marca de "revisado" por idioma.
-- Pendiente por decisión de Juanma (2026-12-19). Mientras tanto, el inglés y el italiano se cargan a mano en el panel o se muestra el español.
+- Pendiente por decisión de Juanma (2026-12-19). Mientras tanto, el inglés y el portugués se cargan a mano en el panel o se muestra el español.
 
 ### Etapa 6: compras con pago manual (transferencia o efectivo)
 - En el panel, la mamá carga los datos que se muestran para pagar: alias, titular y, si quiere, CBU. Solo lo necesario.
@@ -197,7 +197,7 @@ Hecha y probada por Juanma en PC: idiomas, login con Clerk, lectura y escritura 
 
 ### Etapa 10: Instagram
 - Conectar la cuenta con la app de Meta, guardar el token y refrescar los posteos con Cron, y avisar por email si falla.
-- **Terminada (2026-12-22).** La cuenta @poramoralartebb está conectada y la home muestra sus 4 últimos posteos. El aviso por email empieza a funcionar con la Etapa 9 (Resend) y con el "Email para avisos" cargado en Ajustes.
+- **Terminada (2026-12-22).** La cuenta @poramoralartebb está conectada y la home muestra sus últimos posteos (8 en carrusel desde el 2026-12-30). El aviso por email empieza a funcionar con la Etapa 9 (Resend) y con el "Email para avisos" cargado en Ajustes.
   - `lib/instagram.ts` hace todo; `worker.ts` es la entrada del Worker (sitio de OpenNext + tarea programada, cada 6 horas, en `wrangler.jsonc`).
   - El token vive en la tabla `ajustes` para poder cambiarlo desde el panel. Es un token de "usuario del sistema" y no vence. Las fotos se copian a R2 (`instagram/`), porque las direcciones de Instagram vencen.
   - App de Meta: "Por Amor al Arte Web", con *API setup with Unified login* (el login con Instagram ya no existe para apps nuevas) y expiración *Never*. Permisos: solo `instagram_basic` y `instagram_manage_messages`, que Meta exige; el sitio solo lee posteos.

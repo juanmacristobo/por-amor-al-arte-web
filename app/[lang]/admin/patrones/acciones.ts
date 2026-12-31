@@ -79,7 +79,7 @@ export async function guardarPatron(_previo: Estado, datos: FormData): Promise<E
     })
     .where(and(eq(productos.id, id), eq(productos.tipo, "patron")));
 
-  // Textos por idioma: si el nombre queda vacío en inglés o italiano, se borra esa traducción.
+  // Textos por idioma: si el nombre queda vacío en inglés o portugués, se borra esa traducción.
   for (const idioma of IDIOMAS) {
     const titulo = texto(datos, `titulo_${idioma}`, 120);
     const descripcion = texto(datos, `descripcion_${idioma}`);

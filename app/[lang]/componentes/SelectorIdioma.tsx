@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { IDIOMAS, type Idioma } from "@/lib/idiomas";
 import { Flecha, MenuDesplegable } from "./MenuDesplegable";
 
-const NOMBRES: Record<Idioma, string> = { es: "Español", en: "English", it: "Italiano" };
+const NOMBRES: Record<Idioma, string> = { es: "Español", en: "English", pt: "Português" };
 
 /** Los idiomas, cada uno con el link a esta misma página: /es/algo -> /en/algo. */
 export function ListaIdiomas({ actual }: { actual: Idioma }) {

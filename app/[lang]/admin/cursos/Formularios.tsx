@@ -7,7 +7,7 @@ import { areaTexto, ayuda, barraGuardar, botonPrincipal, campo } from "../estilo
 import { Mensaje } from "../patrones/Formularios";
 import { agregarClase, agregarModulo, editarClase, renombrarModulo } from "./acciones";
 
-const NOMBRES = { en: "inglés", it: "italiano" } as const;
+const NOMBRES = { en: "inglés", pt: "portugués" } as const;
 
 // Limpia el formulario cuando se guardó bien, para cargar el siguiente.
 function useLimpiarAlGuardar(estado: Estado) {
@@ -43,7 +43,7 @@ export function FormRenombrarModulo({ modulo, titulo }: { modulo: number; titulo
   return (
     <form action={accion} className="mt-3 space-y-4">
       <input type="hidden" name="modulo" value={modulo} />
-      {(["es", "en", "it"] as const).map((i) => (
+      {(["es", "en", "pt"] as const).map((i) => (
         <div key={i}>
           <label htmlFor={`m${modulo}_${i}`} className="block font-medium">
             Nombre{i === "es" ? "" : ` en ${NOMBRES[i]} (opcional)`}
@@ -116,7 +116,7 @@ type ValoresClase = {
 export function FormClase({ valores }: { valores: ValoresClase }) {
   const [estado, accion, guardando] = useActionState<Estado, FormData>(editarClase, null);
 
-  const textos = (i: "es" | "en" | "it") => (
+  const textos = (i: "es" | "en" | "pt") => (
     <div className="space-y-4">
       <div>
         <label htmlFor={`titulo_${i}`} className="block font-medium">
@@ -155,10 +155,10 @@ export function FormClase({ valores }: { valores: ValoresClase }) {
         </div>
       </div>
 
-      <Desplegable variante="sutil" titulo="Inglés e italiano (opcional)">
+      <Desplegable variante="sutil" titulo="Inglés y portugués (opcional)">
         <div className="mt-2 space-y-6">
           {textos("en")}
-          {textos("it")}
+          {textos("pt")}
         </div>
       </Desplegable>
 

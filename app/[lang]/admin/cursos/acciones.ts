@@ -19,7 +19,7 @@ function refrescar() {
   revalidatePath("/", "layout");
 }
 
-/** Lee los campos titulo_es, titulo_en, titulo_it (u otro prefijo) en un objeto {es, en, it}. */
+/** Lee los campos titulo_es, titulo_en, titulo_pt (u otro prefijo) en un objeto {es, en, pt}. */
 function porIdioma(datos: FormData, prefijo: string, max: number) {
   const valores: Record<string, string> = {};
   for (const idioma of IDIOMAS) {

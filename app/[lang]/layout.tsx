@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Alegreya, Sacramento } from "next/font/google";
+import { Alegreya_Sans, Sacramento } from "next/font/google";
 import { IDIOMAS } from "@/lib/idiomas";
 import { ClerkEnElPanel } from "./componentes/Sesion";
 import { getDiccionario, idiomaActual } from "./diccionarios";
@@ -8,9 +8,10 @@ import "../globals.css";
 // Layout raíz: solo <html>, <body> y, en el panel, Clerk. El sitio público y el panel
 // tienen cada uno su propio layout: app/[lang]/(sitio) y app/[lang]/admin.
 
-// Alegreya para leer y Sacramento (la manuscrita que eligió Juanma) para los títulos: clase
+// Alegreya Sans para leer y Sacramento (la manuscrita que eligió Juanma) para los títulos: clase
 // `letra` en globals.css. Queda abierto cambiarlas más adelante.
-const alegreya = Alegreya({
+const alegreya = Alegreya_Sans({
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
   variable: "--fuente-alegreya",
   display: "swap",

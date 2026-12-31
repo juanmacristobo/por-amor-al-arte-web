@@ -13,6 +13,7 @@ import { getDiccionario, idiomaActual } from "../diccionarios";
 import { BolsaConOvillo, LogoRed, OvilloPregunta, PantallaConOvillo } from "../componentes/iconos";
 import { Ondas } from "../componentes/Ondas";
 import { botonPrincipal, botonSecundario } from "../componentes/PantallaAviso";
+import { Carrusel } from "../componentes/Carrusel";
 import { TarjetaPatron } from "../componentes/TarjetaPatron";
 import { TarjetaCurso } from "../componentes/TarjetaCurso";
 
@@ -61,14 +62,6 @@ export default async function Inicio() {
               <span className="mt-4 block text-2xl leading-snug text-balance sm:text-[1.75rem]">{dic.hero.frase}</span>
             </h1>
             <p className="mt-4 text-pretty text-musgo-suave">{dic.hero.texto}</p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <a href="#patrones" className={botonPrincipal}>
-                {dic.hero.verPatrones}
-              </a>
-              <a href="#cursos" className={botonSecundario}>
-                {dic.hero.verCursos}
-              </a>
-            </div>
           </div>
         </div>
         <div className="relative aspect-[5/4] sm:max-md:aspect-[16/9] md:aspect-auto">
@@ -228,22 +221,22 @@ export default async function Inicio() {
           <Titulo id="t-instagram" className="text-center">
             {dic.instagram.titulo}
           </Titulo>
-          <ul className="mt-8 grid grid-cols-2 gap-1.5 md:grid-cols-4">
+          <Carrusel anterior={dic.instagram.anterior} siguiente={dic.instagram.siguiente} etiqueta={dic.instagram.titulo}>
             {posteos.map((p) => (
-              <li key={p.url}>
+              <li key={p.url} className="w-[70%] shrink-0 snap-start sm:w-[calc((100%-0.75rem)/3)] lg:w-[calc((100%-1.125rem)/4)]">
                 <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
                   <Image
                     src={p.foto}
                     alt={p.alt ? `${p.alt}. ${dic.instagram.verPosteo}` : dic.instagram.verPosteo}
                     width={360}
                     height={640}
-                    sizes="(min-width: 768px) 22vw, 45vw"
+                    sizes="(min-width: 1024px) 18rem, (min-width: 640px) 33vw, 70vw"
                     className="aspect-[4/5] w-full object-cover hover:opacity-90"
                   />
                 </a>
               </li>
             ))}
-          </ul>
+          </Carrusel>
           <p className="mt-8 text-center">
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`${botonSecundario} gap-2.5`}>
               <LogoRed red="instagram" className="size-5" />

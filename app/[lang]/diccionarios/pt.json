@@ -1,0 +1,369 @@
+{
+  "sitio": {
+    "titulo": "Por Amor al Arte",
+    "descripcion": "Receitas, cursos gravados e aulas de crochê e tricô de María Silvina, em Bahía Blanca, Argentina."
+  },
+  "nav": {
+    "saltar": "Ir para o conteúdo",
+    "inicio": "Por Amor al Arte, início",
+    "patrones": "Receitas",
+    "cursos": "Cursos",
+    "clases": "Aulas",
+    "presenciales": "Presenciais",
+    "virtuales": "Online",
+    "sobreMi": "Sobre mim",
+    "menu": "Menu",
+    "entrar": "Iniciar sessão",
+    "panel": "Painel",
+    "idioma": "Idioma",
+    "misCompras": "Minhas compras",
+    "comoComprar": "Como comprar",
+    "mas": "Mais",
+    "patronesYCursos": "Receitas e cursos"
+  },
+  "hero": {
+    "titulo": "Por Amor al Arte",
+    "frase": "um espaço para tecer com calma, com as mãos e com o coração.",
+    "texto": "Com explicações simples, você vai poder criar roupas, acessórios e objetos de decoração.",
+    "verPatrones": "Ver receitas",
+    "verCursos": "Ver cursos",
+    "altFoto": "Quadradinhos granny de crochê em rosa, menta, lilás e branco"
+  },
+  "patrones": {
+    "titulo": "Receitas",
+    "bajada": "Você baixa o PDF e segue o passo a passo no seu ritmo. Algumas incluem vídeos.",
+    "gratis": "Grátis",
+    "dificultad": {
+      "inicial": "Nível iniciante",
+      "intermedio": "Nível intermediário",
+      "avanzado": "Nível avançado"
+    },
+    "verTodos": "Ver todas as receitas",
+    "vacio": "Estou preparando as primeiras receitas. Muito em breve você vai encontrá-las aqui.",
+    "volver": "Todas as receitas",
+    "descargar": "Baixar PDF",
+    "entrarParaVer": "Esta receita é grátis. Inicie sessão para ver e baixar.",
+    "entrar": "Iniciar sessão",
+    "borrador": "Rascunho: só você vê esta página.",
+    "datos": {
+      "dificultad": "Dificuldade",
+      "aguja": "Agulha",
+      "medidas": "Medidas",
+      "materiales": "Materiais",
+      "categoria": "Categoria"
+    },
+    "materialExtra": "Material extra",
+    "sinPdf": "O PDF desta receita ainda não foi carregado.",
+    "visor": {
+      "cargando": "Carregando a receita…",
+      "error": "Não foi possível mostrar o PDF. Tente com “Baixar PDF”.",
+      "pagina": "Página {n} de {total}"
+    },
+    "marca": "Para uso pessoal de {email}",
+    "preparando": "Preparando o PDF…",
+    "errorDescarga": "Não foi possível preparar o PDF. Tente de novo."
+  },
+  "cursos": {
+    "titulo": "Cursos gravados",
+    "bajada": "Aulas em vídeo para assistir quando quiser, quantas vezes precisar.",
+    "clases": "{n} aulas",
+    "duracion": "{h} h {m} min no total",
+    "unaClase": "1 aula",
+    "duracionMin": "{m} min no total",
+    "vacio": "Estou gravando os primeiros cursos. Muito em breve você vai encontrá-los aqui.",
+    "verTodos": "Ver todos os cursos",
+    "volver": "Todos os cursos",
+    "temario": "O que você vai aprender",
+    "modulo": "Módulo {n}",
+    "empezar": "Começar o curso",
+    "seguir": "Ir para as aulas",
+    "entrarParaVer": "Este curso é grátis. Inicie sessão para ver as aulas.",
+    "entrar": "Iniciar sessão",
+    "comprar": "Comprar curso",
+    "bloqueada": "Disponível ao comprar o curso",
+    "anterior": "Aula anterior",
+    "siguiente": "Próxima aula",
+    "volverCurso": "Voltar ao curso",
+    "material": "Material da aula",
+    "descargarMaterial": "Baixar o PDF",
+    "borrador": "Rascunho: só você vê esta página.",
+    "sinVideo": "Esta aula ainda não tem vídeo.",
+    "claseDe": "Aula {n} de {total}"
+  },
+  "clases": {
+    "titulo": "Aulas presenciais",
+    "bajada": "Na oficina presencial de projetos livres, você pode aprender do zero ou aprimorar técnicas de crochê e/ou tricô.\nA oficina é mensal, com uma aula de duas horas por semana. Os materiais não estão incluídos; o lanche, sim.\nAs aulas são em grupo.",
+    "hayCupo": "Há vagas",
+    "completo": "Lotada",
+    "consultar": "Perguntar pelo WhatsApp",
+    "mensaje": "Olá, María Silvina! Gostaria de informações sobre as aulas presenciais.",
+    "lugares": {
+      "oveja_reina": "Oveja Reina - Corrientes 427",
+      "zona_terrada": "Zona Terrada 2500"
+    },
+    "dias": {
+      "lunes": "Segunda-feira",
+      "martes": "Terça-feira",
+      "miercoles": "Quarta-feira",
+      "jueves": "Quinta-feira",
+      "viernes": "Sexta-feira",
+      "sabado": "Sábado"
+    },
+    "mensajeClase": "Olá, María Silvina! Gostaria de informações sobre a aula de {dia}, às {hora}, {lugar}.",
+    "mensajeClaseOveja": "Olá! Gostaria de informações sobre a aula de crochê e tricô da María Silvina de {dia}, às {hora}, {lugar}.",
+    "consultarClase": "Perguntar",
+    "sinHorarios": "No momento não há horários publicados. Me escreva pelo WhatsApp e eu conto quando começa o próximo grupo.",
+    "lugaresMensaje": {
+      "oveja_reina": "na Oveja Reina",
+      "zona_terrada": "na região de Terrada 2500"
+    }
+  },
+  "virtuales": {
+    "titulo": "Aulas online",
+    "texto": "A gente se conecta uma hora por semana para você aprender crochê ou tricô do zero, ou para eu acompanhar seus projetos livres.",
+    "coordinar": "Combinar pelo WhatsApp",
+    "mensaje": "Olá, María Silvina! Gostaria de combinar uma aula online."
+  },
+  "sobreMi": {
+    "titulo": "Olá! Eu sou a Silvina",
+    "frase": "Professora de profissão, artesã do crochê e do tricô por vocação",
+    "texto": "Comigo você vai aprender crochê e tricô com explicações simples e descobrir o prazer de tecer por amor à arte.",
+    "lista": [
+      "Crochê e tricô, passo a passo",
+      "Aulas presenciais e cursos online",
+      "Receitas para tecer no seu ritmo",
+      "Peças sob encomenda"
+    ],
+    "altFoto": "Silvina sorri diante da sua mesa, com um novelo, uma agulha de crochê e uma peça começada"
+  },
+  "beneficios": {
+    "titulo": "Benefícios de tecer em grupo",
+    "lista": [
+      "Reduz o estresse e a ansiedade",
+      "Melhora a concentração e a memória",
+      "Favorece a coordenação motora fina",
+      "Estimula a criatividade",
+      "Aumenta a autoestima",
+      "Cria vínculos",
+      "Constrói comunidade"
+    ]
+  },
+  "comoComprar": {
+    "titulo": "Como comprar",
+    "pasos": [
+      {
+        "titulo": "Escolha",
+        "texto": "Abra a receita ou o curso de que você gostou e toque em “Comprar”."
+      },
+      {
+        "titulo": "Inicie sessão",
+        "texto": "Assim sua compra fica salva na sua conta."
+      },
+      {
+        "titulo": "Pague",
+        "texto": "Com PayPal ou, na Argentina, por transferência ou em dinheiro. Eu mostro os dados na tela."
+      },
+      {
+        "titulo": "Me avise",
+        "texto": "Quando eu confirmar seu pagamento, libero o acesso. Você encontra tudo em “Minhas compras”."
+      }
+    ],
+    "encargos": "As aulas e as peças sob encomenda a gente combina pelo WhatsApp.",
+    "escribir": "Me escreva pelo WhatsApp"
+  },
+  "preguntas": {
+    "titulo": "Perguntas frequentes",
+    "lista": [
+      {
+        "pregunta": "Preciso saber crochê ou tricô para começar?",
+        "respuesta": "Não, você pode aprender do zero. Cada receita indica o nível: se você está começando agora, procure as de nível iniciante.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Como recebo o que comprei?",
+        "respuesta": "Não há envio: as receitas e os cursos são digitais. Você encontra tudo em “Minhas compras”, entrando com a mesma conta que usou para comprar. A receita você vê na página ou baixa em PDF; o curso você assiste no próprio site.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Quanto tempo demora para liberar o acesso?",
+        "respuesta": "Confirmo cada pagamento manualmente, assim que ele chega. Se você me mandar o comprovante pelo WhatsApp, eu encontro mais rápido.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Quais são as formas de pagamento?",
+        "respuesta": "Se você está fora da Argentina, pode pagar com PayPal, em dólares. Na Argentina, por transferência bancária ou em dinheiro, em pesos.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Por quanto tempo tenho acesso?",
+        "respuesta": "O acesso não expira. Você pode voltar a ver suas receitas e seus cursos quantas vezes precisar.",
+        "verTerminos": false
+      },
+      {
+        "pregunta": "Posso devolver uma compra?",
+        "respuesta": "Sim, em até 10 dias corridos e desde que você não tenha aberto nem baixado o produto. Se ele tiver um defeito, você pode pedir a correção, um produto equivalente ou o dinheiro de volta, mesmo que já tenha aberto.",
+        "verTerminos": true
+      },
+      {
+        "pregunta": "Onde são as aulas presenciais?",
+        "respuesta": "Em Bahía Blanca, na Argentina, na Oveja Reina ou na região de Terrada 2500. Me escreva pelo WhatsApp e eu conto os detalhes.",
+        "verTerminos": false
+      }
+    ]
+  },
+  "contacto": {
+    "titulo": "Contato",
+    "bajada": "Deixe suas dúvidas aqui e eu respondo pelo WhatsApp.",
+    "nombre": "Nome",
+    "mensaje": "Mensagem",
+    "enviar": "Enviar pelo WhatsApp",
+    "ayuda": "O WhatsApp abre com sua mensagem já escrita: é só enviar.",
+    "saludo": "Olá, María Silvina! Meu nome é {nombre}. Escrevo pelo site."
+  },
+  "instagram": {
+    "titulo": "No Instagram",
+    "seguir": "Seguir @poramoralartebb",
+    "verPosteo": "Ver no Instagram",
+    "anterior": "Posts anteriores",
+    "siguiente": "Próximos posts"
+  },
+  "pie": {
+    "contacto": "Vamos manter contato",
+    "lugar": "Bahía Blanca, Argentina"
+  },
+  "whatsapp": {
+    "etiqueta": "Escrever pelo WhatsApp",
+    "mensaje": "Olá, María Silvina! Escrevo pelo site."
+  },
+  "compra": {
+    "titulo": "Comprar",
+    "elegirMetodo": "Como você quer pagar?",
+    "transferencia": "Transferência bancária",
+    "transferenciaAyuda": "Eu mostro o alias para você transferir do seu banco ou carteira digital (Argentina).",
+    "efectivo": "Dinheiro",
+    "efectivoAyuda": "A gente combina pelo WhatsApp onde e quando.",
+    "continuar": "Continuar",
+    "entrarParaComprar": "Para comprar, primeiro inicie sessão. Assim sua compra fica salva na sua conta.",
+    "entrar": "Iniciar sessão",
+    "desdeAfuera": "Está fora da Argentina? Para combinar o pagamento, me escreva pelo",
+    "yaLoTenes": "Você já tem acesso.",
+    "verlo": "Ver a receita",
+    "numero": "Compra nº {n}",
+    "monto": "Total",
+    "estados": {
+      "pendiente": "Aguardando confirmação do pagamento",
+      "aprobada": "Pronto",
+      "rechazada": "Pagamento não confirmado",
+      "reembolsada": "Reembolsada"
+    },
+    "pasosTransferencia": "Transfira o total para esta conta. Quando o dinheiro chegar, libero o acesso.",
+    "alias": "Alias",
+    "titular": "Titular",
+    "cbu": "CBU",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "sinDatos": "Ainda não coloquei os dados para a transferência. Me escreva pelo WhatsApp e eu passo para você.",
+    "pasosEfectivo": "Me escreva pelo WhatsApp e a gente combina onde e quando você paga. Quando eu receber o pagamento, libero o acesso.",
+    "avisar": "Avisar que já paguei",
+    "avisarAyuda": "Me diga em nome de quem está a transferência, assim eu encontro rápido. É opcional.",
+    "notaEtiqueta": "Observação (opcional)",
+    "avisado": "Você já me avisou que pagou. Libero o acesso assim que eu confirmar.",
+    "mandarComprobante": "Mandar o comprovante pelo WhatsApp",
+    "mensajeWhatsApp": "Olá, María Silvina! Fiz a compra nº {n} ({titulo}).",
+    "listoTexto": "Seu pagamento está confirmado. Você já tem acesso.",
+    "rechazadaTexto": "Não consegui confirmar este pagamento. Se você acha que é um erro, me escreva pelo WhatsApp.",
+    "misCompras": "Minhas compras",
+    "sinCompras": "Você ainda não fez nenhuma compra.",
+    "verPatrones": "Ver as receitas",
+    "verCompra": "Ver a compra",
+    "esperando": "Sua compra está aguardando que eu confirme o pagamento.",
+    "comprarPatron": "Comprar receita",
+    "verCurso": "Ir para o curso",
+    "producto": "Você comprou",
+    "paypal": "PayPal",
+    "paypalAyuda": "Da sua conta do PayPal, em dólares. É a opção se você está fora da Argentina.",
+    "pasosPaypal": "Toque no botão e o PayPal abre com o valor já preenchido: é só entrar na sua conta e enviar. Depois volte aqui e me avise que pagou. Quando o pagamento chegar, libero o acesso.",
+    "cambiarMetodo": "Mudar a forma de pagamento",
+    "dudas": "Tem dúvidas sobre o pagamento? Me escreva pelo",
+    "avisarAyudaPaypal": "Me diga o nome ou o e-mail da sua conta do PayPal, assim encontro seu pagamento rápido. É opcional.",
+    "abrirPaypal": "Pagar {monto} com PayPal",
+    "copiarLink": "Copiar link",
+    "acepto": "Li e aceito os",
+    "aceptoLink": "termos e condições",
+    "aceptoDevolucion": "Tenho 10 dias corridos para desistir da compra; perco esse direito se abrir ou baixar o produto.",
+    "antesDeAbrir": "Se você desistiu da compra, peça o reembolso antes de abrir: depois de aberto, não é mais possível.",
+    "arrepentirme": "Pedir o reembolso"
+  },
+  "emails": {
+    "compraAsunto": "Sua compra está confirmada: {titulo}",
+    "compraTitulo": "Obrigada pela sua compra!",
+    "compraPatron": "Já confirmei seu pagamento, então “{titulo}” é sua. Entre com este mesmo e-mail para ver a receita no site ou baixar o PDF.\n\nAproveite cada ponto!\nMaría Silvina",
+    "compraCurso": "Já confirmei seu pagamento, então você tem acesso a “{titulo}”. Entre com este mesmo e-mail e assista às aulas quando quiser, quantas vezes precisar.\n\nAproveite cada ponto!\nMaría Silvina",
+    "botonPatron": "Ver a receita",
+    "botonCurso": "Começar o curso",
+    "compraPie": "Compra nº {n}, em nome de {email}. Se tiver alguma dúvida, responda a este e-mail."
+  },
+  "legales": {
+    "etiqueta": "Informações legais",
+    "terminos": "Termos e condições",
+    "privacidad": "Política de privacidade",
+    "actualizado": "Última atualização: {fecha}.",
+    "quienVende": "Dados da vendedora",
+    "responsable": "Responsável pelos dados",
+    "nombre": "Nome",
+    "cuit": "Identificação fiscal (CUIT/CUIL)",
+    "domicilio": "Endereço",
+    "ciudad": "Bahía Blanca, Argentina",
+    "horario": "Atendimento"
+  },
+  "arrepentimiento": {
+    "titulo": "Cancelar uma compra",
+    "texto": "Você pode cancelar sua compra em até 10 dias corridos, desde que não tenha aberto nem baixado o produto.",
+    "verPolitica": "Termos e condições",
+    "email": "E-mail que você usou para comprar",
+    "producto": "Nome da receita ou do curso que você comprou",
+    "telefono": "Telefone (opcional)",
+    "telefonoAyuda": "Caso a gente precise entrar em contato sobre sua solicitação.",
+    "enviar": "Solicitar o reembolso",
+    "enviando": "Enviando…",
+    "listo": "Recebemos sua solicitação",
+    "codigo": "Seu código é:",
+    "listoTexto": "Respondemos em até 24 horas.",
+    "errorEmail": "Confira o e-mail, parece que falta alguma coisa.",
+    "errorProducto": "Escreva o nome da receita ou do curso que você comprou.",
+    "errorTelefono": "Confira o telefone: só números, com o código do país e o DDD. Você também pode deixar em branco.",
+    "error": "Não foi possível enviar. Escreva para a gente pelo WhatsApp.",
+    "datos": "Usamos estes dados só para atender à sua solicitação.",
+    "contacto": "Se precisar entrar em contato, escreva ou ligue pelo WhatsApp:"
+  },
+  "errores": {
+    "noExiste": {
+      "titulo": "Esta página não existe",
+      "texto": "Pode ser que o link esteja errado ou que seja de uma página que não está mais aqui."
+    },
+    "patron": {
+      "titulo": "Esta receita não está disponível",
+      "texto": "Pode ser que o link esteja incompleto ou que a receita não esteja mais publicada. Se você comprou, me escreva pelo WhatsApp."
+    },
+    "curso": {
+      "titulo": "Este curso não está disponível",
+      "texto": "Pode ser que o link esteja incompleto ou que o curso não esteja mais publicado. Se você comprou, me escreva pelo WhatsApp."
+    },
+    "clase": {
+      "titulo": "Esta aula não está disponível",
+      "texto": "Pode ser que o link esteja incompleto ou que a aula tenha mudado. Entre no curso e procure na lista de aulas."
+    },
+    "producto": {
+      "titulo": "Isto não está à venda",
+      "texto": "Pode ser que o link esteja incompleto ou que não seja mais vendido."
+    },
+    "compra": {
+      "titulo": "Não encontramos essa compra",
+      "texto": "Confira se o número está certo e se você entrou com a conta que usou para comprar."
+    },
+    "sinSesion": {
+      "titulo": "Inicie sessão para ver a compra",
+      "texto": "Entre com a mesma conta que você usou para comprar."
+    }
+  }
+}

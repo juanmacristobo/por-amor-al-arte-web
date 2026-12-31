@@ -20,7 +20,7 @@ const API = "https://graph.facebook.com/v27.0";
 const DIA = 24 * 60 * 60 * 1000;
 const AVISAR_TRAS = 1 * DIA; // Una falla suelta no molesta a nadie.
 const REPETIR_AVISO = 3 * DIA;
-const CANTIDAD = 4;
+const CANTIDAD = 8; // Los del carrusel de la portada.
 
 const CLAVES = {
   token: "ig_token",
@@ -108,7 +108,7 @@ type Medio = { id: string; caption?: string; media_type: string; media_url?: str
 async function traerPosteos({ db, archivos }: Recursos, cuenta: string, token: string) {
   const { data } = await pedir(`/${cuenta}/media`, {
     fields: "id,caption,media_type,media_url,thumbnail_url,permalink",
-    limit: "12", // Se piden de más por si alguno viene sin imagen.
+    limit: "16", // Se piden de más por si alguno viene sin imagen.
     access_token: token,
   });
 

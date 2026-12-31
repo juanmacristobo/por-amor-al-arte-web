@@ -15,10 +15,10 @@ export const TEXTOS_ERROR: Record<Idioma, { titulo: string; texto: string; reint
     reintentar: "Try again",
     inicio: "Go to the home page",
   },
-  it: {
-    titulo: "Non è stato possibile caricare la pagina",
-    texto: "C'è stato un problema sul sito. Riprova tra un momento.",
-    reintentar: "Riprova",
-    inicio: "Vai alla pagina iniziale",
+  pt: {
+    titulo: "Não foi possível carregar a página",
+    texto: "Houve uma falha no site. Tente de novo daqui a pouco.",
+    reintentar: "Tentar de novo",
+    inicio: "Ir para o início",
   },
 };

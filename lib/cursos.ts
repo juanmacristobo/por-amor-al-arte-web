@@ -15,7 +15,7 @@ export type CursoCompleto = Producto & {
   modulos: ModuloConClases[];
 };
 
-/** Texto de un campo multi-idioma ({es, en, it}), con el español de respaldo. */
+/** Texto de un campo multi-idioma ({es, en, pt}), con el español de respaldo. */
 export function enIdioma(valores: Record<string, string>, idioma: Idioma): string {
   return valores[idioma] || valores.es || "";
 }

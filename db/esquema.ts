@@ -74,7 +74,7 @@ export const bloquesExtra = sqliteTable(
       .references(() => productos.id, { onDelete: "cascade" }),
     orden: integer("orden").notNull().default(0),
     tipo: text("tipo", { enum: ["video", "link", "texto"] }).notNull(),
-    // { es: "...", en: "...", it: "..." } para títulos y textos; el video o link va en `valor`.
+    // { es: "...", en: "...", pt: "..." } para títulos y textos; el video o link va en `valor`.
     titulo: text("titulo", { mode: "json" }).$type<Record<string, string>>().notNull().default(sql`'{}'`),
     contenido: text("contenido", { mode: "json" }).$type<Record<string, string>>().notNull().default(sql`'{}'`),
     valor: text("valor"),
@@ -138,7 +138,7 @@ export const compras = sqliteTable(
     vistoEn: text("visto_en"),
     descargadoEn: text("descargado_en"),
     // Idioma en el que compró, para escribirle en ese idioma.
-    idioma: text("idioma", { enum: ["es", "en", "it"] }).notNull().default("es"),
+    idioma: text("idioma", { enum: ["es", "en", "pt"] }).notNull().default("es"),
     // Versión de los términos que aceptó al comprar (null en las compras anteriores a los términos).
     terminosVersion: text("terminos_version"),
     aprobadaPor: text("aprobada_por"),
@@ -163,7 +163,7 @@ export const arrepentimientos = sqliteTable(
     producto: text("producto").notNull().default(""), // el nombre que escribió, sin verificar
     telefono: text("telefono"), // opcional, por si hace falta llamarla
     numeroCompra: integer("numero_compra"), // solo si llegó desde el detalle de su compra
-    idioma: text("idioma", { enum: ["es", "en", "it"] }).notNull().default("es"),
+    idioma: text("idioma", { enum: ["es", "en", "pt"] }).notNull().default("es"),
     resueltoPor: text("resuelto_por"),
     resueltoEn: text("resuelto_en"),
     creadoEn: creadoEn(),

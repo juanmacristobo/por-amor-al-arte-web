@@ -17,7 +17,7 @@ import { borrarBloque, borrarPatron, borrarPdf, moverBloque } from "../acciones"
 import { FormBloque, FormPatron } from "../Formularios";
 import { SubirArchivo } from "../SubirArchivo";
 
-const NOMBRE_IDIOMA = { es: "Español", en: "Inglés", it: "Italiano" } as const;
+const NOMBRE_IDIOMA = { es: "Español", en: "Inglés", pt: "Portugués" } as const;
 const NOMBRE_BLOQUE = { video: "Video", link: "Link", texto: "Texto" } as const;
 
 const aTexto = (centavos: number | null) => (centavos === null ? "" : String(centavos / 100).replace(".", ","));

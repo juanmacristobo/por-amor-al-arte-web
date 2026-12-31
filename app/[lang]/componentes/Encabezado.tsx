@@ -16,14 +16,14 @@ type Props = { idioma: Idioma; dic: Diccionario; conSesion: boolean };
 export function Encabezado({ idioma, dic, conSesion }: Props) {
   const t = dic.nav;
   const patrones = { href: `/${idioma}/patrones`, texto: t.patrones };
-  const comoComprar = { href: `/${idioma}#como-comprar`, texto: t.comoComprar };
+  const cursos = { href: `/${idioma}/cursos`, texto: t.cursos };
   const presenciales = `/${idioma}#clases`;
   const virtuales = `/${idioma}#clases-virtuales`;
   // Lo que en PC va adentro de "Más".
   const resto = [
     { href: `/${idioma}#sobre-mi`, texto: t.sobreMi },
-    { href: `/${idioma}/cursos`, texto: t.cursos },
     { href: `/${idioma}#preguntas`, texto: dic.preguntas.titulo },
+    { href: `/${idioma}#como-comprar`, texto: t.comoComprar },
     { href: `/${idioma}/contacto`, texto: dic.contacto.titulo },
     ...(conSesion ? [{ href: `/${idioma}/compras`, texto: t.misCompras }] : []),
   ];
@@ -78,7 +78,6 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
 
         <nav aria-label={t.menu} className="hidden text-base tracking-wide uppercase lg:block">
           <ul className="flex items-center">
-            {items([patrones], enPC)}
             {desplegable(
               t.clases,
               items(
@@ -89,7 +88,7 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
                 enMenu,
               ),
             )}
-            {items([comoComprar], enPC)}
+            {desplegable(t.patronesYCursos, items([patrones, cursos], enMenu))}
             {desplegable(
               t.mas,
               <>
@@ -109,7 +108,8 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
             <BotonUsuario />
           </span>
         ) : (
-          <BotonEntrar className="min-h-11 shrink-0 rounded-full bg-oliva-hondo px-4 text-base! font-medium! tracking-wide text-hilo uppercase hover:bg-musgo sm:px-5">
+          // En celular el texto va en dos renglones: en uno taparía el nombre.
+          <BotonEntrar className="min-h-11 shrink-0 rounded-full bg-oliva-hondo px-4 text-base! font-medium! tracking-wide text-hilo uppercase hover:bg-musgo max-sm:max-w-24 max-sm:text-sm! max-sm:leading-tight! sm:px-5">
             {t.entrar}
           </BotonEntrar>
         )}
@@ -129,10 +129,10 @@ export function Encabezado({ idioma, dic, conSesion }: Props) {
               {/* Acá las dos clases van a la vista, con el nombre completo: sin otra lista adentro. */}
               {items(
                 [
-                  patrones,
                   { href: presenciales, texto: dic.clases.titulo },
                   { href: virtuales, texto: dic.virtuales.titulo },
-                  comoComprar,
+                  patrones,
+                  cursos,
                   ...resto,
                 ],
                 enMenu,

@@ -13,17 +13,18 @@
     "virtuales": "Virtuales",
     "sobreMi": "Sobre mí",
     "menu": "Menú",
-    "entrar": "Entrar",
+    "entrar": "Iniciar sesión",
     "panel": "Panel",
     "idioma": "Idioma",
     "misCompras": "Mis compras",
     "comoComprar": "Cómo comprar",
-    "mas": "Más"
+    "mas": "Más",
+    "patronesYCursos": "Patrones y cursos"
   },
   "hero": {
     "titulo": "Por Amor al Arte",
-    "frase": "creamos este espacio para tejer con calma, con las manos y con el corazón.",
-    "texto": "Vas a aprender desde cero, paso a paso: de un ovillo a un objeto que ames.",
+    "frase": "un espacio para tejer con calma, con las manos y con el corazón.",
+    "texto": "Con explicaciones sencillas podrás crear prendas, accesorios y objetos de decoración.",
     "verPatrones": "Ver patrones",
     "verCursos": "Ver cursos",
     "altFoto": "Cuadraditos granny tejidos al crochet en rosa, menta, lila y blanco"
@@ -222,7 +223,9 @@
   "instagram": {
     "titulo": "En Instagram",
     "seguir": "Seguir a @poramoralartebb",
-    "verPosteo": "Ver en Instagram"
+    "verPosteo": "Ver en Instagram",
+    "anterior": "Posteos anteriores",
+    "siguiente": "Posteos siguientes"
   },
   "pie": {
     "contacto": "Sigamos en contacto",

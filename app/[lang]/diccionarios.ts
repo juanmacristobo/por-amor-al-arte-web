@@ -11,7 +11,7 @@ export type Diccionario = typeof es;
 const diccionarios: Record<Idioma, () => Promise<Diccionario>> = {
   es: () => import("./diccionarios/es.json").then((m) => m.default),
   en: () => import("./diccionarios/en.json").then((m) => m.default),
-  it: () => import("./diccionarios/it.json").then((m) => m.default),
+  pt: () => import("./diccionarios/pt.json").then((m) => m.default),
 };
 
 export async function idiomaActual(): Promise<Idioma> {

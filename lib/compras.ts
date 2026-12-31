@@ -96,7 +96,7 @@ export async function primerasPendientes(cantidad: number) {
 /** Fecha y hora en horario de Argentina, por ejemplo "19/12/2026, 14:05". */
 export function formatearFecha(iso: string | null, idioma: Idioma = "es") {
   if (!iso) return "";
-  const locale = { es: "es-AR", en: "en-US", it: "it-IT" }[idioma];
+  const locale = { es: "es-AR", en: "en-US", pt: "pt-BR" }[idioma];
   return new Intl.DateTimeFormat(locale, {
     dateStyle: "short",
     timeStyle: "short",

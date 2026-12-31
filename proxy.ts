@@ -6,7 +6,7 @@ import { IDIOMAS, elegirIdioma } from "@/lib/idiomas";
 // 1. Clerk lee la sesión de la clienta (sin bloquear nada: los permisos se
 //    verifican en cada página y acción del servidor, ver AGENTS.md).
 // 2. Si la URL no tiene idioma (por ejemplo "/patrones"), redirige a
-//    "/es/patrones", "/en/patrones" o "/it/patrones" según el navegador.
+//    "/es/patrones", "/en/patrones" o "/pt/patrones" según el navegador.
 export default clerkMiddleware((_auth, request) => {
   const { pathname } = request.nextUrl;
 

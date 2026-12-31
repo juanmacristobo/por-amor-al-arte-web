@@ -18,12 +18,13 @@
     "idioma": "Language",
     "misCompras": "My purchases",
     "comoComprar": "How to buy",
-    "mas": "More"
+    "mas": "More",
+    "patronesYCursos": "Patterns & courses"
   },
   "hero": {
     "titulo": "Por Amor al Arte",
-    "frase": "is the space we created to crochet and knit calmly, by hand and from the heart.",
-    "texto": "You’ll learn from scratch, step by step: from a ball of yarn to something you love.",
+    "frase": "a space to crochet and knit calmly, by hand and from the heart.",
+    "texto": "With simple explanations, you’ll be able to make garments, accessories and home décor.",
     "verPatrones": "See patterns",
     "verCursos": "See courses",
     "altFoto": "Crochet granny squares in pink, mint, lilac and white"
@@ -222,7 +223,9 @@
   "instagram": {
     "titulo": "On Instagram",
     "seguir": "Follow @poramoralartebb",
-    "verPosteo": "View on Instagram"
+    "verPosteo": "View on Instagram",
+    "anterior": "Previous posts",
+    "siguiente": "Next posts"
   },
   "pie": {
     "contacto": "Let’s keep in touch",

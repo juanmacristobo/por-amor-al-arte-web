@@ -18,7 +18,7 @@
   --color-musgo: #3f4125;       /* texto y títulos */
   --color-musgo-suave: #5a5936; /* texto secundario */
 
-  --font-serif: var(--fuente-alegreya), Georgia, "Times New Roman", serif;
+  --font-sans: var(--fuente-alegreya), system-ui, sans-serif;
   --font-letra: var(--fuente-letra), "Segoe Script", cursive;
 }
 
@@ -40,8 +40,8 @@ html {
 body {
   background: var(--color-hilo);
   color: var(--color-musgo);
-  font-family: var(--font-serif);
-  font-size: 1.125rem; /* 18 px: Alegreya es una serif chica, necesita aire */
+  font-family: var(--font-sans);
+  font-size: 1.125rem; /* 18 px: Alegreya Sans es chica, necesita aire */
   line-height: 1.6;
   font-feature-settings: "kern", "liga", "onum";
   text-rendering: optimizeLegibility;

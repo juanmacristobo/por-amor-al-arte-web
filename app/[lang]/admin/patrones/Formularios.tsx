@@ -16,7 +16,7 @@ export function Mensaje({ estado }: { estado: Estado }) {
   );
 }
 
-const NOMBRES_IDIOMA = { es: "Español", en: "Inglés", it: "Italiano" } as const;
+const NOMBRES_IDIOMA = { es: "Español", en: "Inglés", pt: "Portugués" } as const;
 type Idioma = keyof typeof NOMBRES_IDIOMA;
 
 // ---------- Nuevo patrón ----------
@@ -95,11 +95,11 @@ export function FormPatron({ valores, curso = false }: { valores: ValoresPatron;
 
       {textosIdioma("es", true)}
 
-      <Desplegable variante="sutil" titulo="Inglés e italiano (opcional)">
+      <Desplegable variante="sutil" titulo="Inglés y portugués (opcional)">
         <p className={ayuda}>Si los dejás vacíos, se muestra el texto en español.</p>
         <div className="mt-4 space-y-6">
           {textosIdioma("en", false)}
-          {textosIdioma("it", false)}
+          {textosIdioma("pt", false)}
         </div>
       </Desplegable>
 
